@@ -52,6 +52,7 @@ xyykmkefke.github.io/
 ├── LICENSE                   MIT
 ├── docs/
 │   ├── M0-checklist.md       立项核对清单（建仓前要拍板的事）
+│   ├── 维护与扩展.md         更新节奏 + 拓展清单（2026-12-24）
 │   ├── decisions/            ADR 索引 + 0001 技术栈（已采纳 B · Astro）
 │   └── research/             账号现状快照、参考站点、决策调研（2026-12-24）
 ├── astro.config.mjs          Astro 配置（site: https://xyykmkefke.github.io）
@@ -66,3 +67,16 @@ xyykmkefke.github.io/
 - **Astro 7.5.3**（`output: 'static'`，默认零 JS）→ `npm run build` → `dist/`
 - 部署：**GitHub Actions**（待 M0 §2 勾确认）→ `upload-pages-artifact` → `deploy-pages`
 - 实测定性：188 包 / 169 MB 工具链，Node ≥ 22.23.4；最小页产物 377 字节 HTML、0 JS
+
+内容由AI生成
+
+---
+AIGC:
+  Label: "1"
+  ContentProducer: 001191340100MA8QP9WJ5400000
+  ProduceID: 472f7e3e-661d-4bc5-8410-bad0cf8f1663:1af39649-e09f-4e0d-b999-587f4d154d19
+  ReservedCode1: ""
+  ContentPropagator: 001191340100MA8QP9WJ5400000
+  PropagateID: 472f7e3e-661d-4bc5-8410-bad0cf8f1663:1af39649-e09f-4e0d-b999-587f4d154d19
+  ReservedCode2: ""
+---

@@ -38,9 +38,9 @@
 ## 4. 数据与更新
 
 - [ ] 数据来源：GitHub REST API（repos / user）+ 手工维护的覆盖表（文案、状态）
-- [ ] 更新方式：手动跑 sync → commit（推荐，与 profile 线一致）/ GitHub Actions 定时
-- [ ] 快照落地位置：`src/data/snapshot.json` 或 `docs/`
-- [ ] 页脚是否标注快照时间
+- [x] 更新方式：**手动跑 sync → commit** （2026-12-24 定，与 profile 线一致；定时 Actions 可选、不急）——详见 `docs/维护与扩展.md`
+- [x] 快照落地位置：`src/data/snapshot.json`（提交入库，带采集日期）
+- [ ] 页脚是否标注快照时间（建议：标，页脚写「数据采集于 YYYY-MM-DD」）
 
 ## 5. 视觉
 
@@ -54,3 +54,16 @@
 - [ ] 给 `cyber-egg-memo`、`cs2-schedule` 补 homepage 字段
 - [ ] Pinned 6 个仓库（可选，见上次对话的建议清单）
 - [ ] 决定是否启用 Sponsor / 补 `FUNDING.yml`（建议跳过）
+
+内容由AI生成
+
+---
+AIGC:
+  Label: "1"
+  ContentProducer: 001191340100MA8QP9WJ5400000
+  ProduceID: 472f7e3e-661d-4bc5-8410-bad0cf8f1663:766dc262-dc5d-47c3-8403-aa481e51a148
+  ReservedCode1: ""
+  ContentPropagator: 001191340100MA8QP9WJ5400000
+  PropagateID: 472f7e3e-661d-4bc5-8410-bad0cf8f1663:766dc262-dc5d-47c3-8403-aa481e51a148
+  ReservedCode2: ""
+---

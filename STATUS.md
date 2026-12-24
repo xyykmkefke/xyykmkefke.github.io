@@ -39,3 +39,17 @@
 - 2026-12-24：建工作文件夹（独立 git 仓，`main`，初始 commit）；落盘 README / STATUS / M0-checklist / ADR 0001（提议中）/ 账号现状快照。
 - 2026-12-24：决策调研完成（技术栈 / 首页骨架 / 部署来源）→ `docs/research/决策调研-技术栈-骨架-部署来源-2026-12-24.md`；ADR 0001 补调研证据；M0 清单标上推荐项（待拍板）。
 - 2026-12-24 22:41：**用户拍板技术栈 = B · Astro**；ADR 0001 改「已采纳」；M0 §2 勾 B；Astro 脚手架落地（package.json / astro.config.mjs / `src/pages/index.astro` 占位页），`astro build` 验证通过。
+- 2026-12-24 22:45：写进 `docs/维护与扩展.md`（更新节奏：不用勤更新、内容驱动；拓展清单：文件即路由/内容集合/组件/双语/群岛…）；M0 §4 勾「更新方式 = 手动 sync → commit」与快照落地 `src/data/snapshot.json`。
+
+内容由AI生成
+
+---
+AIGC:
+  Label: "1"
+  ContentProducer: 001191340100MA8QP9WJ5400000
+  ProduceID: 472f7e3e-661d-4bc5-8410-bad0cf8f1663:66452a82-1ef9-4290-8a88-f4c6cde6b2bd
+  ReservedCode1: ""
+  ContentPropagator: 001191340100MA8QP9WJ5400000
+  PropagateID: 472f7e3e-661d-4bc5-8410-bad0cf8f1663:66452a82-1ef9-4290-8a88-f4c6cde6b2bd
+  ReservedCode2: ""
+---
