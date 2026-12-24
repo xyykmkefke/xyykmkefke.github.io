@@ -14,7 +14,7 @@ const projects = snapshot.repos.filter((r) => !site.exclude.includes(r.name));
 const active = projects.filter((r) => !r.archived);
 const archived = projects.filter((r) => r.archived);
 const ordered = [...active, ...archived];
-const liveDemos = snapshot.repos.filter((r) => r.has_pages).length;
+const liveDemos = projects.filter((r) => r.has_pages).length;
 const since = snapshot.user.created_at.slice(0, 4);
 
 type Repo = { name: string; description: string; language: string; archived: boolean; has_pages: boolean };

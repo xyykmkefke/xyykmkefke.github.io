@@ -91,7 +91,7 @@ def main() -> int:
     check("G6 list rows == projects", n_rows == len(projects), f"{n_rows} vs {len(projects)}")
 
     # G7 演示链接
-    pages_n = sum(1 for r in repos if r.get("has_pages"))
+    pages_n = sum(1 for r in projects if r.get("has_pages"))
     n_demo = html.count("Demo →")
     n_live = html.count("Live demo →")
     feat_pages = sum(1 for n in featured if by_name.get(n, {}).get("has_pages"))

@@ -14,7 +14,11 @@
     "cs2-schedule",
     "cyber-egg-memo"
   ],
-  "exclude": ["xyykmkefke", ".github"],
+  "exclude": [
+    "xyykmkefke",
+    ".github",
+    "xyykmkefke.github.io"
+  ],
   "summaries": {
     "bangumi-anime-library": "Bangumi anime library — browse, search, keep a watchlist; installs as an offline PWA.",
     "galgame-library": "Galgame browser and play-log PWA with built-in Bangumi entries.",
@@ -35,6 +39,7 @@
     "local-sync": "Sync CRDT snapshots to your own GitHub repo or Gist — local-first, offline queue.",
     "desktop-interaction-layer": "Desktop interaction layer: Tauri 2 + Rust transparent click-through window.",
     "webgpu-live-stage": "WebGPU live stage: VRM avatar + audio-reactive motion + Tauri desktop companion.",
-    "webgpu-render-kernel": "WebGPU render micro-kernel: render graph, compute particles, frustum culling, post chain."
+    "webgpu-render-kernel": "WebGPU render micro-kernel: render graph, compute particles, frustum culling, post chain.",
+    "evolve-compiler": "Domain-agnostic process-evolution compiler: keyed frame-sequence IR to deterministic frames, exported as single-file HTML/SVG."
   }
 }

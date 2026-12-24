@@ -1,6 +1,6 @@
 # STATUS
 
-- 状态：**已上线**（2026-12-24 23:02 起 <https://xyykmkefke.github.io/> 200；M0–M3 完成 · M4 回填未开始）
+- 状态：**已上线 · M0–M4 完成**（2026-12-24 23:02 起 <https://xyykmkefke.github.io/> 200；M4 回填 23:10 —— 除 Website 字段待用户手填）
 - 创建日期：2026-12-24
 - 最后更新：2026-12-24 23:12
 - 一句话说明：账号第 3 层「用户站」主入口（https://xyykmkefke.github.io/），把第 1 层 profile 与 7 个已上线项目站串成一张作品集门面
@@ -14,7 +14,7 @@
 | M1 | 拍板：技术栈（ADR 0001）、首页信息架构、精选项目清单与排序、明暗配色 | **已完成**（2026-12-24「全按建议来」；ADR 0002 记首页形态） |
 | M2 | 首版：页面源文件 + 数据快照 + 构建脚本 + 校验（不联网可重建） | **已完成**（2026-12-24）：sync.py → snapshot.json → index.astro + 组件 + 全局样式 → `npm run build`（12.5 KB HTML + CSS，**0 JS**）→ check.py G1–G9 全过 |
 | M3 | 上线：建 `xyykmkefke.github.io` 仓 → 开启 Pages（Source = GitHub Actions）→ push → 验 `https://xyykmkefke.github.io/` 200 + 资源引用 | **已完成**（2026-12-24 23:02）：API 建 Public 仓 → 推送 `main`（f654d2e）→ Pages 自动启用后被切到 `workflow` → 重跑 Deploy 成功 → 线上 12580 B 与本地 `dist/index.html` **逐字节一致**；`/favicon.svg` 200、`/_astro/index.qVyAVLoJ.css` 200；`/README.md` `/STATUS.md` `/package.json` 均 404（只发 `dist/`）；http→https 301 |
-| M4 | 回填：把主页 Website 字段指向主站；给 `cyber-egg-memo` / `cs2-schedule` 补 homepage 字段 | 未开始 |
+| M4 | 回填：把主页 Website 字段指向主站；给 `cyber-egg-memo` / `cs2-schedule` 补 homepage 字段 | **部分完成**（2026-12-24 23:10）：homepage 2/2 已补（API 200）；Pinned 已核 = 6 个（用户早先手置）；**Website 需用户手填**（token 只有 repo/workflow/gist/read:org/delete_repo，无 `user` scope → `PATCH /user` 404）；Sponsor 跳过 |
 
 ## 已知事实（2026-12-24 通过 GitHub API 核对）
 
@@ -43,3 +43,5 @@
 - 2026-12-24 22:49：用户「全按建议来」→ M0 清单全勾（ADR 0002）；首版首页写完：`scripts/sync.py`（拉 API → snapshot.json，22 仓 / 7 pages / 12 archived，collected_at 2026-12-24）、`src/data/site.json`（精选 5 + 20 条英文一句话）、`Base.astro` / `ProjectCard.astro` / `index.astro` / `global.css` / `favicon.svg`；`scripts/check.py` G1–G9 全过；`.github/workflows/deploy.yml` 写好（withastro/action@v6 → check → deploy-pages@v5）。截图抽查：1280（明/暗）+ 600 → ok。
 
 - 2026-12-24 23:00–23:02：**建仓并上线**——用户「你来建仓」；API `POST /user/repos` 建 `xyykmkefke/xyykmkefke.github.io`（Public，description/homepage 已填）→ 推 `main`（f654d2e，26 文件）→ GitHub 自动开 Pages 为 legacy（branch 直发，先出了一版 Jekyll 的 README 页）→ `PUT /pages {"build_type":"workflow"}` 切 Actions → 首跑成功但被 legacy 抢跑 → `workflow_dispatch` 重跑 Deploy 成功 → 线上与本地 `dist/index.html` 逐字节一致（12580 B）；详见 `docs/research/上线记录-2026-12-24.md`。
+- 2026-12-24 23:06–23:10：**M4 回填**——用户「继续」。`PATCH /repos/.../cyber-egg-memo`、`cs2-schedule` 的 `homepage` 设为 `https://xyykmkefke.github.io/<repo>/`（均 200，两个 URL 实测 200）；GraphQL `user.pinnedItems` 核出 **Pinned 已有 6 个**（bangumi-anime-library / galgame-library / light-novel-library / cs2-schedule / cyber-egg-memo / table-diff）；`PATCH /user {"blog":...}` → **404（token 无 `user` scope）**，Website 字段留给你在网页 Profile → Edit profile → Website 填 `https://xyykmkefke.github.io/`。
+- 2026-12-24 23:09：重跑 `sync.py`（带 token）→ 快照变 **24 仓 / 8 pages / 12 archived**：新增 `xyykmkefke.github.io`（本站自己）与 `evolve-compiler`（你新推的项目）。修正：`site.json` exclude 加本站自身 → 列表 21 行；`liveDemos` 改为按 `projects` 计数 → **7**（不是 8）；给 `evolve-compiler` 补英文一句话；`check.py` G7 的 `pages_n` 同口径改。build + check 全过；抽查 1280 截图正常（24 / 7 / 2022、21 行）。

@@ -50,7 +50,7 @@
 
 ## 6. 顺带要做的（M4，可在主站上线后一并做）
 
-- [ ] 主页 Website 字段填主站地址（第 2 层 ← 第 3 层）
-- [ ] 给 `cyber-egg-memo`、`cs2-schedule` 补 homepage 字段
-- [ ] Pinned 6 个仓库（可选，见上次对话的建议清单）
-- [ ] Sponsor / `FUNDING.yml`：**跳过**（2026-12-24 定）
+- [ ] 主页 Website 字段填主站地址（第 2 层 ← 第 3 层）—— ⚠️ **待你手填**：`PATCH /user` 404（token 无 `user` scope）。Profile → Edit profile → Website → `https://xyykmkefke.github.io/`
+- [x] 给 `cyber-egg-memo`、`cs2-schedule` 补 homepage 字段（2026-12-24 23:10，均 200；两个 URL 实测 200）
+- [x] Pinned 6 个仓库（2026-12-24 23:10 用 GraphQL `pinnedItems` 核：**已有 6 个**——bangumi-anime-library / galgame-library / light-novel-library / cs2-schedule / cyber-egg-memo / table-diff）
+- [x] Sponsor / `FUNDING.yml`：**跳过**（2026-12-24 定）
