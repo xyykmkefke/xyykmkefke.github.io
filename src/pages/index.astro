@@ -1,21 +1,112 @@
 ---
-// 占位首页：2026-12-24 技术栈拍板 B（Astro）后的脚手架验证页。
-// 骨架（A/B/C）、语言、精选清单待 M0 拍板后替换。
-const title = 'Deckard · xyykmkefke';
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import snapshot from '../data/snapshot.json';
+import site from '../data/site.json';
+
+const login = snapshot.user.login;
+const repoUrl = (name: string) => `https://github.com/${login}/${name}`;
+const demoUrl = (name: string) => `https://${login}.github.io/${name}/`;
+
+const byName = new Map(snapshot.repos.map((r) => [r.name, r]));
+const featured = site.featured.map((n) => byName.get(n)).filter((r) => Boolean(r));
+const projects = snapshot.repos.filter((r) => !site.exclude.includes(r.name));
+const active = projects.filter((r) => !r.archived);
+const archived = projects.filter((r) => r.archived);
+const ordered = [...active, ...archived];
+const liveDemos = snapshot.repos.filter((r) => r.has_pages).length;
+const since = snapshot.user.created_at.slice(0, 4);
+
+type Repo = { name: string; description: string; language: string; archived: boolean; has_pages: boolean };
+const summaryOf = (r: Repo) => site.summaries[r.name] ?? r.description ?? '';
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content="xyykmkefke.github.io — placeholder, scaffolding only" />
-  </head>
-  <body>
-    <main>
-      <h1>Deckard</h1>
-      <p>Scaffolding placeholder — 首页骨架待拍板后替换。</p>
+<Base title={site.title} description={site.description}>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="/">{site.name}</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#selected">Selected</a>
+        <a href="#all">All projects</a>
+        <a href={site.github}>GitHub ↗</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <p class="eyebrow">{site.handle} · primary</p>
+        <h1>{site.name}</h1>
+        <p class="tagline">{site.tagline}</p>
+        <p class="tagline2">{site.tagline2}</p>
+        <dl class="stats">
+          <div>
+            <dt>Public repos</dt>
+            <dd>{snapshot.user.public_repos}</dd>
+          </div>
+          <div>
+            <dt>Live demos</dt>
+            <dd>{liveDemos}</dd>
+          </div>
+          <div>
+            <dt>On GitHub since</dt>
+            <dd>{since}</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section id="selected" class="section">
+        <h2><span class="idx">01</span> Selected work</h2>
+        <div class="cards">
+          {
+            featured.map((r) => (
+              <ProjectCard
+                name={r.name}
+                summary={summaryOf(r)}
+                repoUrl={repoUrl(r.name)}
+                demoUrl={r.has_pages ? demoUrl(r.name) : undefined}
+                language={r.language}
+              />
+            ))
+          }
+        </div>
+      </section>
+
+      <section id="all" class="section">
+        <h2><span class="idx">02</span> All projects</h2>
+        <p class="lede">{active.length} active · {archived.length} archived · newest first</p>
+        <ol class="repos">
+          {
+            ordered.map((r, i) => (
+              <li class:list={['repo', { 'is-archived': r.archived }]}>
+                <span class="repo-num">{String(i + 1).padStart(2, '0')}</span>
+                <div>
+                  <div class="repo-head">
+                    <a class="repo-name" href={repoUrl(r.name)}>{r.name}</a>
+                    {r.language && <span class="repo-lang">{r.language}</span>}
+                    {r.archived && <span class="tag-archived">archived</span>}
+                    {r.has_pages && (
+                      <a class="repo-demo" href={demoUrl(r.name)}>
+                        Demo →
+                      </a>
+                    )}
+                  </div>
+                  <p class="repo-sum">{summaryOf(r)}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <section id="elsewhere" class="section elsewhere">
+        <h2><span class="idx">03</span> Elsewhere</h2>
+        <p><a href={site.github}>github.com/{site.handle} ↗</a></p>
+      </section>
     </main>
-  </body>
-</html>
+
+    <footer class="footer">
+      <p>Snapshot collected {snapshot.collected_at} · rebuilt offline from <code>src/data/snapshot.json</code>.</p>
+      <p>Built with Astro · MIT</p>
+    </footer>
+  </div>
+</Base>

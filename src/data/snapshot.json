@@ -1,0 +1,383 @@
+{
+  "schema": 1,
+  "collected_at": "2026-12-24",
+  "collector": "scripts/sync.py",
+  "source": "https://api.github.com/users/xyykmkefke",
+  "user": {
+    "login": "xyykmkefke",
+    "name": "Deckard",
+    "bio": "CS student ✦ Building a profile that rebuilds itself offline — SVG cards · gate-checked · zero third-party assets.",
+    "created_at": "2022-07-29",
+    "public_repos": 22,
+    "followers": 0
+  },
+  "repos": [
+    {
+      "name": "xyykmkefke",
+      "description": "GitHub profile README and SVG cards, generated offline from a public data snapshot",
+      "language": "",
+      "archived": false,
+      "has_pages": false,
+      "homepage": "",
+      "pushed_at": "2026-12-24",
+      "stars": 0,
+      "topics": [
+        "github-profile",
+        "profile-readme",
+        "svg"
+      ]
+    },
+    {
+      "name": "ui-commercial-critic",
+      "description": "",
+      "language": "JavaScript",
+      "archived": false,
+      "has_pages": false,
+      "homepage": "",
+      "pushed_at": "2026-12-24",
+      "stars": 0,
+      "topics": []
+    },
+    {
+      "name": "table-diff",
+      "description": "Visual diff for CSV/Parquet/JSONL/SQLite with git difftool (single binary, Windows GUI)",
+      "language": "Rust",
+      "archived": true,
+      "has_pages": false,
+      "homepage": "",
+      "pushed_at": "2026-12-24",
+      "stars": 0,
+      "topics": [
+        "cli",
+        "csv",
+        "diff",
+        "egui",
+        "excel",
+        "git-difftool",
+        "gui",
+        "jsonl",
+        "parquet",
+        "rust",
+        "sqlite"
+      ]
+    },
+    {
+      "name": "pwa-kit",
+      "description": "",
+      "language": "JavaScript",
+      "archived": false,
+      "has_pages": false,
+      "homepage": "",
+      "pushed_at": "2026-12-24",
+      "stars": 0,
+      "topics": []
+    },
+    {
+      "name": "light-novel-library",
+      "description": "Local-first light novel browser and read-log PWA with built-in Bangumi light novel entries",
+      "language": "JavaScript",
+      "archived": false,
+      "has_pages": true,
+      "homepage": "https://xyykmkefke.github.io/light-novel-library/",
+      "pushed_at": "2026-12-24",
+      "stars": 0,
+      "topics": [
+        "bangumi",
+        "light-novel",
+        "offline-first",
+        "pwa",
+        "reading"
+      ]
+    },
+    {
+      "name": "galgame-library",
+      "description": "Local-first Galgame browser and play-log PWA with built-in Bangumi galgame entries",
+      "language": "JavaScript",
+      "archived": false,
+      "has_pages": true,
+      "homepage": "https://xyykmkefke.github.io/galgame-library/",
+      "pushed_at": "2026-12-24",
+      "stars": 0,
+      "topics": [
+        "bangumi",
+        "galgame",
+        "offline-first",
+        "pwa",
+        "visual-novel"
+      ]
+    },
+    {
+      "name": "data-kit",
+      "description": "",
+      "language": "JavaScript",
+      "archived": false,
+      "has_pages": false,
+      "homepage": "",
+      "pushed_at": "2026-12-24",
+      "stars": 0,
+      "topics": []
+    },
+    {
+      "name": "cyber-egg-memo",
+      "description": "赛博鸡蛋备忘录：本地优先的免费 AI 额度台账（PWA，GitHub Pages 本地版）",
+      "language": "TypeScript",
+      "archived": false,
+      "has_pages": true,
+      "homepage": "",
+      "pushed_at": "2026-12-24",
+      "stars": 0,
+      "topics": [
+        "ai",
+        "local-first",
+        "pwa",
+        "quota-tracker",
+        "svelte",
+        "typescript"
+      ]
+    },
+    {
+      "name": "cs2-schedule",
+      "description": "CS2 赛事赛程与比分 PWA（数据来自 Liquipedia）",
+      "language": "JavaScript",
+      "archived": false,
+      "has_pages": true,
+      "homepage": "",
+      "pushed_at": "2026-12-24",
+      "stars": 0,
+      "topics": [
+        "cs2",
+        "esports",
+        "javascript",
+        "liquipedia",
+        "pwa",
+        "schedule"
+      ]
+    },
+    {
+      "name": "bangumi-anime-library",
+      "description": "Local-first Bangumi anime library: browse, search, watchlist and offline PWA",
+      "language": "JavaScript",
+      "archived": false,
+      "has_pages": true,
+      "homepage": "https://xyykmkefke.github.io/bangumi-anime-library/",
+      "pushed_at": "2026-12-24",
+      "stars": 0,
+      "topics": [
+        "anime",
+        "bangumi",
+        "offline-first",
+        "pwa",
+        "watchlist"
+      ]
+    },
+    {
+      "name": "indextts-ryo-recipe",
+      "description": "IndexTTS 2.5 单角色语音微调工程配方：代码/文档/配置（不含音频与权重）",
+      "language": "Python",
+      "archived": true,
+      "has_pages": false,
+      "homepage": "",
+      "pushed_at": "2026-12-22",
+      "stars": 0,
+      "topics": [
+        "indextts",
+        "lora",
+        "python",
+        "tts",
+        "voice-cloning"
+      ]
+    },
+    {
+      "name": "eval-loop",
+      "description": "可验证文生图评估环：VLM 打分回填骨架参数，确定性重渲染闭环",
+      "language": "JavaScript",
+      "archived": true,
+      "has_pages": false,
+      "homepage": "",
+      "pushed_at": "2026-12-22",
+      "stars": 0,
+      "topics": [
+        "evaluation",
+        "feedback-loop",
+        "generative-art",
+        "javascript",
+        "vlm"
+      ]
+    },
+    {
+      "name": "gameshot-vault",
+      "description": "Unify game screenshots into a cover gallery + offline OCR search (Windows, single-machine)",
+      "language": "Python",
+      "archived": true,
+      "has_pages": false,
+      "homepage": "",
+      "pushed_at": "2026-12-21",
+      "stars": 0,
+      "topics": [
+        "gallery",
+        "ocr",
+        "offline-first",
+        "pyinstaller",
+        "python",
+        "screenshots",
+        "steam",
+        "windows"
+      ]
+    },
+    {
+      "name": "webgpu-render-kernel",
+      "description": "WebGPU 现代渲染微内核：Render Graph + Compute 粒子/视锥剔除 + 后处理链（TS + WGSL）",
+      "language": "TypeScript",
+      "archived": true,
+      "has_pages": false,
+      "homepage": "",
+      "pushed_at": "2026-12-18",
+      "stars": 0,
+      "topics": [
+        "compute-shader",
+        "rendering",
+        "typescript",
+        "webgpu",
+        "wgsl"
+      ]
+    },
+    {
+      "name": "webgpu-live-stage",
+      "description": "WebGPU 实时 Live 舞台：VRM 角色 + 音频物理律动 + Tauri 透明桌面伴侣",
+      "language": "TypeScript",
+      "archived": true,
+      "has_pages": false,
+      "homepage": "",
+      "pushed_at": "2026-12-18",
+      "stars": 0,
+      "topics": [
+        "audio-reactive",
+        "tauri",
+        "three-js",
+        "typescript",
+        "vrm",
+        "webgpu"
+      ]
+    },
+    {
+      "name": "text2skeleton",
+      "description": "可验证文生图语义层：LLM 将自然语言转 genart 骨架 JSON（schema 校验 + 重试）",
+      "language": "JavaScript",
+      "archived": true,
+      "has_pages": false,
+      "homepage": "",
+      "pushed_at": "2026-12-18",
+      "stars": 0,
+      "topics": [
+        "generative-art",
+        "javascript",
+        "llm",
+        "schema",
+        "text-to-svg"
+      ]
+    },
+    {
+      "name": "neon-four2",
+      "description": "NEON FOUR2 - use exactly four 2s to build the target number | zero-dependency single-file puzzle | Atlas",
+      "language": "JavaScript",
+      "archived": true,
+      "has_pages": true,
+      "homepage": "https://xyykmkefke.github.io/neon-four2/",
+      "pushed_at": "2026-12-18",
+      "stars": 0,
+      "topics": [
+        "cyberpunk",
+        "fun",
+        "html5",
+        "math",
+        "parody",
+        "puzzle",
+        "single-file",
+        "toy",
+        "zero-dependency"
+      ]
+    },
+    {
+      "name": "local-sync",
+      "description": "把 CRDT 快照同步到自己的 GitHub 仓库或 Gist：本地优先、离线队列、单写者保护（Gist 走租约，仓库后端走真 CAS）",
+      "language": "JavaScript",
+      "archived": true,
+      "has_pages": true,
+      "homepage": "https://github.com/xyykmkefke/local-sync#readme",
+      "pushed_at": "2026-12-18",
+      "stars": 0,
+      "topics": [
+        "crdt",
+        "gist",
+        "local-first",
+        "loro",
+        "offline-first",
+        "yjs"
+      ]
+    },
+    {
+      "name": "genart-runtime",
+      "description": "可复现生成艺术运行时：作品包格式 genart/1 + IR + SVG/Canvas/WebGL 三渲染器 + G1-G7 质量门禁 + 单文件画廊（7 算法 x 28 作品）",
+      "language": "JavaScript",
+      "archived": true,
+      "has_pages": false,
+      "homepage": "",
+      "pushed_at": "2026-12-18",
+      "stars": 0,
+      "topics": [
+        "creative-coding",
+        "generative-art",
+        "procedural-generation",
+        "svg",
+        "webgl"
+      ]
+    },
+    {
+      "name": "desktop-interaction-layer",
+      "description": "轻量桌面空间交互层：Tauri 2 + Rust 透明穿透窗口 + 开发者状态感知",
+      "language": "TypeScript",
+      "archived": true,
+      "has_pages": false,
+      "homepage": "",
+      "pushed_at": "2026-12-18",
+      "stars": 0,
+      "topics": [
+        "desktop",
+        "rust",
+        "tauri",
+        "transparency",
+        "typescript",
+        "windows"
+      ]
+    },
+    {
+      "name": "agent-guard",
+      "description": "Agent 执行前的边界层：统一策略文件 + 三态裁决 + 审批队列 + 审计链",
+      "language": "JavaScript",
+      "archived": true,
+      "has_pages": false,
+      "homepage": "",
+      "pushed_at": "2026-12-18",
+      "stars": 0,
+      "topics": [
+        "agent",
+        "approval-queue",
+        "audit-log",
+        "javascript",
+        "policy-engine",
+        "safety"
+      ]
+    },
+    {
+      "name": ".github",
+      "description": "Account-wide default community health files",
+      "language": "",
+      "archived": false,
+      "has_pages": false,
+      "homepage": "",
+      "pushed_at": "2026-12-17",
+      "stars": 0,
+      "topics": []
+    }
+  ]
+}

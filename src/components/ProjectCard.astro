@@ -1,0 +1,25 @@
+---
+interface Props {
+  name: string;
+  summary: string;
+  repoUrl: string;
+  demoUrl?: string;
+  language?: string;
+}
+
+const { name, summary, repoUrl, demoUrl, language } = Astro.props;
+---
+
+<article class="card">
+  <h3><a href={repoUrl}>{name}</a></h3>
+  <p class="card-summary">{summary}</p>
+  <p class="card-meta">{language && <span class="pill">{language}</span>}</p>
+  <p class="card-links">
+    {demoUrl && (
+      <a class="demo" href={demoUrl}>
+        Live demo →
+      </a>
+    )}
+    <a href={repoUrl}>Source →</a>
+  </p>
+</article>

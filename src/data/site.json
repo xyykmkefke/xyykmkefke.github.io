@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "name": "Deckard",
+  "handle": "xyykmkefke",
+  "title": "Deckard · xyykmkefke",
+  "description": "Local-first tools for anime, visual novels, light novels, game screenshots, and table diffs — offline, gate-checked, disk-saved.",
+  "tagline": "Local-first tools for anime, visual novels, light novels, game screenshots, and table diffs.",
+  "tagline2": "Offline, gate-checked, disk-saved.",
+  "github": "https://github.com/xyykmkefke",
+  "featured": [
+    "bangumi-anime-library",
+    "galgame-library",
+    "light-novel-library",
+    "cs2-schedule",
+    "cyber-egg-memo"
+  ],
+  "exclude": ["xyykmkefke", ".github"],
+  "summaries": {
+    "bangumi-anime-library": "Bangumi anime library — browse, search, keep a watchlist; installs as an offline PWA.",
+    "galgame-library": "Galgame browser and play-log PWA with built-in Bangumi entries.",
+    "light-novel-library": "Light novel browser and read-log PWA with built-in Bangumi entries.",
+    "cs2-schedule": "CS2 match schedule and live scores PWA — data from Liquipedia.",
+    "cyber-egg-memo": "Local-first ledger for your free AI quotas (PWA).",
+    "ui-commercial-critic": "UI/UX audit compiler: headless-browser evidence plus a release gate.",
+    "pwa-kit": "Shared PWA infrastructure — CSP hash gate, version bump, CI template.",
+    "data-kit": "Shared data-layer pure functions, one source synced into three repos.",
+    "table-diff": "Visual diff for CSV / Parquet / JSONL / SQLite, with git difftool support.",
+    "indextts-ryo-recipe": "Single-character voice fine-tuning recipe for IndexTTS 2.5 (code and config only).",
+    "eval-loop": "Verifiable text-to-image evaluation loop: VLM scores feed back into skeleton parameters.",
+    "gameshot-vault": "Game screenshots into one cover gallery, plus offline OCR search on Windows.",
+    "neon-four2": "NEON FOUR2 — use exactly four 2s to build the target number. Single-file, zero-dependency puzzle.",
+    "genart-runtime": "Reproducible generative-art runtime: genart/1 package format, SVG/Canvas/WebGL renderers, quality gates.",
+    "text2skeleton": "LLM turns natural language into a validated genart skeleton JSON (schema check + retry).",
+    "agent-guard": "Boundary layer before agent actions: policy file, three-way verdict, approval queue, audit chain.",
+    "local-sync": "Sync CRDT snapshots to your own GitHub repo or Gist — local-first, offline queue.",
+    "desktop-interaction-layer": "Desktop interaction layer: Tauri 2 + Rust transparent click-through window.",
+    "webgpu-live-stage": "WebGPU live stage: VRM avatar + audio-reactive motion + Tauri desktop companion.",
+    "webgpu-render-kernel": "WebGPU render micro-kernel: render graph, compute particles, frustum culling, post chain."
+  }
+}
