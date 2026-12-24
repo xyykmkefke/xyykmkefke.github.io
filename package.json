@@ -8,7 +8,9 @@
     "build": "astro build",
     "preview": "astro preview",
     "sync": "python scripts/sync.py",
-    "check": "python scripts/check.py"
+    "check": "python scripts/check.py",
+    "evidence": "python scripts/evidence.py",
+    "linkcheck": "python scripts/linkcheck.py"
   },
   "dependencies": {
     "astro": "7.5.3"

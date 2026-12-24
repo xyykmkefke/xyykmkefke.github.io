@@ -17,9 +17,9 @@
 | 层 | 方案 | 状态 |
 |---|---|---|
 | 1 | ① Profile README | ✅ 已封版（15 门禁，2026-12-21 冻结点） |
-| 2 | ② 官方资料字段 | 🟡 头像 / Name / Bio 已填；Website、社交链接、Company、Location 空；Sponsor 未启用 |
+| 2 | ② 官方资料字段 | 🟡 头像 / Name / Bio / **Website（= 主站）** 已填；`cyber-egg-memo`、`cs2-schedule` homepage 已补；Pinned 6 个；社交链接 / Company / Location 仍空；Sponsor 未启用 |
 | 2 | ③ Organization profile | — 不适用 |
-| 3 | ④ 用户站 **（本仓）** | 🟡 **首版已写+构建通过**（2026-12-24），待建仓上线 |
+| 3 | ④ 用户站 **（本仓）** | ✅ **已上线**（2026-12-24 23:02，<https://xyykmkefke.github.io/> 200）；v0 毛坯：首页 1 页 + 21 个项目详情页 |
 | 3 | ⑤ 项目站 7 个 | ✅ 全部 200 在线，2 个 homepage 字段未填 |
 | 3 | ⑥ 第三方聚合页 | 未做，低优先 |
 
@@ -33,9 +33,10 @@
 
 英文 · 单页 · 极简首屏 + 精选 5 张卡 + 全部项目列表：
 
-1. **Hero**：Deckard · 一句话定位（复用 Profile README 身份句）· 3 个数字（Public repos 22 · Live demos 7 · On GitHub since 2022）
+1. **Hero**：Deckard · 一句话定位（复用 Profile README 身份句）· 3 个数字（Public repos 24 · Live demos 7 · On GitHub since 2022）
 2. **01 Selected work**：5 张卡（bangumi-anime-library · galgame-library · light-novel-library · cs2-schedule · cyber-egg-memo）—— 名 / 一句 / 语言 / `Live demo →` / `Source →`
-3. **02 All projects**：20 个（排除 profile 仓与 `.github`）；活跃在前、归档在后（带 `archived` 标）；7 个有 Pages 的都带 `Demo →`
+3. **02 All projects**：21 个（排除 profile 仓、`.github`、本站自己）；活跃在前、归档在后（带 `archived` 标）；7 个有 Pages 的都带 `Demo →`；每行另有 `repo ↗`
+7. **项目详情页 `/p/<name>/`**：21 页——一句话 / Live demo / Source / Status·Language·Last push / Topics / **Evidence**（README 原文核验过的 claim）/ 上一项·下一项
 4. **03 Elsewhere**：GitHub 链接
 5. **Footer**：快照日期 + `src/data/snapshot.json` + Astro · MIT
 
@@ -69,15 +70,19 @@ xyykmkefke.github.io/
 ├── package.json              依赖：astro 7.5.3（唯一依赖）；dist/ 不入库
 ├── src/
 │   ├── data/snapshot.json    GitHub API 数据快照（sync.py 产出，带 collected_at）
-│   ├── data/site.json        手工覆盖：文案 / 精选顺序 / 20 条英文一句话
+│   ├── data/site.json        手工覆盖：文案 / 精选顺序 / 21 条英文一句话
+│   ├── data/evidence.json    手工 claim + 原文 needle（evidence.py 核验，带 checked_at）
 │   ├── layouts/Base.astro    html 壳：meta、canonical、favicon、主题色
-│   ├── components/ProjectCard.astro   精选卡
+│   ├── components/ProjectCard.astro · SiteHeader.astro · SiteFooter.astro
 │   ├── pages/index.astro     首页
+│   ├── pages/p/[name].astro  项目详情页（21 页，getStaticPaths 来自快照）
 │   └── styles/global.css     CSS 变量 + 明暗双主题
 ├── public/favicon.svg
 ├── scripts/
 │   ├── sync.py               GitHub API → snapshot.json（唯一联网的一步）
-│   └── check.py              门禁（G1–G9：快照/精选/文案/产物/外链/计数/日期/占位符）
+│   ├── evidence.py           claim 的 needle 对 README 原文核验 → evidence.json 的 ok + checked_at
+│   ├── linkcheck.py          链接巡检（主站 + 21 仓库 + 7 演示 = 29 条）→ docs/research/链接巡检-<date>.md
+│   └── check.py              门禁 G1–G11（快照/精选/文案/产物/外链/计数/日期/占位符 + 详情页 + 证据）
 ├── .github/workflows/deploy.yml   Actions：withastro/action → check → deploy-pages
 └── tests/                    断言测试（待写）
 ```

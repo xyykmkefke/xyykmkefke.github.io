@@ -405,3 +405,107 @@ h1 {
     grid-template-columns: 1.8rem minmax(0, 1fr);
   }
 }
+/* ---------- project detail page ---------- */
+
+.crumb {
+  padding-top: 20px;
+  font-size: 0.85rem;
+}
+.crumb a {
+  color: var(--muted);
+  text-decoration: none;
+}
+.crumb a:hover,
+.crumb a:focus-visible {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.detail-head {
+  padding: 18px 0 0;
+}
+.detail-head h1 {
+  font-size: clamp(2rem, 5.5vw, 3.2rem);
+  overflow-wrap: anywhere;
+}
+
+.detail-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  margin: 1.25rem 0 0;
+  font-size: 0.95rem;
+}
+.detail-links .demo {
+  font-weight: 600;
+  text-decoration-color: var(--accent);
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem 2.5rem;
+  margin: 2rem 0 0;
+  padding: 1rem 0 0;
+  border-top: 1px solid var(--line);
+}
+.facts dt {
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.facts dd {
+  margin: 0.1rem 0 0;
+  font-family: var(--mono);
+  font-size: 0.98rem;
+}
+
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+}
+
+.claims {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+.claims li {
+  margin: 0.3rem 0;
+}
+.claims li::marker {
+  color: var(--accent);
+}
+
+.pn {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 56px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 0.85rem;
+}
+.pn a {
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.pn a:hover,
+.pn a:focus-visible {
+  text-decoration: underline;
+}
+
+/* rows: repo link beside the demo link */
+.repo-repo {
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+.repo-repo:hover,
+.repo-repo:focus-visible {
+  color: var(--ink);
+  text-decoration: underline;
+}

@@ -1,0 +1,103 @@
+---
+import Base from '../../layouts/Base.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import snapshot from '../../data/snapshot.json';
+import site from '../../data/site.json';
+import evidence from '../../data/evidence.json';
+
+export function getStaticPaths() {
+  const projects = snapshot.repos.filter((r) => !site.exclude.includes(r.name));
+  return projects.map((r) => ({ params: { name: r.name } }));
+}
+
+const { name } = Astro.params;
+const r = snapshot.repos.find((x) => x.name === name);
+if (!r) throw new Error(`unknown project: ${name}`);
+
+const login = snapshot.user.login;
+const summary = site.summaries[name as keyof typeof site.summaries] ?? r.description ?? '';
+const repoUrl = `https://github.com/${login}/${name}`;
+const demoUrl = r.has_pages ? `https://${login}.github.io/${name}/` : null;
+const claims = (evidence.repos[name as keyof typeof evidence.repos] ?? []).filter((c) => c.ok);
+
+const projects = snapshot.repos.filter((x) => !site.exclude.includes(x.name));
+const ordered = [...projects.filter((x) => !x.archived), ...projects.filter((x) => x.archived)];
+const i = ordered.findIndex((x) => x.name === name);
+const prev = ordered[(i - 1 + ordered.length) % ordered.length];
+const next = ordered[(i + 1) % ordered.length];
+---
+
+<Base title={`${name} · ${site.name}`} description={summary}>
+  <div class="wrap">
+    <SiteHeader />
+
+    <main id="main">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <a href="/#all">← All projects</a>
+      </nav>
+
+      <header class="detail-head">
+        <h1>{name}</h1>
+        <p class="tagline">{summary}</p>
+        <p class="detail-links">
+          {demoUrl && (
+            <a class="demo" href={demoUrl}>
+              Live demo →
+            </a>
+          )}
+          <a href={repoUrl}>Source →</a>
+        </p>
+      </header>
+
+      <dl class="facts">
+        <div>
+          <dt>Status</dt>
+          <dd>{r.archived ? 'Archived' : 'Active'}</dd>
+        </div>
+        {r.language && (
+          <div>
+            <dt>Language</dt>
+            <dd>{r.language}</dd>
+          </div>
+        )}
+        <div>
+          <dt>Last push</dt>
+          <dd>{r.pushed_at}</dd>
+        </div>
+      </dl>
+
+      {r.topics.length > 0 && (
+        <section class="section">
+          <h2>Topics</h2>
+          <p class="topics">
+            {r.topics.map((t) => (
+              <span class="pill">{t}</span>
+            ))}
+          </p>
+        </section>
+      )}
+
+      {claims.length > 0 && (
+        <section class="section">
+          <h2>Evidence</h2>
+          <ul class="claims">
+            {claims.map((c) => (
+              <li>{c.claim}</li>
+            ))}
+          </ul>
+          <p class="lede">
+            Each line is a claim from the repo README, re-checked verbatim on {evidence.checked_at}.
+          </p>
+        </section>
+      )}
+
+      <nav class="pn" aria-label="Project pager">
+        <a href={`/p/${prev.name}/`}>← {prev.name}</a>
+        <a href={`/p/${next.name}/`}>{next.name} →</a>
+      </nav>
+    </main>
+
+    <SiteFooter />
+  </div>
+</Base>

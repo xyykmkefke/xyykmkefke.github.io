@@ -1,0 +1,219 @@
+{
+  "schema": 1,
+  "checked_at": "2026-12-25",
+  "note": "Claims are hand-written in English; each carries a verbatim needle from the repo README. scripts/evidence.py re-checks every needle; only ok=true claims are shown on the site.",
+  "repos": {
+    "bangumi-anime-library": [
+      {
+        "claim": "Built-in Bangumi seasonal anime data, 1990–2026 — no account, no backend",
+        "needle": "1990–2026",
+        "ok": true
+      },
+      {
+        "claim": "Release v1.6.79",
+        "needle": "v1.6.79",
+        "ok": true
+      }
+    ],
+    "galgame-library": [
+      {
+        "claim": "9,077 Japanese titles in the library (Bangumi core + VNDB expansion)",
+        "needle": "9077 部日系作品",
+        "ok": true
+      },
+      {
+        "claim": "Release v2.56.0",
+        "needle": "v2.56.0",
+        "ok": true
+      }
+    ],
+    "light-novel-library": [
+      {
+        "claim": "15,047 entries (6,142 core + 8,905 volumes)",
+        "needle": "合计 15047 条",
+        "ok": true
+      },
+      {
+        "claim": "308 automated acceptance checks",
+        "needle": "自动化验收 308 项",
+        "ok": true
+      },
+      {
+        "claim": "Release v1.28.6",
+        "needle": "v1.28.6",
+        "ok": true
+      }
+    ],
+    "cs2-schedule": [
+      {
+        "claim": "Data scraped at build time into static JSON — zero framework at runtime",
+        "needle": "构建期抓取为静态 JSON，前端运行时零框架依赖",
+        "ok": true
+      },
+      {
+        "claim": "Source data: Liquipedia",
+        "needle": "Liquipedia",
+        "ok": true
+      }
+    ],
+    "cyber-egg-memo": [
+      {
+        "claim": "Release v1.9.5",
+        "needle": "v1.9.5",
+        "ok": true
+      },
+      {
+        "claim": "Local IndexedDB storage first",
+        "needle": "IndexedDB",
+        "ok": true
+      }
+    ],
+    "evolve-compiler": [
+      {
+        "claim": "47/47 tests pass",
+        "needle": "47/47 测试",
+        "ok": true
+      },
+      {
+        "claim": "Output isolated in Shadow DOM",
+        "needle": "Shadow DOM 隔离",
+        "ok": true
+      },
+      {
+        "claim": "Output target < 30 KB",
+        "needle": "<30KB",
+        "ok": true
+      }
+    ],
+    "ui-commercial-critic": [
+      {
+        "claim": "v5.3",
+        "needle": "v5.3",
+        "ok": true
+      },
+      {
+        "claim": "Gatekeeper: 6 hard blocks + 4 soft warnings",
+        "needle": "6 项硬阻断 + 4 项软警告",
+        "ok": true
+      }
+    ],
+    "pwa-kit": [
+      {
+        "claim": "Shared infrastructure across five PWA repos",
+        "needle": "五仓共享基建",
+        "ok": true
+      },
+      {
+        "claim": "check-csp.mjs — CSP inline-script hash gate",
+        "needle": "check-csp.mjs",
+        "ok": true
+      }
+    ],
+    "data-kit": [
+      {
+        "claim": "Single source synced into three repos; CI checks a sha256",
+        "needle": "data-kit.sha256",
+        "ok": true
+      },
+      {
+        "claim": "Each repo's CI is a single-repo checkout",
+        "needle": "单仓 checkout",
+        "ok": true
+      }
+    ],
+    "table-diff": [
+      {
+        "claim": "Single binary; visual diff of CSV / Parquet / JSONL / SQLite",
+        "needle": "单二进制、本地可视化对比 CSV / Parquet / JSONL / SQLite",
+        "ok": true
+      },
+      {
+        "claim": "Works as a git difftool",
+        "needle": "git difftool",
+        "ok": true
+      }
+    ],
+    "indextts-ryo-recipe": [
+      {
+        "claim": "v1 (36 hand-trimmed full sentences) is the only working base",
+        "needle": "36 条精裁完整句",
+        "ok": true
+      },
+      {
+        "claim": "IndexTTS 2.5 + LoRA",
+        "needle": "IndexTTS 2.5",
+        "ok": true
+      }
+    ],
+    "eval-loop": [
+      {
+        "claim": "Verifiable text-to-image evaluation loop",
+        "needle": "可验证文生图的评估环",
+        "ok": true
+      }
+    ],
+    "gameshot-vault": [
+      {
+        "claim": "Offline OCR search over screenshot text",
+        "needle": "离线 OCR 按台词 / 画面文字搜截图",
+        "ok": true
+      }
+    ],
+    "neon-four2": [
+      {
+        "claim": "Single file, zero dependencies, zero network calls",
+        "needle": "Single file, zero dependencies, zero network calls",
+        "ok": true
+      }
+    ],
+    "genart-runtime": [
+      {
+        "claim": "Ten algorithms",
+        "needle": "十个算法",
+        "ok": true
+      }
+    ],
+    "text2skeleton": [
+      {
+        "claim": "The LLM fills geometry parameters — it does not paint pixels",
+        "needle": "LLM 只填几何参数表，不画像素",
+        "ok": true
+      }
+    ],
+    "agent-guard": [
+      {
+        "claim": "A diffable text policy file: guard.policy",
+        "needle": "guard.policy",
+        "ok": true
+      }
+    ],
+    "local-sync": [
+      {
+        "claim": "Syncs CRDT snapshots to your own repo or Gist",
+        "needle": "CRDT",
+        "ok": true
+      }
+    ],
+    "desktop-interaction-layer": [
+      {
+        "claim": "Rust / Tauri transparent click-through window",
+        "needle": "Rust",
+        "ok": true
+      }
+    ],
+    "webgpu-live-stage": [
+      {
+        "claim": "VRM 1.0 character with audio-reactive motion",
+        "needle": "VRM 1.0",
+        "ok": true
+      }
+    ],
+    "webgpu-render-kernel": [
+      {
+        "claim": "Render Graph with zero-GC resource pools",
+        "needle": "Render Graph",
+        "ok": true
+      }
+    ]
+  }
+}

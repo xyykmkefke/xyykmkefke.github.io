@@ -17,6 +17,7 @@
 """
 from __future__ import annotations
 
+import html as html_mod
 import json
 import re
 import sys
@@ -71,16 +72,21 @@ def main() -> int:
     cjk = [n for n in (r["name"] for r in projects) if re.search(r"[\u4e00-\u9fff]", sums.get(n, ""))]
     check("G3 summaries are English (no CJK)", not cjk, ", ".join(cjk))
 
-    # G4 产物
+    # G4 产物（全站所有页面）
     if not HTML.exists():
         print("missing dist/index.html; run `npm run build` first")
         return 1
+    pages = sorted((ROOT / "dist").rglob("*.html"))
+    all_html = [p.read_text(encoding="utf-8") for p in pages]
     html = HTML.read_text(encoding="utf-8")
-    check("G4 no <script> in output", "<script" not in html)
-    check("G4 has <h1>", "<h1>" in html)
+    check("G4 no <script> in any page", not any("<script" in h for h in all_html))
+    check("G4 every page has <h1>", all("<h1>" in h for h in all_html), f"{sum('<h1>' in h for h in all_html)}/{len(all_html)}")
+    check("G4 page count == 1 + projects", len(pages) == 1 + len(projects), f"{len(pages)} vs {1 + len(projects)}")
 
-    # G5 外链
-    hosts = set(re.findall(r"https?://([^/\"'\s>]+)", html))
+    # G5 外链（全站所有页面）
+    hosts = set()
+    for h in all_html:
+        hosts |= set(re.findall(r"https?://([^/\"'\s>]+)", h))
     bad = hosts - ALLOWED_HOSTS
     check("G5 only allowed external hosts", not bad, ", ".join(bad))
 
@@ -103,6 +109,33 @@ def main() -> int:
 
     # G9 占位符
     check("G9 no template placeholders", "{title}" not in html and "TODO" not in html)
+
+    # G10 详情页
+    detail_dir = ROOT / "dist" / "p"
+    detail_files = sorted(detail_dir.glob("*/index.html")) if detail_dir.exists() else []
+    names = {f.parent.name for f in detail_files}
+    check("G10 detail page per project", names == {r["name"] for r in projects}, f"{len(names)} vs {len(projects)}")
+    missing_detail = [n for n in (r["name"] for r in projects) if f'href="/p/{n}/"' not in html]
+    check("G10 index links to every detail page", not missing_detail, ", ".join(missing_detail))
+
+    # G11 证据：claims 有 checked_at；ok 的 claim 出现在对应详情页；每条详情页的 Evidence 段都有出处说明
+    ev_path = ROOT / "src" / "data" / "evidence.json"
+    ev = json.loads(ev_path.read_text(encoding="utf-8")) if ev_path.exists() else {}
+    check("G11 evidence.checked_at is YYYY-MM-DD", bool(DATE_RE.match(ev.get("checked_at", ""))))
+    ev_repos = ev.get("repos", {})
+    ok_claims = sum(1 for v in ev_repos.values() for c in v if c.get("ok"))
+    check("G11 at least one verified claim per featured repo", all(any(c.get("ok") for c in ev_repos.get(n, [])) for n in featured))
+    missing_claims = []
+    for n, cs in ev_repos.items():
+        f = detail_dir / n / "index.html"
+        if not f.exists():
+            continue
+        t = html_mod.unescape(f.read_text(encoding="utf-8"))  # Astro escapes & < > ' in text nodes
+        for c in cs:
+            if c.get("ok") and c["claim"] not in t:
+                missing_claims.append(f"{n}: {c['claim'][:40]}")
+    check("G11 verified claims shown on detail pages", not missing_claims, "; ".join(missing_claims[:3]))
+    print(f"     evidence: {ok_claims} verified claims across {sum(1 for v in ev_repos.values() if any(c.get('ok') for c in v))} repos")
 
     print()
     if fails:
