@@ -52,9 +52,17 @@ xyykmkefke.github.io/
 ├── LICENSE                   MIT
 ├── docs/
 │   ├── M0-checklist.md       立项核对清单（建仓前要拍板的事）
-│   ├── decisions/            ADR 索引 + 0001 技术栈（提议中）
-│   └── research/             账号现状快照（2026-12-24）
-├── src/                      页面源文件（待 M1 后填）
-├── scripts/                  构建 / 校验脚本（待写）
+│   ├── decisions/            ADR 索引 + 0001 技术栈（已采纳 B · Astro）
+│   └── research/             账号现状快照、参考站点、决策调研（2026-12-24）
+├── astro.config.mjs          Astro 配置（site: https://xyykmkefke.github.io）
+├── package.json              依赖：astro 7.5.3（唯一依赖）；dist/ 不入库
+├── src/pages/index.astro     占位首页（脚手架验证用，待骨架拍板后替换）
+├── scripts/                  数据 sync / 校验脚本（待写）
 └── tests/                    断言测试（待写）
 ```
+
+## 技术栈（ADR 0001，2026-12-24 已采纳）
+
+- **Astro 7.5.3**（`output: 'static'`，默认零 JS）→ `npm run build` → `dist/`
+- 部署：**GitHub Actions**（待 M0 §2 勾确认）→ `upload-pages-artifact` → `deploy-pages`
+- 实测定性：188 包 / 169 MB 工具链，Node ≥ 22.23.4；最小页产物 377 字节 HTML、0 JS

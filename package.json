@@ -1,0 +1,14 @@
+{
+  "name": "xyykmkefke-github-io",
+  "private": true,
+  "type": "module",
+  "description": "xyykmkefke · 用户站主入口（https://xyykmkefke.github.io/）",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "7.5.3"
+  }
+}

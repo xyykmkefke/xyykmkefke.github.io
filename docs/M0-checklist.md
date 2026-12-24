@@ -12,10 +12,10 @@
 
 ## 2. 技术栈（详见 `docs/decisions/0001-tech-stack.md`）
 
-- [ ] 选 A：零依赖静态站（手写 HTML/CSS/JS + Python 标准库生成器）← 推荐，与 profile 线同哲学（→ 调研：推荐 A）
-- [ ] 选 B：Astro（内容集合 + 组件，多一个 node 工具链）
+- [ ] 选 A：零依赖静态站（手写 HTML/CSS/JS + Python 标准库生成器）（→ 调研：推荐 A）
+- [x] **选 B：Astro ✅ 2026-12-24 用户拍板**（→ 决策见 ADR 0001）
 - [ ] 选 C：Vite + 任一框架
-- [ ] 拍板部署来源：`Deploy from a branch`（main / root）还是 GitHub Actions（→ 调研：推荐 Actions，只发 `public/`）
+- [ ] 拍板部署来源：`Deploy from a branch`（main / root）还是 GitHub Actions（→ 调研：推荐 Actions，只发 `dist/`；B 配套也走 Actions）
 
 ## 3. 首页信息架构
 
