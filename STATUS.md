@@ -1,0 +1,39 @@
+# STATUS
+
+- 状态：立项中（2026-12-24 建工作文件夹；**仓库未建、页面未写**）
+- 创建日期：2026-12-24
+- 最后更新：2026-12-24
+- 一句话说明：账号第 3 层「用户站」主入口（https://xyykmkefke.github.io/），把第 1 层 profile 与 7 个已上线项目站串成一张作品集门面
+- 归档原因：无
+
+## 阶段进度
+
+| 阶段 | 内容 | 状态 |
+|---|---|---|
+| M0 | 立项：建工作文件夹、盘点账号现状（22 仓 / 7 个 Pages 在线 / 资料字段缺口） | **已完成**（2026-12-24，见 `docs/research/账号现状-2026-12-24.md`） |
+| M1 | 拍板：技术栈（ADR 0001）、首页信息架构、精选项目清单与排序、明暗配色 | 未开始 |
+| M2 | 首版：页面源文件 + 数据快照 + 构建脚本 + 校验（不联网可重建） | 未开始 |
+| M3 | 上线：建 `xyykmkefke.github.io` 仓 → 开启 Pages → 验证 `https://xyykmkefke.github.io/` 200 + 资源引用 | 未开始 |
+| M4 | 回填：把主页 Website 字段指向主站；给 `cyber-egg-memo` / `cs2-schedule` 补 homepage 字段 | 未开始 |
+
+## 已知事实（2026-12-24 通过 GitHub API 核对）
+
+- `xyykmkefke/xyykmkefke`（第 1 层）在，`master` 分支，README 8278 字节、assets 29 个。
+- `xyykmkefke.github.io` 仓库不存在，网址 404。
+- 22 个公开仓库，7 个开了 Pages 且全部 200：`bangumi-anime-library`、`galgame-library`、`light-novel-library`、`neon-four2`、`local-sync`、`cs2-schedule`、`cyber-egg-memo`。
+- `cyber-egg-memo`、`cs2-schedule` 的 homepage 字段为空；其余已填。
+- 资料字段：Bio ✅、头像 ✅（定制 460×460）、Name=Deckard ✅；blog(Website) / company / location / social_accounts / twitter ❌；无 `FUNDING.yml`。
+- 12 个仓库处于 Archived：`table-diff`、`indextts-ryo-recipe`、`eval-loop`、`gameshot-vault`、`neon-four2`、`genart-runtime`、`text2skeleton`、`agent-guard`、`local-sync`、`desktop-interaction-layer`、`webgpu-live-stage`、`webgpu-render-kernel`。
+- 未核实（本机访问 github.com 页面被挡）：Pinned 是否已设、个人 Status、Achievements。
+
+## 风险 / 待确认
+
+1. **仓库名**：必须是 `xyykmkefke.github.io`、必须 Public，写错就降级成项目站（`/仓库名/`）。
+2. **根路径已被抢占的错觉**：现有 7 个项目站走的是 `xyykmkefke.github.io/<仓库名>/`，用户站占根路径 `/`，两者不冲突，但要在主站里给它们留链接。
+3. **Archived 项目**：置顶/展示时会出现灰色 Archived 标签，建议卡片上标注状态或改选活跃项目。
+4. **建仓授权**：建仓是账号写操作；工作区内 `gh auth token` 可用（`gh auth status` 却报未登录），动手前需用户明确说一声。
+5. **数据时效**：第 1 层已于 2026-12-21 冻结（上游 pipeline 归档），主站若自动拉数据需自己调 API，不复用旧快照。
+
+## 更新记录
+
+- 2026-12-24：建工作文件夹（独立 git 仓，`main`，初始 commit）；落盘 README / STATUS / M0-checklist / ADR 0001（提议中）/ 账号现状快照。

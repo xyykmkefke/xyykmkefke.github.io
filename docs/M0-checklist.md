@@ -1,0 +1,51 @@
+# M0 · 立项核对清单（建仓前要拍板的事）
+
+> 状态：待用户拍板。勾一项清一项，未拍板的不进入 M1。
+
+## 1. 仓与地址
+
+- [ ] 确认仓库名 `xyykmkefke.github.io`（用户名 + `.github.io`，全小写，一字不能差）
+- [ ] 确认可见性 Public（免费账号私有仓不发 Pages）
+- [ ] 决定建仓方式：用户在网页手建（30 秒） / 授权助手用 API 建仓并推送
+- [ ] 上线地址预期：`https://xyykmkefke.github.io/`
+
+## 2. 技术栈（详见 `docs/decisions/0001-tech-stack.md`）
+
+- [ ] 选 A：零依赖静态站（手写 HTML/CSS/JS + Python 标准库生成器）← 推荐，与 profile 线同哲学
+- [ ] 选 B：Astro（内容集合 + 组件，多一个 node 工具链）
+- [ ] 选 C：Vite + 任一框架
+- [ ] 拍板部署来源：`Deploy from a branch`（main / root）还是 GitHub Actions
+
+## 3. 首页信息架构
+
+- [ ] 首屏要放什么：姓名 + 一句话定位 + 3 个数字（仓库数 / 项目数 / 贡献）
+- [ ] 是否复用 Profile README 的身份文案（英文）？主站语言：英文 / 中文 / 双语
+- [ ] 项目卡字段：名称 / 一句话 / 语言 / 是否 Archived / 演示链接（Pages）/ 仓库链接
+- [ ] 精选项目清单与顺序（最多 6 张首屏卡）：
+  - [ ] `bangumi-anime-library`（Pages 200）
+  - [ ] `galgame-library`（Pages 200）
+  - [ ] `light-novel-library`（Pages 200）
+  - [ ] `cs2-schedule`（Pages 200，homepage 字段待补）
+  - [ ] `cyber-egg-memo`（Pages 200，homepage 字段待补）
+  - [ ] 第 6 位候选：`table-diff`（Archived）/ `gameshot-vault`（Archived）/ `pwa-kit` / `ui-commercial-critic`
+- [ ] 是否要给 7 个项目站都做一张卡（而不只 6 张）
+
+## 4. 数据与更新
+
+- [ ] 数据来源：GitHub REST API（repos / user）+ 手工维护的覆盖表（文案、状态）
+- [ ] 更新方式：手动跑 sync → commit（推荐，与 profile 线一致）/ GitHub Actions 定时
+- [ ] 快照落地位置：`src/data/snapshot.json` 或 `docs/`
+- [ ] 页脚是否标注快照时间
+
+## 5. 视觉
+
+- [ ] 沿用藏青 `#102948` · 黄 `#f1b014` · 纸白 `#eef3fa` · 蓝 `#6fa3e6`
+- [ ] 明暗双主题（`prefers-color-scheme`）
+- [ ] 是否复用 `xyykmkefke/xyykmkefke/assets/` 的素材（banner、dotmatrix 等）—— 跨仓引用不可靠，建议复制需要的几个
+
+## 6. 顺带要做的（M4，可在主站上线后一并做）
+
+- [ ] 主页 Website 字段填主站地址（第 2 层 ← 第 3 层）
+- [ ] 给 `cyber-egg-memo`、`cs2-schedule` 补 homepage 字段
+- [ ] Pinned 6 个仓库（可选，见上次对话的建议清单）
+- [ ] 决定是否启用 Sponsor / 补 `FUNDING.yml`（建议跳过）
