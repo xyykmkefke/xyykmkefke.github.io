@@ -7,7 +7,7 @@
 
 - [x] 仓库名 `xyykmkefke.github.io`（用户名 + `.github.io`，全小写，一字不能差）
 - [x] 可见性 Public（免费账号私有仓不发 Pages）
-- [x] 建仓方式：**用户在网页手建**（30 秒；建好助手推代码）—— 2026-12-24 定
+- [x] 建仓方式：~~用户在网页手建~~ → 2026-12-24 用户改口令 **「你来建仓」**：助手经 GitHub API 建仓（Public）并推送 `main`，Pages 切到 GitHub Actions ✔
 - [x] 上线地址预期：`https://xyykmkefke.github.io/`
 
 ## 2. 技术栈（详见 `docs/decisions/0001-tech-stack.md`）

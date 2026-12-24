@@ -21,7 +21,7 @@
 | 视觉 | profile 色 + 明暗自动 | `#102948` · `#f1b014` · `#eef3fa` · `#6fa3e6`；`prefers-color-scheme`；不做手动切换 |
 | 素材 | 不用 banner，只加自制 favicon | 纯排版 |
 | 部署 | **GitHub Actions** | `withastro/action@v6` → `python3 scripts/check.py` → `actions/deploy-pages@v5`；只发 `dist/` |
-| 建仓 | 用户在网页手建 | 建好由助手推代码 |
+| 建仓 | ~~用户在网页手建~~ → 2026-12-24 用户「你来建仓」 | 助手经 API 建 Public 仓并推送 `main`（见 `docs/research/上线记录-2026-12-24.md`） |
 
 ## 为什么不选其他
 
@@ -36,3 +36,4 @@
 - `npm run build` → `dist/index.html` 12.5 KB + 1 份 CSS，**0 JS**。
 - `python scripts/check.py` → G1–G9 全过（快照 / 精选 / 文案 / 产物 / 外链 / 计数 / 演示链接 / 日期 / 占位符）。
 - 截图抽查：1280 宽（明/暗）+ 600 宽（暗）无遮挡、无溢出；无外部资源。
+- 上线（23:02）：<https://xyykmkefke.github.io/> 200；线上与本地 `dist/index.html` 逐字节一致；只发 `dist/`（`/README.md` 等 404）。

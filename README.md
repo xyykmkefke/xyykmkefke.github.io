@@ -2,8 +2,8 @@
 
 > 「三层」里的第 3 层 · 方案 ④：一个独立网址的完整网站，当整个账号作品集的门面。
 
-- 线上地址：<https://xyykmkefke.github.io/>（**待上线**：首版已构建，仓库未建 → 当前仍 404）
-- 目标仓库：`xyykmkefke/xyykmkefke.github.io`（**待建**，Public，仓库名必须与账号同名规则一致）
+- 线上地址：<https://xyykmkefke.github.io/> —— **已上线 200**（2026-12-24 23:02，GitHub Actions 部署，Astro 产物）
+- 仓库：`xyykmkefke/xyykmkefke.github.io`（Public，2026-12-24 由助手经 API 建仓并推送 `main`；Pages Source = GitHub Actions）
 - 创建日期：2026-12-24
 
 ## 为什么要有它
