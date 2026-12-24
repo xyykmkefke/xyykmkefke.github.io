@@ -42,3 +42,16 @@
 ## 决策
 
 - [ ] 用户拍板后在此填写最终选项、日期与改动。
+
+内容由AI生成
+
+---
+AIGC:
+  Label: "1"
+  ContentProducer: 001191340100MA8QP9WJ5400000
+  ProduceID: 04009cec-cb13-4ef8-aa2f-7f40d41fbf16:08fbcd42-e0e6-4e3f-bc63-f2b24cf5e144
+  ReservedCode1: ""
+  ContentPropagator: 001191340100MA8QP9WJ5400000
+  PropagateID: 04009cec-cb13-4ef8-aa2f-7f40d41fbf16:08fbcd42-e0e6-4e3f-bc63-f2b24cf5e144
+  ReservedCode2: ""
+---
