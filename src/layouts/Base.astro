@@ -1,13 +1,26 @@
 ---
 import '../styles/global.css';
+import site from '../data/site.json';
 
 interface Props {
   title: string;
   description: string;
+  canonical?: string;
+  noindex?: boolean;
 }
 
-const { title, description } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const { title, description, canonical: canonicalProp, noindex = false } = Astro.props;
+const canonical = canonicalProp ?? new URL(Astro.url.pathname, Astro.site).toString();
+
+const personLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  alternateName: site.handle,
+  url: 'https://xyykmkefke.github.io/',
+  sameAs: ['https://github.com/' + site.handle],
+  description: site.description,
+}).replace(/</g, '\\u003c');
 ---
 
 <!doctype html>
@@ -18,14 +31,21 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap.xml" />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#eef3fa" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0d1b2e" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <script is:inline type="application/ld+json" set:html={personLd} />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

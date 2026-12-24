@@ -14,13 +14,20 @@
   G7  演示链接：列表里 Demo→ 出现次数 = has_pages 数；卡片里 Live demo 次数 = 精选里有 Pages 的数
   G8  快照日期出现在页脚
   G9  没有未替换的模板占位符（`{` 开头的大括号、TODO）
+  G10 详情页：每个项目一页；首页链到每一页
+  G11 证据：evidence.checked_at 合法；精选仓都有 ok claim；ok 的 claim 出现在对应详情页
+  G12 快照时效：collected_at 距今 <= SITE_MAX_AGE_DAYS（默认 30）天 —— 只 WARN 不 FAIL
+  G13 404.html / robots.txt / sitemap.xml（= 首页 + 每个详情页）
+  G14 JSON-LD（Person）/ twitter:card / og:* 在首页
 """
 from __future__ import annotations
 
 import html as html_mod
 import json
+import os
 import re
 import sys
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -28,10 +35,39 @@ SNAP = ROOT / "src" / "data" / "snapshot.json"
 SITE = ROOT / "src" / "data" / "site.json"
 HTML = ROOT / "dist" / "index.html"
 
-ALLOWED_HOSTS = {"xyykmkefke.github.io", "github.com"}
+# schema.org 只是 JSON-LD 的 @context，不是可点的外链
+ALLOWED_HOSTS = {"xyykmkefke.github.io", "github.com", "schema.org"}
+ALLOWED_HOSTS_HOST = "xyykmkefke.github.io"
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+LD_RE = re.compile(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', re.S)
+CST = timezone(timedelta(hours=8))
 
 fails: list[str] = []
+warns: list[str] = []
+
+
+def has_exec_script(h: str) -> bool:
+    """除了 application/ld+json 数据块之外，还有没有真正的 <script>。"""
+    return "<script" in LD_RE.sub("", h)
+
+
+def max_age_days(env: dict | None = None) -> int:
+    """快照最长容忍天数（SITE_MAX_AGE_DAYS，默认 30；非法值回退 30）。"""
+    e = os.environ if env is None else env
+    try:
+        return int(e.get("SITE_MAX_AGE_DAYS", "30"))
+    except (TypeError, ValueError):
+        return 30
+
+
+def snapshot_age_days(collected: str, today: date | None = None) -> int | None:
+    """快照日期距今天数；日期不合法返回 None。"""
+    try:
+        d = date.fromisoformat(collected)
+    except (TypeError, ValueError):
+        return None
+    today = today or datetime.now(CST).date()
+    return (today - d).days
 
 
 def check(name: str, cond: bool, detail: str = "") -> None:
@@ -39,6 +75,15 @@ def check(name: str, cond: bool, detail: str = "") -> None:
     print(f"[{mark}] {name}" + (f" — {detail}" if detail and not cond else ""))
     if not cond:
         fails.append(name)
+
+
+def warn(name: str, cond: bool, detail: str = "") -> None:
+    """只提示、不阻断（退出码仍 0）。cond 为 False 时记一条 WARN。"""
+    if cond:
+        print(f"[PASS] {name}")
+    else:
+        print(f"[WARN] {name}" + (f" — {detail}" if detail else ""))
+        warns.append(name)
 
 
 def main() -> int:
@@ -79,9 +124,9 @@ def main() -> int:
     pages = sorted((ROOT / "dist").rglob("*.html"))
     all_html = [p.read_text(encoding="utf-8") for p in pages]
     html = HTML.read_text(encoding="utf-8")
-    check("G4 no <script> in any page", not any("<script" in h for h in all_html))
+    check("G4 no executable <script> in any page", not any(has_exec_script(h) for h in all_html))
     check("G4 every page has <h1>", all("<h1>" in h for h in all_html), f"{sum('<h1>' in h for h in all_html)}/{len(all_html)}")
-    check("G4 page count == 1 + projects", len(pages) == 1 + len(projects), f"{len(pages)} vs {1 + len(projects)}")
+    check("G4 page count == 2 + projects (index + 404 + details)", len(pages) == 2 + len(projects), f"{len(pages)} vs {2 + len(projects)}")
 
     # G5 外链（全站所有页面）
     hosts = set()
@@ -137,7 +182,52 @@ def main() -> int:
     check("G11 verified claims shown on detail pages", not missing_claims, "; ".join(missing_claims[:3]))
     print(f"     evidence: {ok_claims} verified claims across {sum(1 for v in ev_repos.values() if any(c.get('ok') for c in v))} repos")
 
+    # G12 快照时效（只 WARN）
+    max_age = max_age_days()
+    age = snapshot_age_days(snap.get("collected_at", ""))
+    if age is None:
+        warn("G12 snapshot age computable", False, "collected_at is not a date")
+    else:
+        warn(
+            f"G12 snapshot age {age} d <= {max_age} d",
+            age <= max_age,
+            f"snapshot collected {snap.get('collected_at')} is {age} days old — run scripts/sync.py",
+        )
+
+    # G13 404 / robots / sitemap
+    dist = ROOT / "dist"
+    robots = dist / "robots.txt"
+    check("G13 robots.txt exists", robots.exists())
+    if robots.exists():
+        check("G13 robots.txt points to sitemap", f"Sitemap: https://{ALLOWED_HOSTS_HOST}/sitemap.xml" in robots.read_text(encoding="utf-8"))
+    sm = dist / "sitemap.xml"
+    check("G13 sitemap.xml exists", sm.exists())
+    if sm.exists():
+        locs = re.findall(r"<loc>([^<]+)</loc>", sm.read_text(encoding="utf-8"))
+        expected = {f"https://{ALLOWED_HOSTS_HOST}/"} | {f"https://{ALLOWED_HOSTS_HOST}/p/{r['name']}/" for r in projects}
+        check("G13 sitemap locs == home + every detail page", set(locs) == expected and len(locs) == len(expected), f"{len(locs)} vs {len(expected)}")
+    nf = dist / "404.html"
+    check("G13 404.html exists", nf.exists())
+    if nf.exists():
+        nt = nf.read_text(encoding="utf-8")
+        check("G13 404.html links home + is noindex", 'href="/"' in nt and "noindex" in nt and ">404<" in nt)
+
+    # G14 JSON-LD / twitter card / og
+    m = LD_RE.search(html)
+    check("G14 JSON-LD block on home", bool(m))
+    if m:
+        try:
+            ld = json.loads(m.group(1))
+            ok_ld = ld.get("@type") == "Person" and ld.get("name") == site.get("name") and ld.get("url") == f"https://{ALLOWED_HOSTS_HOST}/"
+        except json.JSONDecodeError:
+            ok_ld = False
+        check("G14 JSON-LD is a valid Person object", ok_ld)
+    check("G14 twitter:card meta present", 'name="twitter:card"' in html)
+    check("G14 og:title / og:description / og:url present", all(k in html for k in ('property="og:title"', 'property="og:description"', 'property="og:url"')))
+
     print()
+    if warns:
+        print(f"{len(warns)} warning(s): {', '.join(warns)}")
     if fails:
         print(f"{len(fails)} gate(s) failed: {', '.join(fails)}")
         return 1

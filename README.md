@@ -65,26 +65,28 @@ xyykmkefke.github.io/
 │   ├── M0-checklist.md       立项核对清单（已拍板）
 │   ├── 维护与扩展.md         更新节奏 + 拓展清单（2026-12-24）
 │   ├── decisions/            ADR 索引 + 0001 技术栈（已采纳 B · Astro）+ 0002 首页形态
-│   └── research/             账号现状快照、参考站点、决策调研（2026-12-24）
+│   └── research/             账号现状快照、参考站点、决策调研、上线记录、链接巡检（2026-12-24）
 ├── astro.config.mjs          Astro 配置（site: https://xyykmkefke.github.io）
 ├── package.json              依赖：astro 7.5.3（唯一依赖）；dist/ 不入库
 ├── src/
 │   ├── data/snapshot.json    GitHub API 数据快照（sync.py 产出，带 collected_at）
 │   ├── data/site.json        手工覆盖：文案 / 精选顺序 / 21 条英文一句话
 │   ├── data/evidence.json    手工 claim + 原文 needle（evidence.py 核验，带 checked_at）
-│   ├── layouts/Base.astro    html 壳：meta、canonical、favicon、主题色
+│   ├── layouts/Base.astro    html 壳：meta（og/twitter）、canonical、favicon、主题色、JSON-LD Person
 │   ├── components/ProjectCard.astro · SiteHeader.astro · SiteFooter.astro
 │   ├── pages/index.astro     首页
 │   ├── pages/p/[name].astro  项目详情页（21 页，getStaticPaths 来自快照）
+│   ├── pages/404.astro       404 页（noindex，链回首页 / 全部项目）
+│   ├── pages/sitemap.xml.ts  构建期生成的 sitemap（首页 + 21 详情页）
 │   └── styles/global.css     CSS 变量 + 明暗双主题
-├── public/favicon.svg
+├── public/favicon.svg · robots.txt（Sitemap: /sitemap.xml）
 ├── scripts/
 │   ├── sync.py               GitHub API → snapshot.json（唯一联网的一步）
 │   ├── evidence.py           claim 的 needle 对 README 原文核验 → evidence.json 的 ok + checked_at
 │   ├── linkcheck.py          链接巡检（主站 + 21 仓库 + 7 演示 = 29 条）→ docs/research/链接巡检-<date>.md
-│   └── check.py              门禁 G1–G11（快照/精选/文案/产物/外链/计数/日期/占位符 + 详情页 + 证据）
-├── .github/workflows/deploy.yml   Actions：withastro/action → check → deploy-pages
-└── tests/                    断言测试（待写）
+│   └── check.py              门禁 G1–G14（…详情页 + 证据 + 快照时效 WARN + 404/robots/sitemap + JSON-LD/twitter）
+├── .github/workflows/deploy.yml   Actions：withastro/action → check.py → unittest → deploy-pages
+└── tests/test_site.py        24 条 unittest 断言（数据不变量 + 门禁辅助函数 + 全过）
 ```
 
 ## 技术栈（ADR 0001，2026-12-24 已采纳）
@@ -92,3 +94,16 @@ xyykmkefke.github.io/
 - **Astro 7.5.3**（`output: 'static'`，默认零 JS）→ `npm run build` → `dist/`
 - 部署：**GitHub Actions**（`.github/workflows/deploy.yml`）→ `withastro/action@v6` → `actions/deploy-pages@v5`；只发 `dist/`
 - 实测定性：188 包 / 169 MB 工具链，Node ≥ 22.23.4；首页产物 ~12.5 KB HTML + 一份 CSS，0 JS
+
+内容由AI生成
+
+---
+AIGC:
+  Label: "1"
+  ContentProducer: 001191340100MA8QP9WJ5400000
+  ProduceID: 288ba6b6-6168-43cb-a14d-b5099f3ec5d4:d3319c14-768e-4502-bce1-c1674611b4d3
+  ReservedCode1: ""
+  ContentPropagator: 001191340100MA8QP9WJ5400000
+  PropagateID: 288ba6b6-6168-43cb-a14d-b5099f3ec5d4:d3319c14-768e-4502-bce1-c1674611b4d3
+  ReservedCode2: ""
+---

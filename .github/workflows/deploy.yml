@@ -25,6 +25,8 @@ jobs:
         # node-version defaults to 24; package manager is detected from package-lock.json
       - name: Run data + build gates
         run: python3 scripts/check.py
+      - name: Run tests
+        run: python3 -m unittest discover -s tests
 
   deploy:
     needs: build

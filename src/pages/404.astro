@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+---
+
+<Base title="404 · Deckard" description="Page not found — Deckard (xyykmkefke)." canonical="https://xyykmkefke.github.io/" noindex>
+  <div class="wrap">
+    <SiteHeader />
+
+    <main id="main" class="notfound">
+      <p class="eyebrow">404</p>
+      <h1>Not found</h1>
+      <p class="tagline">That page is not here. The projects live on the home page.</p>
+      <p class="detail-links">
+        <a href="/">Home</a>
+        <a href="/#all">All projects</a>
+        <a href="https://github.com/xyykmkefke">GitHub ↗</a>
+      </p>
+    </main>
+
+    <SiteFooter />
+  </div>
+</Base>
