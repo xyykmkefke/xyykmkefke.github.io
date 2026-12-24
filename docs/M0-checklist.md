@@ -1,6 +1,7 @@
 # M0 · 立项核对清单（建仓前要拍板的事）
 
 > 状态：待用户拍板。勾一项清一项，未拍板的不进入 M1。
+> 技术栈 / 骨架 / 部署三项已于 2026-12-24 调研，结论与证据见 `docs/research/决策调研-技术栈-骨架-部署来源-2026-12-24.md`（下文带「→ 调研」）。
 
 ## 1. 仓与地址
 
@@ -11,16 +12,16 @@
 
 ## 2. 技术栈（详见 `docs/decisions/0001-tech-stack.md`）
 
-- [ ] 选 A：零依赖静态站（手写 HTML/CSS/JS + Python 标准库生成器）← 推荐，与 profile 线同哲学
+- [ ] 选 A：零依赖静态站（手写 HTML/CSS/JS + Python 标准库生成器）← 推荐，与 profile 线同哲学（→ 调研：推荐 A）
 - [ ] 选 B：Astro（内容集合 + 组件，多一个 node 工具链）
 - [ ] 选 C：Vite + 任一框架
-- [ ] 拍板部署来源：`Deploy from a branch`（main / root）还是 GitHub Actions
+- [ ] 拍板部署来源：`Deploy from a branch`（main / root）还是 GitHub Actions（→ 调研：推荐 Actions，只发 `public/`）
 
 ## 3. 首页信息架构
 
 > 参考面：`.github.io` 同类 + **自购域名个人站**（已实测 15 站，见 `docs/research/参考站点-自购域名-2026-12-24.md`）。可学排版/结构，不学 Vercel/订阅/统计等外部服务。
 
-- [ ] 选骨架：A 左栏固定身份 + 右栏锚点（brittanychiang.com 式）/ B 极简一句 + 平铺列表（paco.me、rauno.me 式）/ C 分区门户（proyecto26 式）
+- [ ] 选骨架：A 左栏固定身份 + 右栏锚点（brittanychiang.com 式）/ B 极简一句 + 平铺列表（paco.me、rauno.me 式）/ C 分区门户（proyecto26 式）→ 调研：推荐 **B 的底子 + C 的精选区**（极简首屏 + 精选卡 4–6 + 全部项目列表）；不选 A（靠任职经历撑、你没这层）
 
 - [ ] 首屏要放什么：姓名 + 一句话定位 + 3 个数字（仓库数 / 项目数 / 贡献）
 - [ ] 是否复用 Profile README 的身份文案（英文）？主站语言：英文 / 中文 / 双语
@@ -53,3 +54,16 @@
 - [ ] 给 `cyber-egg-memo`、`cs2-schedule` 补 homepage 字段
 - [ ] Pinned 6 个仓库（可选，见上次对话的建议清单）
 - [ ] 决定是否启用 Sponsor / 补 `FUNDING.yml`（建议跳过）
+
+内容由AI生成
+
+---
+AIGC:
+  Label: "1"
+  ContentProducer: 001191340100MA8QP9WJ5400000
+  ProduceID: 72c0435a-17cc-406d-b857-dd02305873cd:99b3282e-6355-43f2-84a8-abb6f8902d34
+  ReservedCode1: ""
+  ContentPropagator: 001191340100MA8QP9WJ5400000
+  PropagateID: 72c0435a-17cc-406d-b857-dd02305873cd:99b3282e-6355-43f2-84a8-abb6f8902d34
+  ReservedCode2: ""
+---

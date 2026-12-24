@@ -29,7 +29,15 @@
 
 **选 A**：`python scripts/sync.py`（可选联网）→ `data/snapshot.json`（提交入库）→ `python scripts/build.py`（离线、确定性）→ `public/index.html` + `public/assets/` → `python scripts/check.py`（门禁：资源存在、对比度、卡片数量、外链格式）。
 
-部署：Pages 发布 `main` 分支 `/`（或 `/docs`，视目录布局定）。
+部署：**GitHub Actions**（Settings → Pages → Source 选 GitHub Actions；工作流 build `python scripts/build.py` + `check.py` → `upload-pages-artifact(public/)` → `deploy-pages`），只发 `public/`，`docs/` 不外露。
+
+## 调研证据（2026-12-24）
+
+详见 `docs/research/决策调研-技术栈-骨架-部署来源-2026-12-24.md`：
+
+- GitHub Docs：非 Jekyll 构建「推荐写 GitHub Actions 工作流」；branch 直发会把整个目录都发上站，且受 10 次/小时构建软限额（Actions 不适用）。
+- Astro 现要求 Node ≥ v22.23.4（本机 v24.21.0 满足，但门槛在抬）；Vite 要 Node 20.19+/22.12+。
+- 自家先例：`profile-readme-pipeline`（Python 标准库 + 门禁）＝ A 的同套路；`cyber-egg-memo` 与 `local-sync` 都用 Actions 发布（local-sync 明确因「branch 直发会带上 docs/tools/test」才改 Actions）；其余 5 个站是 branch 直发（`pages-build-deployment`）。
 
 ## 决策
 
