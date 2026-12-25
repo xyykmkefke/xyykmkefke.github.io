@@ -1,8 +1,8 @@
 # STATUS
 
-- 状态：**已上线 · M0–M4 完成 · v0.2**（2026-12-24 23:02 起 <https://xyykmkefke.github.io/> 200；2026-12-25 00:20 起 23 页：首页 + 21 详情页 + 404；另有 robots / sitemap / JSON-LD）
+- 状态：**已上线 · M0–M4 完成 · v0.3 无障碍审计**（2026-12-24 23:02 起 <https://xyykmkefke.github.io/> 200；23 页；另有 robots / sitemap / JSON-LD；a11y 245 条全过）
 - 创建日期：2026-12-24
-- 最后更新：2026-12-25 00:22
+- 最后更新：2026-12-25 10:55
 - 一句话说明：账号第 3 层「用户站」主入口（https://xyykmkefke.github.io/），把第 1 层 profile 与 7 个已上线项目站串成一张作品集门面
 - 归档原因：无
 
@@ -17,6 +17,7 @@
 | M4 | 回填：把主页 Website 字段指向主站；给 `cyber-egg-memo` / `cs2-schedule` 补 homepage 字段 | **已完成**（2026-12-24 23:10–23:16）：homepage 2/2 已补（API 200）；Pinned = 6 个（用户早先手置）；Website 用户手填 `https://xyykmkefke.github.io/`（API 核 `blog` 已为该值）；Sponsor 跳过 |
 | v0.1 | 加厚（用户「开工」）：① 链接巡检 ② 项目详情页 `/p/<name>/` ③ 证据字段 | **已完成**（2026-12-25 00:05–00:10）：`scripts/linkcheck.py` 29/29 全 200（并发 63s）；`/p/` 21 页（getStaticPaths 自快照；一句话 / Live demo / Source / Status·Language·Last push / Topics / Evidence / 上·下一项）；`src/data/evidence.json` 34 claims / 21 repos（英文 claim + 原文 needle，`scripts/evidence.py` 核验 34/34 ok，checked_at 2026-12-25）；`check.py` 扩到 G1–G11（全站无 script / 外域 / 详情页数 / 证据呈现） |
 | v0.2 | 收尾四件（用户「都做」）：tests 断言 · 快照时效门禁 · 404 · robots+sitemap+JSON-LD+twitter card | **已完成**（2026-12-25 00:14–00:22）：`tests/test_site.py` 24 条 unittest 全过；check.py G12 时效只 WARN（默认 30 天，`SITE_MAX_AGE_DAYS` 可改）、G13 404/robots/sitemap、G14 JSON-LD/twitter/og；`404.astro`（noindex，canonical → /）; `public/robots.txt`；`src/pages/sitemap.xml.ts`（22 loc）；Base.astro 加 twitter:card + JSON-LD Person；workflow 加 `unittest` 步 |
+| v0.3 | 无障碍 / 对比度审计（用户「继续」）：`scripts/a11y.py` · 焦点环修复 · `tests/test_a11y.py` | **已完成**（2026-12-25 10:52）：对比度（light+dark，正文 4.5 / 焦点 3.0）+ dist 23 页静态断言 = 245 条全过；审计发现焦点环在浅色下仅 1.72:1 → 改 `var(--ink)`（13.15 / 15.52）；报告 `docs/research/无障碍审计-2026-12-25.md` |
 
 ## 已知事实（2026-12-24 通过 GitHub API 核对）
 
@@ -49,17 +50,6 @@
 - 2026-12-24 23:09：重跑 `sync.py`（带 token）→ 快照变 **24 仓 / 8 pages / 12 archived**：新增 `xyykmkefke.github.io`（本站自己）与 `evolve-compiler`（你新推的项目）。修正：`site.json` exclude 加本站自身 → 列表 21 行；`liveDemos` 改为按 `projects` 计数 → **7**（不是 8）；给 `evolve-compiler` 补英文一句话；`check.py` G7 的 `pages_n` 同口径改。build + check 全过；抽查 1280 截图正常（24 / 7 / 2022、21 行）。
 - 2026-12-24 23:16：用户「ok了」→ 手填 Website 完成；`GET /user` 与 `GET /users/xyykmkefke` 的 `blog` 均为 `https://xyykmkefke.github.io/` → **M4 完结，三层全通**。
 - 2026-12-25 00:00–00:12：**v0.1 加厚**——用户「开工」（承接上一轮建议 ① 链接巡检 ② 项目详情页 ③ 证据字段）。① `scripts/linkcheck.py`：主站 1 + 仓库 21 + 演示 7 = 29 条，HEAD→GET，并发 6，全 200 → `docs/research/链接巡检-2026-12-25.md`（首跑串行 6 min，改并发 63 s；opener 顺序改为系统代理优先——直连 raw.githubusercontent 30 s 超时）。② `src/pages/p/[name].astro` + `SiteHeader.astro` / `SiteFooter.astro`（首页与详情页共用）；首页卡片与列表的名字改链到详情页，列表每行加 `repo ↗`；CSS 加详情页段。③ `src/data/evidence.json`（21 仓 34 条 claim，含 7 条中文 needle 原文）+ `scripts/evidence.py`（并发 6 抓 README，needle in text → ok + checked_at）；首跑 5 min20 s 超时 → 改并发 + 代理优先后 3 s 全过。`npm run build` 22 页 418 ms；`check.py` G1–G11 全过；截图 1280 首页 / 详情、600 详情 = ok；commit → Actions → 线上复核。
-
-内容由AI生成
-
----
-AIGC:
-  Label: "1"
-  ContentProducer: 001191340100MA8QP9WJ5400000
-  ProduceID: 288ba6b6-6168-43cb-a14d-b5099f3ec5d4:a17d6499-e110-43cd-8cc2-cc129a0bef30
-  ReservedCode1: ""
-  ContentPropagator: 001191340100MA8QP9WJ5400000
-  PropagateID: 288ba6b6-6168-43cb-a14d-b5099f3ec5d4:a17d6499-e110-43cd-8cc2-cc129a0bef30
-  ReservedCode2: ""
----
 - 2026-12-25 00:14–00:22：**v0.2 收尾**（用户「都做」）——① `tests/test_site.py`：24 条断言（sync.slim_repo 契约、snapshot 字段/唯一性/exclude、site 精选 5 条规则、summaries 英文且全覆盖、evidence 形态 + 每仓有 ok、check.snapshot_age_days / has_exec_script（ld+json 不算 script）/ max_age_days、dist 存在时 check.py 全过）→ `python -m unittest discover -s tests` OK（0.17 s）。② G12：`collected_at` 距今 > SITE_MAX_AGE_DAYS（默认 30）→ `[WARN]`，退出码仍 0（`SITE_MAX_AGE_DAYS=0` 实测过 WARN 路径）。③ `404.astro`（noindex、canonical→/、链回 Home/All projects/GitHub）；`public/robots.txt`（Sitemap 行）；`sitemap.xml.ts` 静态端点 → 22 个 loc = 首页 + 21 详情；Base.astro 加 og:site_name、twitter:card=summary、`<script type=application/ld+json>` Person（JSON 已 parse 校验）；Base 的 canonical/noindex 改为可选 props。④ check.py 扩到 **G1–G14**：G4 改为「无可执行 script」（剔除 ld+json 块）、页数 = 2 + 项目数；G5 白名单加 schema.org（仅 JSON-LD @context、非外链）；G13/G14 新断言。⑤ workflow 在 check 后加 `python3 -m unittest discover -s tests`。build 23 页 397 ms；check 全过；截图 404（1280）正常；commit → push → Actions → 线上复核。
+
+- 2026-12-25 10:49–10:56：**v0.3 无障碍审计**（用户「继续」）——新增 `scripts/a11y.py`（对比度：解析 global.css 颜色 token，light/dark 各 5 对文字 + 焦点环；dist 23 页静态断言：lang / title / 唯一 h1 / 标题不跳级 / main+skip link / 每个 `<a>` 有可读文字 / 每个 `<nav>` aria-label / img alt / target=_blank 的 noopener / CSS 有 :focus-visible 与 prefers-reduced-motion）。首跑 **1 FAIL**：焦点环 `outline var(--accent)` 在浅色 bg 上 1.72:1（<3）→ 改 `var(--ink)`（light 13.15 / dark 15.52）；重跑 **245/245 PASS**。新增 `tests/test_a11y.py`（16 条：对比度数学、token 解析、标题/链接小工具、构建后 a11y 全过）→ 40 条全 OK。workflow 加 a11y 步骤；`npm run a11y`；报告 `docs/research/无障碍审计-2026-12-25.md`。顺手清掉上次提交里混入 README/STATUS 的 AIGC 页脚。

@@ -65,7 +65,7 @@ xyykmkefke.github.io/
 │   ├── M0-checklist.md       立项核对清单（已拍板）
 │   ├── 维护与扩展.md         更新节奏 + 拓展清单（2026-12-24）
 │   ├── decisions/            ADR 索引 + 0001 技术栈（已采纳 B · Astro）+ 0002 首页形态
-│   └── research/             账号现状快照、参考站点、决策调研、上线记录、链接巡检（2026-12-24）
+│   └── research/             账号现状快照、参考站点、决策调研、上线记录、链接巡检、无障碍审计（2026-12-24/25）
 ├── astro.config.mjs          Astro 配置（site: https://xyykmkefke.github.io）
 ├── package.json              依赖：astro 7.5.3（唯一依赖）；dist/ 不入库
 ├── src/
@@ -84,9 +84,10 @@ xyykmkefke.github.io/
 │   ├── sync.py               GitHub API → snapshot.json（唯一联网的一步）
 │   ├── evidence.py           claim 的 needle 对 README 原文核验 → evidence.json 的 ok + checked_at
 │   ├── linkcheck.py          链接巡检（主站 + 21 仓库 + 7 演示 = 29 条）→ docs/research/链接巡检-<date>.md
+│   ├── a11y.py               无障碍 / 对比度审计（WCAG 对比度 + dist 23 页静态断言，245 条）→ --report 写 docs/research/无障碍审计-<date>.md
 │   └── check.py              门禁 G1–G14（…详情页 + 证据 + 快照时效 WARN + 404/robots/sitemap + JSON-LD/twitter）
-├── .github/workflows/deploy.yml   Actions：withastro/action → check.py → unittest → deploy-pages
-└── tests/test_site.py        24 条 unittest 断言（数据不变量 + 门禁辅助函数 + 全过）
+├── .github/workflows/deploy.yml   Actions：withastro/action → check.py → unittest → a11y.py → deploy-pages
+└── tests/                    test_site.py（24 条）+ test_a11y.py（16 条）unittest 断言
 ```
 
 ## 技术栈（ADR 0001，2026-12-24 已采纳）
@@ -94,16 +95,3 @@ xyykmkefke.github.io/
 - **Astro 7.5.3**（`output: 'static'`，默认零 JS）→ `npm run build` → `dist/`
 - 部署：**GitHub Actions**（`.github/workflows/deploy.yml`）→ `withastro/action@v6` → `actions/deploy-pages@v5`；只发 `dist/`
 - 实测定性：188 包 / 169 MB 工具链，Node ≥ 22.23.4；首页产物 ~12.5 KB HTML + 一份 CSS，0 JS
-
-内容由AI生成
-
----
-AIGC:
-  Label: "1"
-  ContentProducer: 001191340100MA8QP9WJ5400000
-  ProduceID: 288ba6b6-6168-43cb-a14d-b5099f3ec5d4:d3319c14-768e-4502-bce1-c1674611b4d3
-  ReservedCode1: ""
-  ContentPropagator: 001191340100MA8QP9WJ5400000
-  PropagateID: 288ba6b6-6168-43cb-a14d-b5099f3ec5d4:d3319c14-768e-4502-bce1-c1674611b4d3
-  ReservedCode2: ""
----

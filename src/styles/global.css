@@ -65,7 +65,8 @@ a:focus-visible {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  /* ink: light 13.15:1 / dark 15.52:1 on --bg (accent 在浅色下只有 1.72:1) */
+  outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
 
