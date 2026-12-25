@@ -4,6 +4,7 @@ import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import ui from '../data/ui.json';
 const t = ui.en;
+const tz = ui.zh;
 ---
 
 <Base title="404 · Deckard" description="Page not found — Deckard (xyykmkefke)." canonical="https://xyykmkefke.github.io/404.html" noindex>
@@ -18,6 +19,11 @@ const t = ui.en;
         <a href="/">{t.home}</a>
         <a href="/#all">{t.nav_all}</a>
         <a href="https://github.com/xyykmkefke">GitHub ↗</a>
+      </p>
+      <p class="tagline" lang="zh-CN">{tz.notfound_h}——{tz.notfound_p}</p>
+      <p class="detail-links" lang="zh-CN">
+        <a href="/zh/">{tz.home}</a>
+        <a href="/zh/#all">{tz.nav_all}</a>
       </p>
     </main>
 

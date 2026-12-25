@@ -4,9 +4,12 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    # 每周一 02:23 UTC（北京 10:23）刷新一次快照；门禁不过则不提交、不部署，工作流变红提醒补文案
+    - cron: "23 2 * * 1"
 
 permissions:
-  contents: read
+  contents: write # 仅定时/手动刷新时把 snapshot.json 提交回 main
   pages: write
   id-token: write
 
@@ -20,6 +23,11 @@ jobs:
     steps:
       - name: Checkout your repository using git
         uses: actions/checkout@v7
+      - name: Refresh snapshot from GitHub API (schedule / manual only)
+        if: github.event_name != 'push'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/sync.py
       - name: Install, build, and upload your site
         uses: withastro/action@v6
         # node-version defaults to 24; package manager is detected from package-lock.json
@@ -33,6 +41,18 @@ jobs:
         run: python3 scripts/evidence.py
       - name: Dependency audit
         run: npm audit --audit-level=high
+      - name: Commit refreshed snapshot (only if gates passed)
+        if: github.event_name != 'push'
+        run: |
+          if git diff --quiet -- src/data/snapshot.json; then
+            echo "snapshot unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/snapshot.json
+          git commit -m "chore(snapshot): refresh $(date -u +%F)"
+          git push
 
   deploy:
     needs: build

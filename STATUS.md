@@ -42,6 +42,8 @@
 
 ## 更新记录
 
+- 2026-12-25 16:15–16:30：**v0.5.3 小步收尾（用户「继续」）**——① **404 页双语**：单文件不可能按语言分流，改为同页英文段 + 中文段（`lang="zh-CN"`、链 `/zh/` 与 `/zh/#all`），仍是唯一 h1；② **每周自动刷新快照**：`deploy.yml` 加 `schedule`（周一 02:23 UTC = 北京 10:23），非 push 事件先 `sync.py`，走完 check/tests/a11y/evidence/audit 后**才**把 `snapshot.json` 提交回 main 并部署，门禁不过则不提交（工作流变红提醒补中英文一句话）；`permissions.contents` 由 read 提为 write（仅此用途）。文档 `维护与扩展.md` 的「不需要挂自动定时」口径同步改写。
+
 - 2026-12-25 15:10–15:45：**v0.5.1 接手复核与修复**（用户「接手 xyykmk task with subagents」）——三路只读审计（证据真实性 / 产物结构 / 脚本与 CI）因模型侧限流只回来 B 路，A/C 由主线自做。实测到并修掉：
   1. **hreflang 全站写死**（B 路 P1）：`Base.astro` 三条 alternate 硬编码指 `/` 与 `/zh/`，48 个可索引页没有一页自引用 → 改为按 `Astro.url.pathname` 推导（中文页剥 `/zh` 得英文对偶）；404 不输出；新增 G15 守门（破坏实验：把某页 en 改指首页 → G15 FAIL）。
   2. **title 22 对重复 / 中文页英文 meta**：中文页 title 加「· 中文」，加 `og:locale` + `og:locale:alternate` + 本地化 `og:image:alt` + JSON-LD description 按语言；新增 G16（唯一 title + og:locale）。

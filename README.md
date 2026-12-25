@@ -92,7 +92,7 @@ xyykmkefke.github.io/
 │   ├── linkcheck.py          链接巡检（主站 + 22 仓库 + 8 演示 = 31 条）→ docs/research/链接巡检-<date>.md
 │   ├── a11y.py               无障碍 / 对比度审计（WCAG 对比度含装饰色 3:1 + dist 51 页静态断言，533 条）→ --report 写 docs/research/无障碍审计-<date>.md
 │   └── check.py              门禁 G1–G16（…双语页集 + 证据时效 WARN + CSS 外链 + 404/robots/sitemap + JSON-LD/og:image + 逐页 hreflang 自引用 + 唯一 title / og:locale）
-├── .github/workflows/deploy.yml   Actions：withastro/action → check.py → unittest → a11y.py → evidence.py → npm audit → deploy-pages
+├── .github/workflows/deploy.yml   Actions：withastro/action → check.py → unittest → a11y.py → evidence.py → npm audit → deploy-pages；`schedule` 每周一北京时间 10:23 先 sync 快照（门禁全过才提交回 main）
 └── tests/                    test_site.py（31 条）+ test_a11y.py（18 条）unittest 断言
 ```
 
