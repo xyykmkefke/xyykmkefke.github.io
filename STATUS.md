@@ -42,6 +42,8 @@
 
 ## 更新记录
 
+- 2026-12-25 16:24–16:32：**CI 抓到真实证据漂移**——dispatch 复核 `ad7a462` 时 workflow 变红：`evidence.py` 报 `[FAIL] evolve-compiler: needle not found → '71/71 测试'`（该仓 README 已升到 v1.4.1 / 78 项测试）。只改 .io 侧 `evidence.json`：claim 改为「78/78 tests pass (v1.4.1)」、needle 改为 `78/78 测试`，其余两条 needle（`Shadow DOM 隔离` / `<30KB`）仍匹配 → 36/36 ok，重建后本地门禁复跑全过。
+
 - 2026-12-25 16:20–16:28：**v0.5.4 结构数据 + 体积门禁**（用户「继续」）——① 详情页（英中 44 页）加 `BreadcrumbList` JSON-LD（Home → 项目，末项 = 本页 canonical），`Base.astro` 新增 `breadcrumb` 属性；② `check.py` 新增 **G17 体积预算**（单页 HTML ≤ 24 KB / CSS ≤ 20 KB / 字体 ≤ 120 KB / dist ≤ 600 KB；实测 16.6 / 12.3 / 67.5 / 424.5 KB）与 **G18 BreadcrumbList**（每张详情页存在且末项对得上 canonical）；③ 每周定时运行加非阻断 `linkcheck.py`；④ 新增 1 条单测（详情页面包屑 JSON-LD）。
 
 - 2026-12-25 16:15–16:30：**v0.5.3 小步收尾（用户「继续」）**——① **404 页双语**：单文件不可能按语言分流，改为同页英文段 + 中文段（`lang="zh-CN"`、链 `/zh/` 与 `/zh/#all`），仍是唯一 h1；② **每周自动刷新快照**：`deploy.yml` 加 `schedule`（周一 02:23 UTC = 北京 10:23），非 push 事件先 `sync.py`，走完 check/tests/a11y/evidence/audit 后**才**把 `snapshot.json` 提交回 main 并部署，门禁不过则不提交（工作流变红提醒补中英文一句话）；`permissions.contents` 由 read 提为 write（仅此用途）。文档 `维护与扩展.md` 的「不需要挂自动定时」口径同步改写。

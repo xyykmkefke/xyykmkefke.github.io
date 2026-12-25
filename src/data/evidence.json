@@ -70,8 +70,8 @@
     ],
     "evolve-compiler": [
       {
-        "claim": "71/71 tests pass",
-        "needle": "71/71 测试",
+        "claim": "78/78 tests pass (v1.4.1)",
+        "needle": "78/78 测试",
         "ok": true
       },
       {
