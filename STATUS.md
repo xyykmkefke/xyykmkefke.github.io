@@ -1,8 +1,8 @@
 # STATUS
 
-- 状态：**已上线 · M0–M4 完成 · v0.3 无障碍审计**（2026-12-24 23:02 起 <https://xyykmkefke.github.io/> 200；23 页；另有 robots / sitemap / JSON-LD；a11y 245 条全过）
+- 状态：**已上线 · M0–M4 完成 · v0.4 视觉改版**（2026-12-24 23:02 起 <https://xyykmkefke.github.io/> 200；23 页；另有 robots / sitemap / JSON-LD；a11y 249 条全过；瑞士网格骨架 + 藏青黄纸白 + 自托管字体，见 ADR 0003）
 - 创建日期：2026-12-24
-- 最后更新：2026-12-25 13:50
+- 最后更新：2026-12-25 13:52
 - 一句话说明：账号第 3 层「用户站」主入口（https://xyykmkefke.github.io/），把第 1 层 profile 与 7 个已上线项目站串成一张作品集门面
 - 归档原因：无
 
@@ -18,6 +18,7 @@
 | v0.1 | 加厚（用户「开工」）：① 链接巡检 ② 项目详情页 `/p/<name>/` ③ 证据字段 | **已完成**（2026-12-25 00:05–00:10）：`scripts/linkcheck.py` 29/29 全 200（并发 63s）；`/p/` 21 页（getStaticPaths 自快照；一句话 / Live demo / Source / Status·Language·Last push / Topics / Evidence / 上·下一项）；`src/data/evidence.json` 34 claims / 21 repos（英文 claim + 原文 needle，`scripts/evidence.py` 核验 34/34 ok，checked_at 2026-12-25）；`check.py` 扩到 G1–G11（全站无 script / 外域 / 详情页数 / 证据呈现） |
 | v0.2 | 收尾四件（用户「都做」）：tests 断言 · 快照时效门禁 · 404 · robots+sitemap+JSON-LD+twitter card | **已完成**（2026-12-25 00:14–00:22）：`tests/test_site.py` 24 条 unittest 全过；check.py G12 时效只 WARN（默认 30 天，`SITE_MAX_AGE_DAYS` 可改）、G13 404/robots/sitemap、G14 JSON-LD/twitter/og；`404.astro`（noindex，canonical → /）; `public/robots.txt`；`src/pages/sitemap.xml.ts`（22 loc）；Base.astro 加 twitter:card + JSON-LD Person；workflow 加 `unittest` 步 |
 | v0.3 | 无障碍 / 对比度审计（用户「继续」）：`scripts/a11y.py` · 焦点环修复 · `tests/test_a11y.py` | **已完成**（2026-12-25 10:52）：对比度（light+dark，正文 4.5 / 焦点 3.0）+ dist 23 页静态断言 = 245 条全过；审计发现焦点环在浅色下仅 1.72:1 → 改 `var(--ink)`（13.15 / 15.52）；报告 `docs/research/无障碍审计-2026-12-25.md` |
+| v0.4 | 视觉改版（用户拍板）：瑞士网格骨架 + 藏青黄纸白 + 自托管字体（ADR 0003） | **已完成**（2026-12-25 13:46）：`global.css` 重写（Space Grotesk / IBM Plex Mono `@font-face` + 藏青 `#102948` / 黄 `#f1b014` / 纸白 `#eef3fa` / 蓝 `#6fa3e6`，暗底藏青）；`ProjectCard` 加编号徽标；`index.astro` 大首屏 + meta 试样条；favicon 藏青黄；`public/fonts/` 5 woff2 + OFL；a11y 249 条 / tests 41 条全过；截图 4 张复核（明/暗/窄屏/详情） |
 
 ## 已知事实（2026-12-24 通过 GitHub API 核对）
 
@@ -57,5 +58,7 @@
 - 2026-12-25 10:49–10:56：**v0.3 无障碍审计**（用户「继续」）——新增 `scripts/a11y.py`（对比度：解析 global.css 颜色 token，light/dark 各 5 对文字 + 焦点环；dist 23 页静态断言：lang / title / 唯一 h1 / 标题不跳级 / main+skip link / 每个 `<a>` 有可读文字 / 每个 `<nav>` aria-label / img alt / target=_blank 的 noopener / CSS 有 :focus-visible 与 prefers-reduced-motion）。首跑 **1 FAIL**：焦点环 `outline var(--accent)` 在浅色 bg 上 1.72:1（<3）→ 改 `var(--ink)`（light 13.15 / dark 15.52）；重跑 **245/245 PASS**。新增 `tests/test_a11y.py`（16 条：对比度数学、token 解析、标题/链接小工具、构建后 a11y 全过）→ 40 条全 OK。workflow 加 a11y 步骤；`npm run a11y`；报告 `docs/research/无障碍审计-2026-12-25.md`。顺手清掉上次提交里混入 README/STATUS 的 AIGC 页脚。
 
 - 2026-12-25 11:00–11:10：**依赖告警修复**——推送时 GitHub 提示 9 vulnerabilities（2 high / 7 moderate）。Dependabot API 查出：domutils 3.2.2（6 条）· css-what 7.0.0（3 条），路径 astro→svgo→css-select；npm audit 5 条（2 high/3 moderate）；上游 astro 7.5.3 / svgo 4.1.0 均已 latest 且未修。处理：package.json `overrides` css-what ^8.1.0 + domutils ^4.1.2 → npm audit 0；build 23 页 ok、check ok、40 tests OK、a11y 245 ok、svgo 冒烟 ok。记录 `docs/research/依赖安全告警-2026-12-25.md`。
+
+- 2026-12-25 12:15–13:46：**v0.4 视觉改版（ADR 0003）**——用户问「我的 GitHub 主页的艺术风格是什么」→ 核实第 1 层 Profile 为「复古印刷票据风」（等宽+衬线、藏青黄纸白蓝、试样条/撕纸线/索引牌/键帽 kbd、Ryo 人格）；用户明确「第 3 层不用像第 1 层一样受限制」→ 给了四条方向（暖纸编辑 / 信号终端 / 瑞士海报 / 柔光工作台）并出结构预览，用户先选 03 瑞士海报 + 自托管字体，黑白+克莱因蓝落地后用户反馈「完全没有原本主页的风格了」→ 改走**折中：新骨架 + 旧藏青黄纸白**（用户选定）。落地：`public/fonts/` 自托管 Space Grotesk 400/500/700 + IBM Plex Mono 400/500（latin woff2 约 69 KB + OFL 1.1 `LICENSE.txt`，来源 fontsource 5.3.1/5.3.2）；`global.css` 重写（大首屏 clamp 4.2–9.5rem、2px 粗线、三格数字条、精选卡 2+3 网格、黄块章节索引、藏青黄编号徽标、`repo ↗` 键帽、页脚撕纸虚线、藏青实心按钮 + 暗色黄底按钮）；`Base.astro` theme-color 与字体 preload；`favicon.svg` 藏青黄；`ProjectCard` 加 `index` 徽标；`index.astro` meta 试样条 + 两栏定位；`a11y.py` 新增 `on-accent/accent`、`paper/navy` 两对文字对比度 → **249 条全过**；`tests/test_a11y.py` 更新色值断言（17 条）→ **41 条 OK**；`check.py` G1–G14 全过；截图 1280 明/暗 + 390 + 详情暗色复核（修掉暗色按钮融进藏青卡）。
 
 - 2026-12-25 11:45–11:52：**接手复核与维护（v0.3.1）**——全量复核通过（build 23 页 / check G1–G14 / 40 tests / a11y 245 / npm audit 0 / 线上与 `dist/index.html` 逐字节一致 / Actions 全绿 / 本地 `origin/main` 已同步至 2705ea9）。修一处真实证据漂移：`evolve-compiler` README 已由 47/47 升至 64/64 测试 → 更新 claim 与 needle，evidence.py 复核 34/34 ok。脚本硬化 3 处：`evidence.py` README 抓取失败不再把 `ok` 覆写为 false（保留上次核验态并退出 1）；`check.py` `<script` 检测与 ld+json 匹配改大小写不敏感；`sync.py` 仓库列表翻页拉取避免过百截断。文档对齐：README 删「2 个 homepage 未填」过时表述、修列表序号；STATUS 修巡检报告日期与最后更新时间；M0 / ADR 0002 加拍板时旧数字口径说明。未动视觉与任何已拍板约束。

@@ -51,7 +51,7 @@ class TestTokens(unittest.TestCase):
     def test_light_and_dark_bg(self):
         t = a11y.parse_tokens(CSS_TEXT)
         self.assertEqual(t["light"]["bg"], "#eef3fa")
-        self.assertEqual(t["dark"]["bg"], "#0d1b2e")
+        self.assertEqual(t["dark"]["bg"], "#102948")
         self.assertEqual(t["light"]["ink"], "#102948")
         self.assertEqual(t["dark"]["ink"], "#eef3fa")
 
@@ -59,6 +59,13 @@ class TestTokens(unittest.TestCase):
         t = a11y.parse_tokens(CSS_TEXT)
         self.assertEqual(t["dark"]["accent"], t["light"]["accent"])
         self.assertEqual(t["dark"]["blue"], t["light"]["blue"])
+
+    def test_accent_and_navy_blocks_contrast(self):
+        t = a11y.parse_tokens(CSS_TEXT)
+        for theme in ("light", "dark"):
+            self.assertGreaterEqual(a11y.contrast_ratio(t[theme]["on-accent"], t[theme]["accent"]), 4.5)
+            self.assertGreaterEqual(a11y.contrast_ratio(t[theme]["paper"], t[theme]["navy"]), 4.5)
+            self.assertGreaterEqual(a11y.contrast_ratio(t[theme]["accent"], t[theme]["navy"]), 4.5)
 
     def test_focus_outline_uses_ink(self):
         # 2026-12-25：accent 在浅色 bg 上只有 1.72:1 → 焦点环改 ink

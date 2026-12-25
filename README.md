@@ -43,8 +43,8 @@
 ## 约束
 
 - 纯静态：GitHub Pages 只能托管静态文件（HTML / CSS / JS / 静态资源），没有后端、数据库、定时任务。
-- 零第三方运行时：不引外部图片服务、CDN 字体、统计脚本（沿用 profile 线的习惯）；产物 0 JS。
-- 明暗双主题：跟随 `prefers-color-scheme`，与 Profile README 的配色一致（藏青 `#102948` · 黄 `#f1b014` · 纸白 `#eef3fa` · 蓝 `#6fa3e6`）。
+- 零第三方运行时：不引外部图片服务、CDN 字体、统计脚本（沿用 profile 线的习惯）；产物 0 JS。字体为**自托管** woff2（`public/fonts/` 入仓，OFL 1.1），随仓库第一方发布，离线可构建。
+- 明暗双主题：跟随 `prefers-color-scheme`，与 Profile README 的配色一致（藏青 `#102948` · 黄 `#f1b014` · 纸白 `#eef3fa` · 蓝 `#6fa3e6`）；视觉方向见 ADR 0003（瑞士网格骨架 + 本配色 + 第 1 层票据细节）。
 - 内容从**真实仓库数据**生成，不手写死；数据快照带日期，页脚标注采集时间。
 - 站点必须可离线重建：`npm run build` 只读 `src/data/snapshot.json`（联网只发生在 `scripts/sync.py`）。
 
@@ -64,7 +64,7 @@ xyykmkefke.github.io/
 ├── docs/
 │   ├── M0-checklist.md       立项核对清单（已拍板）
 │   ├── 维护与扩展.md         更新节奏 + 拓展清单（2026-12-24）
-│   ├── decisions/            ADR 索引 + 0001 技术栈（已采纳 B · Astro）+ 0002 首页形态
+│   ├── decisions/            ADR 索引 + 0001 技术栈（已采纳 B · Astro）+ 0002 首页形态 + 0003 视觉方向
 │   └── research/             账号现状快照、参考站点、决策调研、上线记录、链接巡检、无障碍审计（2026-12-24/25）
 ├── astro.config.mjs          Astro 配置（site: https://xyykmkefke.github.io）
 ├── package.json              依赖：astro 7.5.3（唯一依赖）；dist/ 不入库
@@ -78,20 +78,21 @@ xyykmkefke.github.io/
 │   ├── pages/p/[name].astro  项目详情页（21 页，getStaticPaths 来自快照）
 │   ├── pages/404.astro       404 页（noindex，链回首页 / 全部项目）
 │   ├── pages/sitemap.xml.ts  构建期生成的 sitemap（首页 + 21 详情页）
-│   └── styles/global.css     CSS 变量 + 明暗双主题
+│   └── styles/global.css     CSS 变量 + 明暗双主题 + @font-face（自托管字体）
 ├── public/favicon.svg · robots.txt（Sitemap: /sitemap.xml）
+├── public/fonts/             自托管 woff2（Space Grotesk 400/500/700 · IBM Plex Mono 400/500）+ LICENSE.txt（OFL 1.1）
 ├── scripts/
 │   ├── sync.py               GitHub API → snapshot.json（唯一联网的一步）
 │   ├── evidence.py           claim 的 needle 对 README 原文核验 → evidence.json 的 ok + checked_at
 │   ├── linkcheck.py          链接巡检（主站 + 21 仓库 + 7 演示 = 29 条）→ docs/research/链接巡检-<date>.md
-│   ├── a11y.py               无障碍 / 对比度审计（WCAG 对比度 + dist 23 页静态断言，245 条）→ --report 写 docs/research/无障碍审计-<date>.md
+│   ├── a11y.py               无障碍 / 对比度审计（WCAG 对比度 + dist 23 页静态断言，249 条）→ --report 写 docs/research/无障碍审计-<date>.md
 │   └── check.py              门禁 G1–G14（…详情页 + 证据 + 快照时效 WARN + 404/robots/sitemap + JSON-LD/twitter）
 ├── .github/workflows/deploy.yml   Actions：withastro/action → check.py → unittest → a11y.py → deploy-pages
-└── tests/                    test_site.py（24 条）+ test_a11y.py（16 条）unittest 断言
+└── tests/                    test_site.py（24 条）+ test_a11y.py（17 条）unittest 断言
 ```
 
 ## 技术栈（ADR 0001，2026-12-24 已采纳）
 
 - **Astro 7.5.3**（`output: 'static'`，默认零 JS）→ `npm run build` → `dist/`
 - 部署：**GitHub Actions**（`.github/workflows/deploy.yml`）→ `withastro/action@v6` → `actions/deploy-pages@v5`；只发 `dist/`
-- 实测定性：188 包 / 169 MB 工具链，Node ≥ 22.23.4；首页产物 ~12.5 KB HTML + 一份 CSS，0 JS
+- 实测定性：188 包 / 169 MB 工具链，Node ≥ 22.23.4；首页产物 HTML + 一份 CSS + 5 个自托管 woff2（约 69 KB），0 JS

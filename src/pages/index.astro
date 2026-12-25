@@ -30,10 +30,15 @@ const summaryOf = (r: Repo) => site.summaries[r.name] ?? r.description ?? '';
 
     <main id="main">
       <section class="hero">
-        <p class="eyebrow">{site.handle} · primary</p>
+        <p class="eyebrow"><span>{site.handle} · primary</span><span>Portfolio</span></p>
         <h1>{site.name}</h1>
-        <p class="tagline">{site.tagline}</p>
-        <p class="tagline2">{site.tagline2}</p>
+        <div class="hero-copy">
+          <p class="tagline">{site.tagline}</p>
+          <div>
+            <p class="tagline">{site.tagline2}</p>
+            <p class="tagline2">Snapshot-driven · rebuilt offline</p>
+          </div>
+        </div>
         <dl class="stats">
           <div>
             <dt>Public repos</dt>
@@ -54,7 +59,7 @@ const summaryOf = (r: Repo) => site.summaries[r.name] ?? r.description ?? '';
         <h2><span class="idx">01</span> Selected work</h2>
         <div class="cards">
           {
-            featured.map((r) => (
+            featured.map((r, i) => (
               <ProjectCard
                 name={r.name}
                 summary={summaryOf(r)}
@@ -62,6 +67,7 @@ const summaryOf = (r: Repo) => site.summaries[r.name] ?? r.description ?? '';
                 repoUrl={repoUrl(r.name)}
                 demoUrl={r.has_pages ? demoUrl(r.name) : undefined}
                 language={r.language}
+                index={String(i + 1).padStart(2, '0')}
               />
             ))
           }

@@ -34,6 +34,8 @@ TEXT_PAIRS = [
     ("卡片标题 ink / card", "ink", "card", 4.5),
     ("卡片说明 muted / card", "muted", "card", 4.5),
     ("skip link：bg / ink", "bg", "ink", 4.5),
+    ("黄块文字 on-accent / accent", "on-accent", "accent", 4.5),
+    ("藏青块文字 paper / navy", "paper", "navy", 4.5),
 ]
 # 装饰色：只报告，不设门（列表符、链接下划线、细线）
 DECOR_PAIRS = [

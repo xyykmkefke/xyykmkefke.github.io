@@ -48,6 +48,7 @@
 - [x] 沿用 profile 色：藏青 `#102948` · 黄 `#f1b014` · 纸白 `#eef3fa` · 蓝 `#6fa3e6`
 - [x] 明暗双主题（`prefers-color-scheme`，自动；不做手动切换）
 - [x] 素材复用：**不用/不复制 banner**（纯排版；只加一个自制 `public/favicon.svg`）
+- [x] 2026-12-25 视觉更新（ADR 0003）：瑞士网格骨架 + 沿用本页藏青/黄/纸白/蓝 + 第 1 层票据细节（黄块索引、键帽链接、撕纸虚线）+ 自托管 Space Grotesk / IBM Plex Mono（`public/fonts/`，OFL）；明暗双主题、纯排版、0 JS 不变
 
 ## 6. 顺带要做的（M4，可在主站上线后一并做）
 
