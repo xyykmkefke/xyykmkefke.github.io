@@ -42,6 +42,8 @@
 
 ## 更新记录
 
+- 2026-12-25 16:35–16:48：**v0.5.5 视觉复核 + 响应式实测**（用户「继续」）——① Edge 无头截图复核首页 / 详情 / 404 / 中文 browse，发现 404 中文段紧贴英文段 → `global.css` 给 `.notfound .tagline[lang="zh-CN"]` 加虚线上边线与字号，重截确认；② 390 宽截图看着全页裁切，**用 CDP 实测证明是假警报**：`--window-size=390` 截图按窗口最小宽度排版再裁图；新增 `scripts/overflow-check.mjs`（Node 22 内置 WebSocket 走 CDP，`Emulation.setDeviceMetricsOverride` 真改视口），全站 **51 页 × 360/390/768/1280 = 204 组合 0 溢出**；`npm run overflow` 可复跑（本地可选，不进 CI）。
+
 - 2026-12-25 16:24–16:32：**CI 抓到真实证据漂移**——dispatch 复核 `ad7a462` 时 workflow 变红：`evidence.py` 报 `[FAIL] evolve-compiler: needle not found → '71/71 测试'`（该仓 README 已升到 v1.4.1 / 78 项测试）。只改 .io 侧 `evidence.json`：claim 改为「78/78 tests pass (v1.4.1)」、needle 改为 `78/78 测试`，其余两条 needle（`Shadow DOM 隔离` / `<30KB`）仍匹配 → 36/36 ok，重建后本地门禁复跑全过。
 
 - 2026-12-25 16:20–16:28：**v0.5.4 结构数据 + 体积门禁**（用户「继续」）——① 详情页（英中 44 页）加 `BreadcrumbList` JSON-LD（Home → 项目，末项 = 本页 canonical），`Base.astro` 新增 `breadcrumb` 属性；② `check.py` 新增 **G17 体积预算**（单页 HTML ≤ 24 KB / CSS ≤ 20 KB / 字体 ≤ 120 KB / dist ≤ 600 KB；实测 16.6 / 12.3 / 67.5 / 424.5 KB）与 **G18 BreadcrumbList**（每张详情页存在且末项对得上 canonical）；③ 每周定时运行加非阻断 `linkcheck.py`；④ 新增 1 条单测（详情页面包屑 JSON-LD）。

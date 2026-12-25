@@ -12,7 +12,8 @@
     "evidence": "python scripts/evidence.py",
     "linkcheck": "python scripts/linkcheck.py",
     "test": "python -m unittest discover -s tests -v",
-    "a11y": "python scripts/a11y.py"
+    "a11y": "python scripts/a11y.py",
+    "overflow": "node scripts/overflow-check.mjs"
   },
   "dependencies": {
     "astro": "7.5.3"
