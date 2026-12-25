@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import AboutBody from '../../components/AboutBody.astro';
+import ui from '../../data/ui.json';
+const t = ui.zh;
+---
+
+<Base title={`${t.about_title} · Deckard`} description={t.about_lede} lang="zh-CN" skip={t.skip}>
+  <div class="wrap">
+    <SiteHeader lang="zh" switchHref="/about/" />
+    <main id="main">
+      <section class="hero">
+        <p class="eyebrow"><span>Deckard · 版本说明</span><span>{t.about_title}</span></p>
+        <h1>{t.about_title}</h1>
+      </section>
+      <AboutBody lang="zh" />
+    </main>
+    <SiteFooter lang="zh" />
+  </div>
+</Base>

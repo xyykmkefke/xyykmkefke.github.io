@@ -1,12 +1,25 @@
 ---
 import site from '../data/site.json';
+import ui from '../data/ui.json';
+
+interface Props {
+  lang?: 'en' | 'zh';
+  switchHref?: string;
+}
+const { lang = 'en', switchHref } = Astro.props;
+const t = ui[lang];
+const prefix = lang === 'zh' ? '/zh' : '';
+const switchTo = switchHref ?? (lang === 'zh' ? '/' : '/zh/');
 ---
 
 <header class="site-header">
-  <a class="brand" href="/">{site.name}</a>
+  <a class="brand" href={prefix ? `${prefix}/` : '/'}>{site.name}</a>
   <nav class="site-nav" aria-label="Primary">
-    <a href="/#selected">Selected</a>
-    <a href="/#all">All projects</a>
-    <a href={site.github}>GitHub ↗</a>
+    <a href={`${prefix}/#selected`}>{t.nav_selected}</a>
+    <a href={`${prefix}/#all`}>{t.nav_all}</a>
+    <a href={`${prefix}/browse/`}>{t.nav_browse}</a>
+    <a href={`${prefix}/about/`}>{t.nav_about}</a>
+    <a href={site.github}>{t.nav_github}</a>
+    <a class="lang-switch" href={switchTo} aria-label={t.lang_switch_aria}>{t.lang_switch}</a>
   </nav>
 </header>

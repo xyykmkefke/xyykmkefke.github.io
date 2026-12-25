@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "name": "Deckard",
+  "handle": "xyykmkefke",
+  "title": "Deckard · xyykmkefke",
+  "description": "本地优先的动漫、Galgame、轻小说、游戏截图与表格对比工具——离线、门禁校验、落盘保存。",
+  "tagline": "面向动漫、Galgame、轻小说、游戏截图与表格对比的本地优先工具。",
+  "tagline2": "离线运行 · 门禁校验 · 数据落盘。",
+  "summaries": {
+    "bangumi-anime-library": "Bangumi 动画库——浏览、检索、记录追番进度，可安装为离线 PWA。",
+    "galgame-library": "Galgame 浏览与游玩记录 PWA，内置 Bangumi 条目。",
+    "light-novel-library": "轻小说浏览与阅读记录 PWA，内置 Bangumi 条目。",
+    "cs2-schedule": "CS2 赛程与实时比分 PWA——数据来自 Liquipedia。",
+    "cyber-egg-memo": "本地优先的免费 AI 额度记账本（PWA）。",
+    "ui-commercial-critic": "UI/UX 审查编译器：无头浏览器取证 + 发布门禁。",
+    "pwa-kit": "共用 PWA 基础设施——CSP 哈希门禁、版本升级、CI 模板。",
+    "data-kit": "共用数据层纯函数，一份源码同步到三个仓库。",
+    "table-diff": "CSV / Parquet / JSONL / SQLite 可视化差异对比，支持 git difftool。",
+    "indextts-ryo-recipe": "IndexTTS 2.5 单角色音色微调配方（仅代码与配置）。",
+    "eval-loop": "可验证的文生图评测闭环：VLM 评分反馈到骨架参数。",
+    "gameshot-vault": "把游戏截图收进统一封面画廊，并在 Windows 上做离线 OCR 检索。",
+    "neon-four2": "NEON FOUR2——用恰好四个 2 凑出目标数字的单文件零依赖谜题。",
+    "genart-runtime": "可复现生成艺术运行时：genart/1 包格式、SVG/Canvas/WebGL 渲染器与质量门禁。",
+    "text2skeleton": "LLM 把自然语言转成经校验的生成艺术骨架 JSON（含 schema 检查与重试）。",
+    "agent-guard": "智能体动作前的边界层：策略文件、三向裁决、审批队列与审计链。",
+    "local-sync": "把 CRDT 快照同步到自己的 GitHub 仓库或 Gist——本地优先、离线队列。",
+    "desktop-interaction-layer": "桌面交互层：Tauri 2 + Rust 透明点击穿透窗口。",
+    "webgpu-live-stage": "WebGPU 实时舞台：VRM 虚拟形象 + 音频驱动动作 + Tauri 桌面伴侣。",
+    "webgpu-render-kernel": "WebGPU 渲染微内核：渲染图、计算粒子、视锥剔除与后处理链。",
+    "evolve-compiler": "领域无关的流程演化编译器：关键帧序列 IR 到确定性帧，导出单文件 HTML/SVG。"
+  }
+}

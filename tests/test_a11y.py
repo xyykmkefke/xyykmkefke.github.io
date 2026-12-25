@@ -58,7 +58,8 @@ class TestTokens(unittest.TestCase):
     def test_dark_inherits_tokens_it_does_not_override(self):
         t = a11y.parse_tokens(CSS_TEXT)
         self.assertEqual(t["dark"]["accent"], t["light"]["accent"])
-        self.assertEqual(t["dark"]["blue"], t["light"]["blue"])
+        self.assertEqual(t["dark"]["on-accent"], t["light"]["on-accent"])
+        self.assertEqual(t["dark"]["decor"], t["light"]["decor"])
 
     def test_accent_and_navy_blocks_contrast(self):
         t = a11y.parse_tokens(CSS_TEXT)
@@ -84,6 +85,12 @@ class TestTokens(unittest.TestCase):
             self.assertGreaterEqual(a11y.contrast_ratio(t[theme]["muted"], t[theme]["bg"]), 4.5)
             self.assertGreaterEqual(a11y.contrast_ratio(t[theme]["ink"], t[theme]["card"]), 4.5)
             self.assertGreaterEqual(a11y.contrast_ratio(t[theme]["muted"], t[theme]["card"]), 4.5)
+
+    def test_decorative_marks_and_underlines_pass_3_to_1(self):
+        t = a11y.parse_tokens(CSS_TEXT)
+        for theme in ("light", "dark"):
+            self.assertGreaterEqual(a11y.contrast_ratio(t[theme]["decor"], t[theme]["bg"]), 3.0)
+            self.assertGreaterEqual(a11y.contrast_ratio(t[theme]["blue"], t[theme]["bg"]), 3.0)
 
 
 class TestHtmlHelpers(unittest.TestCase):

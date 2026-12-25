@@ -7,9 +7,12 @@ interface Props {
   demoUrl?: string;
   language?: string;
   index?: string;
+  labels?: { demo: string; source: string };
 }
 
-const { name, summary, detailUrl, repoUrl, demoUrl, language, index } = Astro.props;
+const { name, summary, detailUrl, repoUrl, demoUrl, language, index, labels } = Astro.props;
+const demo = labels?.demo ?? 'Live demo →';
+const source = labels?.source ?? 'Source →';
 ---
 
 <article class="card">
@@ -22,9 +25,9 @@ const { name, summary, detailUrl, repoUrl, demoUrl, language, index } = Astro.pr
   <p class="card-links">
     {demoUrl && (
       <a class="demo" href={demoUrl}>
-        Live demo →
+        {demo}
       </a>
     )}
-    <a class="src" href={repoUrl}>Source →</a>
+    <a class="src" href={repoUrl}>{source}</a>
   </p>
 </article>

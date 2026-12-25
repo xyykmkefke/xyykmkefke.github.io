@@ -1,8 +1,16 @@
 ---
 import snapshot from '../data/snapshot.json';
+import ui from '../data/ui.json';
+
+interface Props {
+  lang?: 'en' | 'zh';
+}
+const { lang = 'en' } = Astro.props;
+const t = ui[lang];
+const parts = t.footer_snapshot.replace('{date}', snapshot.collected_at).split('src/data/snapshot.json');
 ---
 
 <footer class="footer">
-  <p>Snapshot collected {snapshot.collected_at} · rebuilt offline from <code>src/data/snapshot.json</code>.</p>
-  <p>Built with Astro · MIT</p>
+  <p>{parts[0]}<code>src/data/snapshot.json</code>{parts[1] ?? ''}</p>
+  <p>{t.footer_built}</p>
 </footer>

@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import BrowseBody from '../components/BrowseBody.astro';
+import ui from '../data/ui.json';
+const t = ui.en;
+---
+
+<Base title={`${t.browse_title} · Deckard`} description={t.browse_lede}>
+  <div class="wrap">
+    <SiteHeader lang="en" switchHref="/zh/browse/" />
+    <main id="main">
+      <section class="hero">
+        <p class="eyebrow"><span>Deckard · index</span><span>{t.browse_title}</span></p>
+        <h1>{t.browse_title}</h1>
+      </section>
+      <BrowseBody lang="en" />
+    </main>
+    <SiteFooter lang="en" />
+  </div>
+</Base>

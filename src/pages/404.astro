@@ -2,23 +2,25 @@
 import Base from '../layouts/Base.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import ui from '../data/ui.json';
+const t = ui.en;
 ---
 
 <Base title="404 · Deckard" description="Page not found — Deckard (xyykmkefke)." canonical="https://xyykmkefke.github.io/" noindex>
   <div class="wrap">
-    <SiteHeader />
+    <SiteHeader lang="en" />
 
     <main id="main" class="notfound">
       <p class="eyebrow">404</p>
-      <h1>Not found</h1>
-      <p class="tagline">That page is not here. The projects live on the home page.</p>
+      <h1>{t.notfound_h}</h1>
+      <p class="tagline">{t.notfound_p}</p>
       <p class="detail-links">
-        <a href="/">Home</a>
-        <a href="/#all">All projects</a>
+        <a href="/">{t.home}</a>
+        <a href="/#all">{t.nav_all}</a>
         <a href="https://github.com/xyykmkefke">GitHub ↗</a>
       </p>
     </main>
 
-    <SiteFooter />
+    <SiteFooter lang="en" />
   </div>
 </Base>

@@ -5,7 +5,9 @@ import SiteFooter from '../components/SiteFooter.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import snapshot from '../data/snapshot.json';
 import site from '../data/site.json';
+import ui from '../data/ui.json';
 
+const t = ui.en;
 const login = snapshot.user.login;
 const repoUrl = (name: string) => `https://github.com/${login}/${name}`;
 const demoUrl = (name: string) => `https://${login}.github.io/${name}/`;
@@ -22,15 +24,16 @@ const since = snapshot.user.created_at.slice(0, 4);
 
 type Repo = { name: string; description: string; language: string; archived: boolean; has_pages: boolean };
 const summaryOf = (r: Repo) => site.summaries[r.name] ?? r.description ?? '';
+const lede = t.lede_all.replace('{active}', String(active.length)).replace('{archived}', String(archived.length));
 ---
 
 <Base title={site.title} description={site.description}>
   <div class="wrap">
-    <SiteHeader />
+    <SiteHeader lang="en" switchHref="/zh/" />
 
     <main id="main">
       <section class="hero">
-        <p class="eyebrow"><span>{site.handle} · primary</span><span>Portfolio</span></p>
+        <p class="eyebrow"><span>{site.handle} · {t.primary}</span><span>{t.portfolio}</span></p>
         <h1>{site.name}</h1>
         <div class="hero-copy">
           <p class="tagline">{site.tagline}</p>
@@ -41,22 +44,22 @@ const summaryOf = (r: Repo) => site.summaries[r.name] ?? r.description ?? '';
         </div>
         <dl class="stats">
           <div>
-            <dt>Public repos</dt>
+            <dt>{t.public_repos}</dt>
             <dd>{snapshot.user.public_repos}</dd>
           </div>
           <div>
-            <dt>Live demos</dt>
+            <dt>{t.live_demos}</dt>
             <dd>{liveDemos}</dd>
           </div>
           <div>
-            <dt>On GitHub since</dt>
+            <dt>{t.since}</dt>
             <dd>{since}</dd>
           </div>
         </dl>
       </section>
 
       <section id="selected" class="section">
-        <h2><span class="idx">01</span> Selected work</h2>
+        <h2><span class="idx">01</span> {t.s01}</h2>
         <div class="cards">
           {
             featured.map((r, i) => (
@@ -68,6 +71,7 @@ const summaryOf = (r: Repo) => site.summaries[r.name] ?? r.description ?? '';
                 demoUrl={r.has_pages ? demoUrl(r.name) : undefined}
                 language={r.language}
                 index={String(i + 1).padStart(2, '0')}
+                labels={{ demo: t.live_demo, source: t.source }}
               />
             ))
           }
@@ -75,8 +79,8 @@ const summaryOf = (r: Repo) => site.summaries[r.name] ?? r.description ?? '';
       </section>
 
       <section id="all" class="section">
-        <h2><span class="idx">02</span> All projects</h2>
-        <p class="lede">{active.length} active · {archived.length} archived · newest first</p>
+        <h2><span class="idx">02</span> {t.s02}</h2>
+        <p class="lede">{lede}</p>
         <ol class="repos">
           {
             ordered.map((r, i) => (
@@ -86,14 +90,14 @@ const summaryOf = (r: Repo) => site.summaries[r.name] ?? r.description ?? '';
                   <div class="repo-head">
                     <a class="repo-name" href={detailUrl(r.name)}>{r.name}</a>
                     {r.language && <span class="repo-lang">{r.language}</span>}
-                    {r.archived && <span class="tag-archived">archived</span>}
+                    {r.archived && <span class="tag-archived">{t.archived}</span>}
                     {r.has_pages && (
                       <a class="repo-demo" href={demoUrl(r.name)}>
-                        Demo →
+                        {t.demo}
                       </a>
                     )}
                     <a class="repo-repo" href={repoUrl(r.name)}>
-                      repo ↗
+                      {t.repo}
                     </a>
                   </div>
                   <p class="repo-sum">{summaryOf(r)}</p>
@@ -105,11 +109,11 @@ const summaryOf = (r: Repo) => site.summaries[r.name] ?? r.description ?? '';
       </section>
 
       <section id="elsewhere" class="section elsewhere">
-        <h2><span class="idx">03</span> Elsewhere</h2>
+        <h2><span class="idx">03</span> {t.s03}</h2>
         <p><a href={site.github}>github.com/{site.handle} ↗</a></p>
       </section>
     </main>
 
-    <SiteFooter />
+    <SiteFooter lang="en" />
   </div>
 </Base>

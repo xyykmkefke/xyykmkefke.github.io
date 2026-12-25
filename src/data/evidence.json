@@ -52,7 +52,7 @@
       },
       {
         "claim": "Source data: Liquipedia",
-        "needle": "Liquipedia",
+        "needle": "数据来自 Liquipedia，构建期抓取为静态 JSON",
         "ok": true
       }
     ],
@@ -64,14 +64,14 @@
       },
       {
         "claim": "Local IndexedDB storage first",
-        "needle": "IndexedDB",
+        "needle": "所有读写先落 IndexedDB；无网可用",
         "ok": true
       }
     ],
     "evolve-compiler": [
       {
-        "claim": "64/64 tests pass",
-        "needle": "64/64 测试",
+        "claim": "71/71 tests pass",
+        "needle": "71/71 测试",
         "ok": true
       },
       {
@@ -169,7 +169,7 @@
     "genart-runtime": [
       {
         "claim": "Ten algorithms",
-        "needle": "十个算法",
+        "needle": "十个算法（含骨架扁平插画与多主体 skeleton-combo）",
         "ok": true
       }
     ],
@@ -190,14 +190,14 @@
     "local-sync": [
       {
         "claim": "Syncs CRDT snapshots to your own repo or Gist",
-        "needle": "CRDT",
+        "needle": "CRDT 快照本身包含全部本地状态",
         "ok": true
       }
     ],
     "desktop-interaction-layer": [
       {
         "claim": "Rust / Tauri transparent click-through window",
-        "needle": "Rust",
+        "needle": "**Rust**（stable）+ **Tauri 2**：原生外壳、透明穿透窗口",
         "ok": true
       }
     ],
@@ -211,7 +211,7 @@
     "webgpu-render-kernel": [
       {
         "claim": "Render Graph with zero-GC resource pools",
-        "needle": "Render Graph",
+        "needle": "Render Graph 与零 GC 资源池",
         "ok": true
       }
     ]

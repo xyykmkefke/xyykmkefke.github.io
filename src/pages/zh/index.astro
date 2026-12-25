@@ -1,0 +1,120 @@
+---
+import Base from '../../layouts/Base.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import snapshot from '../../data/snapshot.json';
+import site from '../../data/site.json';
+import siteZh from '../../data/site.zh.json';
+import ui from '../../data/ui.json';
+
+const t = ui.zh;
+const login = snapshot.user.login;
+const repoUrl = (name: string) => `https://github.com/${login}/${name}`;
+const demoUrl = (name: string) => `https://${login}.github.io/${name}/`;
+const detailUrl = (name: string) => `/zh/p/${name}/`;
+
+const byName = new Map(snapshot.repos.map((r) => [r.name, r]));
+const featured = site.featured.map((n) => byName.get(n)).filter((r) => Boolean(r));
+const projects = snapshot.repos.filter((r) => !site.exclude.includes(r.name));
+const active = projects.filter((r) => !r.archived);
+const archived = projects.filter((r) => r.archived);
+const ordered = [...active, ...archived];
+const liveDemos = projects.filter((r) => r.has_pages).length;
+const since = snapshot.user.created_at.slice(0, 4);
+
+type Repo = { name: string; description: string; language: string; archived: boolean; has_pages: boolean };
+const summaryOf = (r: Repo) => siteZh.summaries[r.name] ?? r.description ?? '';
+const lede = t.lede_all.replace('{active}', String(active.length)).replace('{archived}', String(archived.length));
+---
+
+<Base title={siteZh.title} description={siteZh.description} lang="zh-CN" skip={t.skip}>
+  <div class="wrap">
+    <SiteHeader lang="zh" switchHref="/" />
+
+    <main id="main">
+      <section class="hero">
+        <p class="eyebrow"><span>{siteZh.handle} · {t.primary}</span><span>{t.portfolio}</span></p>
+        <h1>{siteZh.name}</h1>
+        <div class="hero-copy">
+          <p class="tagline">{siteZh.tagline}</p>
+          <div>
+            <p class="tagline">{siteZh.tagline2}</p>
+            <p class="tagline2">快照驱动 · 离线重建</p>
+          </div>
+        </div>
+        <dl class="stats">
+          <div>
+            <dt>{t.public_repos}</dt>
+            <dd>{snapshot.user.public_repos}</dd>
+          </div>
+          <div>
+            <dt>{t.live_demos}</dt>
+            <dd>{liveDemos}</dd>
+          </div>
+          <div>
+            <dt>{t.since}</dt>
+            <dd>{since}</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section id="selected" class="section">
+        <h2><span class="idx">01</span> {t.s01}</h2>
+        <div class="cards">
+          {
+            featured.map((r, i) => (
+              <ProjectCard
+                name={r.name}
+                summary={summaryOf(r)}
+                detailUrl={detailUrl(r.name)}
+                repoUrl={repoUrl(r.name)}
+                demoUrl={r.has_pages ? demoUrl(r.name) : undefined}
+                language={r.language}
+                index={String(i + 1).padStart(2, '0')}
+                labels={{ demo: t.live_demo, source: t.source }}
+              />
+            ))
+          }
+        </div>
+      </section>
+
+      <section id="all" class="section">
+        <h2><span class="idx">02</span> {t.s02}</h2>
+        <p class="lede">{lede}</p>
+        <ol class="repos">
+          {
+            ordered.map((r, i) => (
+              <li class:list={['repo', { 'is-archived': r.archived }]}>
+                <span class="repo-num">{String(i + 1).padStart(2, '0')}</span>
+                <div>
+                  <div class="repo-head">
+                    <a class="repo-name" href={detailUrl(r.name)}>{r.name}</a>
+                    {r.language && <span class="repo-lang">{r.language}</span>}
+                    {r.archived && <span class="tag-archived">{t.archived}</span>}
+                    {r.has_pages && (
+                      <a class="repo-demo" href={demoUrl(r.name)}>
+                        {t.demo}
+                      </a>
+                    )}
+                    <a class="repo-repo" href={repoUrl(r.name)}>
+                      {t.repo}
+                    </a>
+                  </div>
+                  <p class="repo-sum">{summaryOf(r)}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <section id="elsewhere" class="section elsewhere">
+        <h2><span class="idx">03</span> {t.s03}</h2>
+        <p><a href={site.github}>github.com/{site.handle} ↗</a></p>
+      </section>
+    </main>
+
+    <SiteFooter lang="zh" />
+  </div>
+</Base>

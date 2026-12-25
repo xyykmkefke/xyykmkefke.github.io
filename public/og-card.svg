@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Deckard — Local-first tools for anime, visual novels, light novels, game screenshots, and table diffs.">
+  <rect width="1200" height="630" fill="#eef3fa"/>
+
+  <!-- top index bar / layer-1 ticket -->
+  <rect x="72" y="56" width="24" height="24" fill="#f1b014"/>
+  <text x="112" y="74" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="14" letter-spacing="1.4" fill="#46566e">XY YKMKEFKE · PRIMARY</text>
+  <rect x="988" y="54" width="140" height="30" fill="#f1b014"/>
+  <text x="1058" y="74" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="13" font-weight="700" letter-spacing="1.2" fill="#102948">PORTFOLIO</text>
+  <rect x="72" y="104" width="1056" height="2" fill="#102948"/>
+
+  <!-- hero title -->
+  <text x="68" y="304" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="178" font-weight="700" letter-spacing="-8" fill="#102948">Deckard</text>
+
+  <!-- navy stat block -->
+  <rect x="916" y="140" width="212" height="204" fill="#102948"/>
+  <rect x="940" y="162" width="12" height="12" fill="#f1b014"/>
+  <text x="962" y="173" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" letter-spacing="1.4" fill="#f1b014">INDEX</text>
+  <text x="938" y="272" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="96" font-weight="700" letter-spacing="-5" fill="#f1b014">24</text>
+  <text x="1036" y="272" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="40" font-weight="700" letter-spacing="-2" fill="#6fa3e6">/07</text>
+  <rect x="940" y="290" width="164" height="1" fill="#6fa3e6"/>
+  <text x="940" y="316" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" letter-spacing="0.9" fill="#eef3fa">REPOS / LIVE DEMOS</text>
+
+  <!-- positioning line -->
+  <rect x="72" y="352" width="48" height="6" fill="#f1b014"/>
+  <text x="72" y="410" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" font-weight="500" letter-spacing="-0.2" fill="#102948">Local-first tools for anime, visual novels, light novels, game screenshots, and table diffs.</text>
+
+  <!-- footer meta -->
+  <rect x="72" y="516" width="1056" height="2" fill="#102948"/>
+  <text x="72" y="562" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="17" letter-spacing="0.2" fill="#46566e"><tspan fill="#102948" font-weight="700">xyykmkefke.github.io</tspan><tspan> · 24 repos · 7 live demos</tspan></text>
+  <text x="1128" y="562" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="14" letter-spacing="1" fill="#46566e">V0.4</text>
+  <rect x="1114" y="578" width="14" height="14" fill="#f1b014"/>
+</svg>

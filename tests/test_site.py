@@ -38,6 +38,8 @@ sync = load_script("sync")
 
 SNAP = json.loads((ROOT / "src" / "data" / "snapshot.json").read_text(encoding="utf-8"))
 SITE = json.loads((ROOT / "src" / "data" / "site.json").read_text(encoding="utf-8"))
+SITE_ZH = json.loads((ROOT / "src" / "data" / "site.zh.json").read_text(encoding="utf-8"))
+UI = json.loads((ROOT / "src" / "data" / "ui.json").read_text(encoding="utf-8"))
 EV = json.loads((ROOT / "src" / "data" / "evidence.json").read_text(encoding="utf-8"))
 PROJECTS = [r for r in SNAP["repos"] if r["name"] not in SITE["exclude"]]
 
@@ -130,6 +132,21 @@ class TestSiteCopy(unittest.TestCase):
             self.assertEqual(s, s.strip(), n)
             self.assertNotIn("\n", s, n)
 
+    def test_zh_summaries_cover_every_project(self):
+        for r in PROJECTS:
+            self.assertTrue(SITE_ZH["summaries"].get(r["name"]), r["name"])
+
+    def test_zh_summaries_are_chinese(self):
+        for n, s in SITE_ZH["summaries"].items():
+            self.assertRegex(s, r"[\u4e00-\u9fff]", n)
+
+    def test_ui_en_and_zh_keys_match(self):
+        self.assertEqual(set(UI["en"]), set(UI["zh"]))
+        self.assertEqual(len(UI["en"]["about_principles"]), len(UI["zh"]["about_principles"]))
+        for en_row, zh_row in zip(UI["en"]["about_principles"], UI["zh"]["about_principles"]):
+            self.assertEqual(len(en_row), len(zh_row))
+        self.assertEqual(len(UI["en"]["about_facts"]), len(UI["zh"]["about_facts"]))
+
 
 class TestEvidence(unittest.TestCase):
     def test_checked_at_is_a_date(self):
@@ -165,6 +182,12 @@ class TestCheckHelpers(unittest.TestCase):
         self.assertEqual(check.snapshot_age_days("2026-11-24", date(2026, 12, 24)), 30)
         self.assertIsNone(check.snapshot_age_days("not-a-date"))
         self.assertIsNone(check.snapshot_age_days(""))
+
+    def test_placeholder_re_catches_templates_not_normal_text(self):
+        for s in ("{title}", "{date}", "{{ x }}", "TODO", "FIXME"):
+            self.assertIsNotNone(check.PLACEHOLDER_RE.search(s), s)
+        for s in ("Snapshot collected 2026-12-25", "{\"@type\":\"Person\"}", "Local-first tools"):
+            self.assertIsNone(check.PLACEHOLDER_RE.search(s), s)
 
     def test_has_exec_script_ignores_ld_json(self):
         ld = '<script type="application/ld+json">{"@type":"Person"}</script>'

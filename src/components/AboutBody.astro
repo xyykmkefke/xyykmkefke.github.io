@@ -1,0 +1,38 @@
+---
+import ui from '../data/ui.json';
+interface Props { lang: 'en' | 'zh' }
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+
+<p class="lede">{t.about_lede}</p>
+
+<section class="section">
+  <h2><span class="idx">01</span> {t.about_h_principles}</h2>
+  <dl class="principles">
+    {t.about_principles.map(([term, def]) => (
+      <div>
+        <dt>{term}</dt>
+        <dd>{def}</dd>
+      </div>
+    ))}
+  </dl>
+</section>
+
+<section class="section">
+  <h2><span class="idx">02</span> {t.about_h_site}</h2>
+  <p>{t.about_p1}</p>
+  <p>{t.about_p2}</p>
+</section>
+
+<section class="section">
+  <h2><span class="idx">03</span> {t.about_h_stack}</h2>
+  <dl class="principles">
+    {t.about_facts.map(([term, def]) => (
+      <div>
+        <dt>{term}</dt>
+        <dd>{def}</dd>
+      </div>
+    ))}
+  </dl>
+</section>

@@ -1,8 +1,8 @@
 # STATUS
 
-- 状态：**已上线 · M0–M4 完成 · v0.4 视觉改版**（2026-12-24 23:02 起 <https://xyykmkefke.github.io/> 200；23 页；另有 robots / sitemap / JSON-LD；a11y 249 条全过；瑞士网格骨架 + 藏青黄纸白 + 自托管字体，见 ADR 0003）
+- 状态：**已上线 · M0–M4 完成 · v0.5 作品集加厚**（2026-12-24 23:02 起 <https://xyykmkefke.github.io/> 200；49 页英中双语；robots / sitemap / JSON-LD / og:image；a11y 513 条全过；证据/依赖门禁进 CI，见 ADR 0004）
 - 创建日期：2026-12-24
-- 最后更新：2026-12-25 13:52
+- 最后更新：2026-12-25 14:40
 - 一句话说明：账号第 3 层「用户站」主入口（https://xyykmkefke.github.io/），把第 1 层 profile 与 7 个已上线项目站串成一张作品集门面
 - 归档原因：无
 
@@ -19,6 +19,7 @@
 | v0.2 | 收尾四件（用户「都做」）：tests 断言 · 快照时效门禁 · 404 · robots+sitemap+JSON-LD+twitter card | **已完成**（2026-12-25 00:14–00:22）：`tests/test_site.py` 24 条 unittest 全过；check.py G12 时效只 WARN（默认 30 天，`SITE_MAX_AGE_DAYS` 可改）、G13 404/robots/sitemap、G14 JSON-LD/twitter/og；`404.astro`（noindex，canonical → /）; `public/robots.txt`；`src/pages/sitemap.xml.ts`（22 loc）；Base.astro 加 twitter:card + JSON-LD Person；workflow 加 `unittest` 步 |
 | v0.3 | 无障碍 / 对比度审计（用户「继续」）：`scripts/a11y.py` · 焦点环修复 · `tests/test_a11y.py` | **已完成**（2026-12-25 10:52）：对比度（light+dark，正文 4.5 / 焦点 3.0）+ dist 23 页静态断言 = 245 条全过；审计发现焦点环在浅色下仅 1.72:1 → 改 `var(--ink)`（13.15 / 15.52）；报告 `docs/research/无障碍审计-2026-12-25.md` |
 | v0.4 | 视觉改版（用户拍板）：瑞士网格骨架 + 藏青黄纸白 + 自托管字体（ADR 0003） | **已完成**（2026-12-25 13:46）：`global.css` 重写（Space Grotesk / IBM Plex Mono `@font-face` + 藏青 `#102948` / 黄 `#f1b014` / 纸白 `#eef3fa` / 蓝 `#6fa3e6`，暗底藏青）；`ProjectCard` 加编号徽标；`index.astro` 大首屏 + meta 试样条；favicon 藏青黄；`public/fonts/` 5 woff2 + OFL；a11y 249 条 / tests 41 条全过；截图 4 张复核（明/暗/窄屏/详情） |
+| v0.5 | 作品集加厚（用户「继续 都做」）：证据向 / 系统向 / 独立向 + 中文版 + og:image + 装饰色对比度（ADR 0004） | **已完成**（2026-12-25 14:38）：CI 加 `evidence.py` 与 `npm audit`；6 条单词级 needle 加固为原文长句、详情页补 `README ↗` 出处、G11 加证据时效 WARN；G4 精确页集、G5 扫 CSS 外链、G9 占位符扩展；新增 `/browse/` `/about/`；新增 `/zh/` 全站中文（首页 + 21 详情 + 分类 + 关于，纯链接切语言）；自制 `og-card.png`（1200×630）；装饰色下划线/列表符设门 3:1（1.72/2.34 → 3.93/3.66）；build 49 页 / check G1–G14 / tests 46 / a11y 513 / evidence 34/34 / audit 0 |
 
 ## 已知事实（2026-12-24 通过 GitHub API 核对）
 
@@ -62,3 +63,5 @@
 - 2026-12-25 12:15–13:46：**v0.4 视觉改版（ADR 0003）**——用户问「我的 GitHub 主页的艺术风格是什么」→ 核实第 1 层 Profile 为「复古印刷票据风」（等宽+衬线、藏青黄纸白蓝、试样条/撕纸线/索引牌/键帽 kbd、Ryo 人格）；用户明确「第 3 层不用像第 1 层一样受限制」→ 给了四条方向（暖纸编辑 / 信号终端 / 瑞士海报 / 柔光工作台）并出结构预览，用户先选 03 瑞士海报 + 自托管字体，黑白+克莱因蓝落地后用户反馈「完全没有原本主页的风格了」→ 改走**折中：新骨架 + 旧藏青黄纸白**（用户选定）。落地：`public/fonts/` 自托管 Space Grotesk 400/500/700 + IBM Plex Mono 400/500（latin woff2 约 69 KB + OFL 1.1 `LICENSE.txt`，来源 fontsource 5.3.1/5.3.2）；`global.css` 重写（大首屏 clamp 4.2–9.5rem、2px 粗线、三格数字条、精选卡 2+3 网格、黄块章节索引、藏青黄编号徽标、`repo ↗` 键帽、页脚撕纸虚线、藏青实心按钮 + 暗色黄底按钮）；`Base.astro` theme-color 与字体 preload；`favicon.svg` 藏青黄；`ProjectCard` 加 `index` 徽标；`index.astro` meta 试样条 + 两栏定位；`a11y.py` 新增 `on-accent/accent`、`paper/navy` 两对文字对比度 → **249 条全过**；`tests/test_a11y.py` 更新色值断言（17 条）→ **41 条 OK**；`check.py` G1–G14 全过；截图 1280 明/暗 + 390 + 详情暗色复核（修掉暗色按钮融进藏青卡）。
 
 - 2026-12-25 11:45–11:52：**接手复核与维护（v0.3.1）**——全量复核通过（build 23 页 / check G1–G14 / 40 tests / a11y 245 / npm audit 0 / 线上与 `dist/index.html` 逐字节一致 / Actions 全绿 / 本地 `origin/main` 已同步至 2705ea9）。修一处真实证据漂移：`evolve-compiler` README 已由 47/47 升至 64/64 测试 → 更新 claim 与 needle，evidence.py 复核 34/34 ok。脚本硬化 3 处：`evidence.py` README 抓取失败不再把 `ok` 覆写为 false（保留上次核验态并退出 1）；`check.py` `<script` 检测与 ld+json 匹配改大小写不敏感；`sync.py` 仓库列表翻页拉取避免过百截断。文档对齐：README 删「2 个 homepage 未填」过时表述、修列表序号；STATUS 修巡检报告日期与最后更新时间；M0 / ADR 0002 加拍板时旧数字口径说明。未动视觉与任何已拍板约束。
+
+- 2026-12-25 14:15–14:40：**v0.5 作品集加厚（ADR 0004，用户「继续 都做」）**——三条轴 + 中文版 + og:image + 装饰色对比度一次落地。① 证据向：`deploy.yml` 加 `python3 scripts/evidence.py`（claim 失效阻断部署）；子代理把 6 条单词级 needle（cs2-schedule / cyber-egg-memo / genart-runtime / local-sync / desktop-interaction-layer / webgpu-render-kernel）加固为 ≥16 字符 README 原文连续片段；详情页 Evidence 补 `README ↗` 出处链接；`check.py` G11 加证据时效 WARN。② 系统向：CI 加 `npm audit --audit-level=high`；G4 改精确页集断言、G5 扫 dist CSS 外链与协议相对 URL、G9 占位符扩展；新增 5 条单测。③ 独立向：新增 `/browse/`（按状态/语言/主题分组）与 `/about/`（原则/关于本站/版本说明）。④ 中文版：`site.zh.json` + `ui.json`，新增 `/zh/` 首页 + `/zh/p/<name>/` ×21 + `/zh/browse/` + `/zh/about/`，纯链接切语言（0 JS）、`lang="zh-CN"` + hreflang；英文仍默认。⑤ og:image：自制 `public/og-card.svg` + `og-card.png`（1200×630），`Base.astro` 加 og:image / twitter:image（`summary_large_image`）。⑥ 装饰色：`--decor` `#a56d00`、`--blue` `#4d7fc4`，`a11y.py` 对列表符与下划线设门 3:1（原 1.72 / 2.34 消除）。复核中 `evidence.py` 又抓到 `evolve-compiler` README 升至 v1.4.0 / 71/71 测试 → 更新 claim 与 needle（现 71/71），34/34 ok。最终 build **49 页** / G1–G14 / **46 tests** / **513 a11y** / npm audit 0；截图复核中文首页明/暗、中文详情、browse、about（暗）、英文首页、og 卡。

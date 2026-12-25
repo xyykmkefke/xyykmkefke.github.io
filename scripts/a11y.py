@@ -8,7 +8,7 @@
 两类检查：
   C*  对比度：读 src/styles/global.css 的颜色 token（light + dark 合并级联），
       按页面实际用到的 前景/背景 对算 WCAG 相对亮度对比度。
-      正文 4.5:1；焦点环这类非文字 3:1。装饰色（列表符、下划线、细线）只报告不设门。
+      正文 4.5:1；焦点环、列表符、下划线这类非文字 3:1；细线只报告不设门。
   A*  静态断言：对 dist/ 里每一页 HTML：
       lang / title / 唯一 h1 / 标题不跳级 / <main id="main"> + skip link /
       每个 <a> 有可读文字 / 每个 <nav> 有 aria-label / <img> 必须有 alt /
@@ -37,11 +37,11 @@ TEXT_PAIRS = [
     ("黄块文字 on-accent / accent", "on-accent", "accent", 4.5),
     ("藏青块文字 paper / navy", "paper", "navy", 4.5),
 ]
-# 装饰色：只报告，不设门（列表符、链接下划线、细线）
+# 装饰色：2026-12-25 起对列表符与下划线设门 3:1；细线只报告不设门
 DECOR_PAIRS = [
-    ("列表符 accent / bg", "accent", "bg"),
-    ("链接下划线 blue / bg", "blue", "bg"),
-    ("细线 line / card", "line", "card"),
+    ("列表符 decor / bg", "decor", "bg", 3.0),
+    ("链接下划线 blue / bg", "blue", "bg", 3.0),
+    ("细线 line / card", "line", "card", None),
 ]
 
 VAR_RE = re.compile(r"--([\w-]+)\s*:\s*(#[0-9a-fA-F]{3,8})\s*;")
@@ -177,9 +177,14 @@ def main() -> int:
         ok = r >= 3.0
         check(f"C 对比度 {theme} · 焦点环 {tok} / bg ({t[tok]} on {t['bg']}) {r:.2f} >= 3", ok)
         contrast_rows.append(("焦点环（非文字）", f"{t[tok]} / {t['bg']}", theme, r, "3.0", "PASS" if ok else "FAIL"))
-        for label, fg, bg in DECOR_PAIRS:
+        for label, fg, bg, ratio_min in DECOR_PAIRS:
             r = contrast_ratio(t[fg], t[bg])
-            contrast_rows.append((f"{label}（装饰，不设门）", f"{t[fg]} / {t[bg]}", theme, r, "—", "info"))
+            if ratio_min is None:
+                contrast_rows.append((f"{label}（装饰，不设门）", f"{t[fg]} / {t[bg]}", theme, r, "—", "info"))
+            else:
+                ok = r >= ratio_min
+                check(f"C 对比度 {theme} · {label} ({t[fg]} on {t[bg]}) {r:.2f} >= {ratio_min}", ok)
+                contrast_rows.append((label, f"{t[fg]} / {t[bg]}", theme, r, f"{ratio_min}", "PASS" if ok else "FAIL"))
 
     # ---- A：CSS 侧 ----
     check("A CSS 有 :focus-visible 规则", ":focus-visible" in css)
@@ -195,7 +200,7 @@ def main() -> int:
     for p in pages:
         rel = p.relative_to(DIST).as_posix()
         h = p.read_text(encoding="utf-8")
-        check(f"A {rel} · <html lang>", bool(re.search(r'<html[^>]*\blang="[a-z-]+"', h)))
+        check(f"A {rel} · <html lang>", bool(re.search(r'<html[^>]*\blang="[a-zA-Z-]+"', h)))
         check(f"A {rel} · <title> 非空", bool(re.search(r"<title>[^<]+</title>", h)))
         lv = heading_levels(h)
         check(f"A {rel} · 恰有 1 个 <h1>", lv.count(1) == 1, f"h1 x{lv.count(1)}")

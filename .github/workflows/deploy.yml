@@ -29,6 +29,10 @@ jobs:
         run: python3 -m unittest discover -s tests
       - name: Accessibility + contrast audit
         run: python3 scripts/a11y.py
+      - name: Verify README evidence against source
+        run: python3 scripts/evidence.py
+      - name: Dependency audit
+        run: npm audit --audit-level=high
 
   deploy:
     needs: build
