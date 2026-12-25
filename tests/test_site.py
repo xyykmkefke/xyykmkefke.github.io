@@ -237,6 +237,23 @@ class TestGatesOnBuiltSite(unittest.TestCase):
         self.assertIn('rel="canonical" href="https://xyykmkefke.github.io/404.html"', h)
 
     @unittest.skipUnless((ROOT / "dist" / "index.html").exists(), "dist/ not built — run `npm run build` first")
+    def test_breadcrumb_ld_on_every_detail_page(self):
+        """详情页要有 BreadcrumbList JSON-LD：Home → 项目，末项等于本页 canonical。"""
+        details = [p for p in (ROOT / "dist").rglob("index.html") if p.parent.parent.name == "p"]
+        self.assertEqual(len(details), 44, "22 项目 × 2 语言")
+        for p in details:
+            h = p.read_text(encoding="utf-8")
+            blocks = [json.loads(x) for x in check.LD_RE.findall(h)]
+            bc = [b for b in blocks if b.get("@type") == "BreadcrumbList"]
+            self.assertEqual(len(bc), 1, p)
+            items = bc[0]["itemListElement"]
+            self.assertEqual([i["position"] for i in items], [1, 2], p)
+            self.assertEqual(items[1]["name"], p.parent.name, p)
+            canon = re.search(r'<link rel="canonical" href="([^"]+)"', h).group(1)
+            self.assertEqual(items[1]["item"], canon, p)
+            self.assertTrue(items[0]["item"].endswith("/zh/") == (p.parent.parent.parent.name == "zh"), p)
+
+    @unittest.skipUnless((ROOT / "dist" / "index.html").exists(), "dist/ not built — run `npm run build` first")
     def test_sitemap_carries_lastmod_and_language_pairs(self):
         xml = (ROOT / "dist" / "sitemap.xml").read_text(encoding="utf-8")
         locs = xml.count("<loc>")

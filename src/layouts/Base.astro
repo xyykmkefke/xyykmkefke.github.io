@@ -11,9 +11,11 @@ interface Props {
   skip?: string;
   /** JSON-LD Person 的 description：中文页传中文，缺省用英文站点简介 */
   ldDescription?: string;
+  /** 面包屑（JSON-LD BreadcrumbList）；详情页传 [首页, 当前项目]，列表页可不传 */
+  breadcrumb?: Array<{ name: string; url: string }>;
 }
 
-const { title, description, canonical: canonicalProp, noindex = false, lang = 'en', skip = 'Skip to content', ldDescription } = Astro.props;
+const { title, description, canonical: canonicalProp, noindex = false, lang = 'en', skip = 'Skip to content', ldDescription, breadcrumb } = Astro.props;
 const path = Astro.url.pathname;
 const isZh = lang === 'zh-CN';
 const abs = (p: string) => new URL(p, Astro.site).toString();
@@ -35,6 +37,14 @@ const personLd = JSON.stringify({
   sameAs: ['https://github.com/' + site.handle],
   description: ldDescription ?? site.description,
 }).replace(/</g, '\\u003c');
+
+const breadcrumbLd = breadcrumb && breadcrumb.length
+  ? JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: breadcrumb.map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.name, item: b.url })),
+    }).replace(/</g, '\\u003c')
+  : null;
 ---
 
 <!doctype html>
@@ -77,6 +87,7 @@ const personLd = JSON.stringify({
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <script is:inline type="application/ld+json" set:html={personLd} />
+    {breadcrumbLd && <script is:inline type="application/ld+json" set:html={breadcrumbLd} />}
   </head>
   <body>
     <a class="skip" href="#main">{skip}</a>

@@ -21,6 +21,8 @@
   G14 JSON-LD（Person）/ twitter:card / og:* / og:image 在首页
   G15 语言对偶：每页 hreflang 三条（en / zh-CN / x-default）含自引用、对偶页真实存在；404 不输出 hreflang
   G16 每页 title 唯一；每页有 og:locale（en_US / zh_CN）
+  G17 体积预算：单页 HTML <= 24 KB、CSS <= 20 KB、字体 <= 120 KB、dist 合计 <= 600 KB
+  G18 详情页 BreadcrumbList JSON-LD（Home → 项目，末项 = 本页 canonical）
 """
 from __future__ import annotations
 
@@ -304,6 +306,45 @@ def main() -> int:
     locale_bad = [p.relative_to(dist).as_posix() for p in pages
                   if not re.search(r'property="og:locale" content="(en_US|zh_CN)"', p.read_text(encoding="utf-8"))]
     check("G16 og:locale on every page", not locale_bad, ", ".join(locale_bad[:3]))
+
+    # G17 体积预算（防膨胀）：单页 HTML / CSS / 字体 / 整站（2026-12-25 实测 16.6 / 12.3 / 67.5 / 424.5 KB）
+    html_max = max((f.stat().st_size for f in pages), default=0)
+    css_files = list(dist.rglob("*.css"))
+    css_max = max((f.stat().st_size for f in css_files), default=0)
+    fonts_dir = dist / "fonts"
+    fonts_kb = sum(f.stat().st_size for f in fonts_dir.glob("*.woff2")) if fonts_dir.exists() else 0
+    total_bytes = sum(f.stat().st_size for f in dist.rglob("*") if f.is_file())
+    for label, val, lim in (
+        ("G17 largest HTML <= 24 KB", html_max, 24 * 1024),
+        ("G17 CSS <= 20 KB", css_max, 20 * 1024),
+        ("G17 fonts <= 120 KB", fonts_kb, 120 * 1024),
+        ("G17 dist total <= 600 KB", total_bytes, 600 * 1024),
+    ):
+        check(label, val <= lim, f"{val / 1024:.1f} KB > {lim // 1024} KB")
+
+    # G18 详情页 BreadcrumbList JSON-LD（与可见面包屑一致：Home → 项目，末项 = 本页 canonical）
+    bc_bad: list[str] = []
+    for rel in sorted(rel_pages):
+        if not (rel.startswith("p/") or rel.startswith("zh/p/")):
+            continue
+        page_html = (dist / rel).read_text(encoding="utf-8")
+        try:
+            blocks = [json.loads(x) for x in LD_RE.findall(page_html)]
+        except json.JSONDecodeError:
+            bc_bad.append(f"{rel} bad json")
+            continue
+        bc = [b for b in blocks if b.get("@type") == "BreadcrumbList"]
+        canon_m = re.search(r'<link rel="canonical" href="([^"]+)"', page_html)
+        canon = canon_m.group(1) if canon_m else ""
+        if not bc:
+            bc_bad.append(f"{rel} no BreadcrumbList")
+            continue
+        items = bc[0].get("itemListElement", [])
+        proj = rel.split("/")[-2]
+        root = f"https://{ALLOWED_HOSTS_HOST}/zh/" if rel.startswith("zh/") else f"https://{ALLOWED_HOSTS_HOST}/"
+        if len(items) != 2 or items[0].get("item") != root or items[1].get("name") != proj or items[1].get("item") != canon:
+            bc_bad.append(f"{rel} items mismatch")
+    check("G18 BreadcrumbList JSON-LD on every detail page", not bc_bad, "; ".join(bc_bad[:3]))
 
     print()
     if warns:

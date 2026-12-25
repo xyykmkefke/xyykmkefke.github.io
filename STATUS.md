@@ -1,6 +1,6 @@
 # STATUS
 
-- 状态：**已上线 · M0–M4 完成 · v0.5.1 接手复核与修复**（2026-12-24 23:02 起 <https://xyykmkefke.github.io/> 200；51 页英中双语；robots / sitemap（lastmod + 语言对偶）/ JSON-LD / og:image；a11y 533 条全过；49 单测；证据 36/36；门禁 G1–G16 进 CI）
+- 状态：**已上线 · M0–M4 完成 · v0.5.1 接手复核与修复**（2026-12-24 23:02 起 <https://xyykmkefke.github.io/> 200；51 页英中双语；robots / sitemap（lastmod + 语言对偶）/ JSON-LD（含 BreadcrumbList）/ og:image；a11y 533 条全过；50 单测；证据 36/36；门禁 G1–G18 进 CI）
 - 创建日期：2026-12-24
 - 最后更新：2026-12-25 15:45
 - 一句话说明：账号第 3 层「用户站」主入口（https://xyykmkefke.github.io/），把第 1 层 profile 与 7 个已上线项目站串成一张作品集门面
@@ -41,6 +41,8 @@
 5. **数据时效**：第 1 层 profile 主页由**活跃**的 `profile-readme-pipeline` 生成（最近一次 `refresh-profile`：2026-12-24 17:08Z success，主页提交 `7a453332`；该仓未归档）；主站快照采集于 2026-12-24（`src/data/snapshot.json` 的 `collected_at`），若自动拉数据需自己调 API，不复用旧快照。~~第 1 层已于 2026-12-21 冻结（上游 pipeline 归档）~~（2026-12-25 更正：与事实不符）
 
 ## 更新记录
+
+- 2026-12-25 16:20–16:28：**v0.5.4 结构数据 + 体积门禁**（用户「继续」）——① 详情页（英中 44 页）加 `BreadcrumbList` JSON-LD（Home → 项目，末项 = 本页 canonical），`Base.astro` 新增 `breadcrumb` 属性；② `check.py` 新增 **G17 体积预算**（单页 HTML ≤ 24 KB / CSS ≤ 20 KB / 字体 ≤ 120 KB / dist ≤ 600 KB；实测 16.6 / 12.3 / 67.5 / 424.5 KB）与 **G18 BreadcrumbList**（每张详情页存在且末项对得上 canonical）；③ 每周定时运行加非阻断 `linkcheck.py`；④ 新增 1 条单测（详情页面包屑 JSON-LD）。
 
 - 2026-12-25 16:15–16:30：**v0.5.3 小步收尾（用户「继续」）**——① **404 页双语**：单文件不可能按语言分流，改为同页英文段 + 中文段（`lang="zh-CN"`、链 `/zh/` 与 `/zh/#all`），仍是唯一 h1；② **每周自动刷新快照**：`deploy.yml` 加 `schedule`（周一 02:23 UTC = 北京 10:23），非 push 事件先 `sync.py`，走完 check/tests/a11y/evidence/audit 后**才**把 `snapshot.json` 提交回 main 并部署，门禁不过则不提交（工作流变红提醒补中英文一句话）；`permissions.contents` 由 read 提为 write（仅此用途）。文档 `维护与扩展.md` 的「不需要挂自动定时」口径同步改写。
 

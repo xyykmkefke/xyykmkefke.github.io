@@ -31,7 +31,14 @@ const prev = ordered[(i - 1 + ordered.length) % ordered.length];
 const next = ordered[(i + 1) % ordered.length];
 ---
 
-<Base title={`${name} · ${site.name}`} description={summary}>
+<Base
+  title={`${name} · ${site.name}`}
+  description={summary}
+  breadcrumb={[
+    { name: t.home, url: 'https://xyykmkefke.github.io/' },
+    { name, url: `https://xyykmkefke.github.io/p/${name}/` },
+  ]}
+>
   <div class="wrap">
     <SiteHeader lang="en" switchHref={`/zh/p/${name}/`} />
 
