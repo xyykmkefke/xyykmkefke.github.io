@@ -49,7 +49,8 @@
   4. **快照漂移（主线实测）**：GitHub 实时 25 仓 / 9 pages / 13 archived，快照仍是 24 / 8 / 12——新增了 `level-forge`（归档、Pages 200）。重跑 `sync.py` → 补中英文摘要 + 2 条证据（36/36 ok）→ 51 页、首页数字 25 / 8 / 2022。
   5. **`evidence.py` 抗抖动**：首轮 9/21 个 README 抓不到直接 `return 1`（CI 里会阻断部署）→ 加 2 轮整轮重试；修复后实测又遇到 1 个（data-kit）自动重试后 36/36。
   6. 中文 `/zh/browse/` description 过短（17 字）已加长；本机首次 `npm run build` 因安全删除 shim 偶发失败、导致后三项检查跑在旧 dist 上（假绿），已改「build exit 0 才继续」。
-  7. **链接巡检未定论**：`linkcheck.py` 并发 6 时抓到 5 条 github.com 仓库链接 SSL 握手超时（复测单条 200），已加「首轮失败再串行重试一轮」+ 修正失败时耗时误报 0 ms；但收尾时本机代理抖动加剧（20 条首轮失败、重试仍 11 条，每条 62–80 s），当天**不提交**巡检报告，保留 12-24 的 29/29 基线；网络恢复后单跑 `python scripts/linkcheck.py` 重出即可。
+  7. **链接巡检**：并发 6 时抓到 5 条 github.com 仓库链接 SSL 握手超时（单条复测 200）→ `linkcheck.py` 加「首轮失败再串行重试一轮」并修正失败耗时误报 0 ms；16:12 网络恢复后重跑 **31/31 全 200**，报告 `docs/research/链接巡检-2026-12-25.md` 已提交。
+  8. **补齐 topics**：快照刷新后 `evolve-compiler` 与 `level-forge` 上游 topics 为空（详情页无「主题」区）→ 经 API 设置（evolve-compiler: animation/compiler/frame-sequence/keyframes/python/smil/svg/zero-dependency；level-forge: nonogram/procedural-generation/puzzle/pwa/release-gate/single-file/sokoban/sudoku）→ 重拉快照，22 个项目全部有主题。
 
 - 2026-12-25 13:50：**更正一处过期表述**（巡检/接手复核发现）——「风险 / 待确认」第 5 条原写「第 1 层已于 2026-12-21 冻结（上游 pipeline 归档）」，实际 `profile-readme-pipeline` 未归档、12-24 还在刷新（run `51631293075` success，主页 `7a453332`）；已改为事实口径并保留划线原文。仅改 STATUS.md，未动站点产物与代码。
 

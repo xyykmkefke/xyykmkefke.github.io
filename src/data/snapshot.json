@@ -37,7 +37,16 @@
       "homepage": "",
       "pushed_at": "2026-12-25",
       "stars": 0,
-      "topics": []
+      "topics": [
+        "nonogram",
+        "procedural-generation",
+        "puzzle",
+        "pwa",
+        "release-gate",
+        "single-file",
+        "sokoban",
+        "sudoku"
+      ]
     },
     {
       "name": "evolve-compiler",
@@ -48,7 +57,16 @@
       "homepage": "",
       "pushed_at": "2026-12-25",
       "stars": 0,
-      "topics": []
+      "topics": [
+        "animation",
+        "compiler",
+        "frame-sequence",
+        "keyframes",
+        "python",
+        "smil",
+        "svg",
+        "zero-dependency"
+      ]
     },
     {
       "name": "cs2-schedule",
