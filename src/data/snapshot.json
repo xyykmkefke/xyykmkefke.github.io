@@ -49,6 +49,26 @@
       ]
     },
     {
+      "name": "gameshot-vault",
+      "description": "Unify game screenshots into a cover gallery + offline OCR search (Windows, single-machine)",
+      "language": "Python",
+      "archived": true,
+      "has_pages": false,
+      "homepage": "",
+      "pushed_at": "2026-12-25",
+      "stars": 0,
+      "topics": [
+        "gallery",
+        "ocr",
+        "offline-first",
+        "pyinstaller",
+        "python",
+        "screenshots",
+        "steam",
+        "windows"
+      ]
+    },
+    {
       "name": "evolve-compiler",
       "description": "通用的「过程演进动画」编译器：Keyed Frame Sequence IR → 确定性帧内核 → 零依赖单文件 HTML/SVG；带 Adapter SDK 与 SMIL 动画 SVG 后端",
       "language": "Python",
@@ -275,26 +295,6 @@
         "generative-art",
         "javascript",
         "vlm"
-      ]
-    },
-    {
-      "name": "gameshot-vault",
-      "description": "Unify game screenshots into a cover gallery + offline OCR search (Windows, single-machine)",
-      "language": "Python",
-      "archived": true,
-      "has_pages": false,
-      "homepage": "",
-      "pushed_at": "2026-12-21",
-      "stars": 0,
-      "topics": [
-        "gallery",
-        "ocr",
-        "offline-first",
-        "pyinstaller",
-        "python",
-        "screenshots",
-        "steam",
-        "windows"
       ]
     },
     {
