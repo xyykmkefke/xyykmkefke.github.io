@@ -20,7 +20,7 @@
 | 2 | ② 官方资料字段 | 🟡 头像 / Name / Bio / **Website（= 主站）** 已填；`cyber-egg-memo`、`cs2-schedule` homepage 已补；Pinned 6 个；社交链接 / Company / Location 仍空；Sponsor 未启用 |
 | 2 | ③ Organization profile | — 不适用 |
 | 3 | ④ 用户站 **（本仓）** | ✅ **已上线**（2026-12-24 23:02，<https://xyykmkefke.github.io/> 200）；v0 毛坯：首页 1 页 + 21 个项目详情页 |
-| 3 | ⑤ 项目站 7 个 | ✅ 全部 200 在线，2 个 homepage 字段未填 |
+| 3 | ⑤ 项目站 7 个 | ✅ 全部 200 在线，homepage 字段已补齐 |
 | 3 | ⑥ 第三方聚合页 | 未做，低优先 |
 
 ## 定位
@@ -36,7 +36,7 @@
 1. **Hero**：Deckard · 一句话定位（复用 Profile README 身份句）· 3 个数字（Public repos 24 · Live demos 7 · On GitHub since 2022）
 2. **01 Selected work**：5 张卡（bangumi-anime-library · galgame-library · light-novel-library · cs2-schedule · cyber-egg-memo）—— 名 / 一句 / 语言 / `Live demo →` / `Source →`
 3. **02 All projects**：21 个（排除 profile 仓、`.github`、本站自己）；活跃在前、归档在后（带 `archived` 标）；7 个有 Pages 的都带 `Demo →`；每行另有 `repo ↗`
-7. **项目详情页 `/p/<name>/`**：21 页——一句话 / Live demo / Source / Status·Language·Last push / Topics / **Evidence**（README 原文核验过的 claim）/ 上一项·下一项
+3. **项目详情页 `/p/<name>/`**：21 页——一句话 / Live demo / Source / Status·Language·Last push / Topics / **Evidence**（README 原文核验过的 claim）/ 上一项·下一项
 4. **03 Elsewhere**：GitHub 链接
 5. **Footer**：快照日期 + `src/data/snapshot.json` + Astro · MIT
 

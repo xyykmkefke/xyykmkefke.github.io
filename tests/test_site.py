@@ -172,6 +172,7 @@ class TestCheckHelpers(unittest.TestCase):
         self.assertFalse(check.has_exec_script(f"<p>hi</p>{ld}"))
         self.assertTrue(check.has_exec_script(f"{ld}<script>alert(1)</script>"))
         self.assertTrue(check.has_exec_script('<script src="/x.js"></script>'))
+        self.assertTrue(check.has_exec_script("<SCRIPT>alert(1)</SCRIPT>"))
 
     def test_max_age_days_reads_env(self):
         self.assertEqual(check.max_age_days({}), 30)

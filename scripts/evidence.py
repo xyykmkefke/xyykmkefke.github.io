@@ -81,15 +81,13 @@ def main() -> int:
 
     total = ok_n = 0
     bad: list[str] = []
+    missed = False
     for repo in repos:
         claims = ev["repos"][repo]
         text = texts[repo]
         if text is None:
-            print(f"[MISS] {repo}: README not fetched")
-            for c in claims:
-                c["ok"] = False
-                bad.append(f"{repo}: {c['claim']}")
-            total += len(claims)
+            print(f"[MISS] {repo}: README not fetched (previous ok state kept)")
+            missed = True
             continue
         text = text.replace("\r\n", "\n")
         for c in claims:
@@ -100,6 +98,9 @@ def main() -> int:
             else:
                 bad.append(f"{repo}: {c['claim']}")
                 print(f"[FAIL] {repo}: needle not found → {c['needle']!r}")
+    if missed:
+        print("some READMEs could not be fetched; evidence.json left unchanged")
+        return 1
     ev["checked_at"] = datetime.now(CST).strftime("%Y-%m-%d")
     EVIDENCE.write_text(json.dumps(ev, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"evidence checked: {ok_n}/{total} claims ok · {len(ev.get('repos', {}))} repos · {ev['checked_at']}")

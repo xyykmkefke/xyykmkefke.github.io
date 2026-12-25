@@ -39,7 +39,7 @@ HTML = ROOT / "dist" / "index.html"
 ALLOWED_HOSTS = {"xyykmkefke.github.io", "github.com", "schema.org"}
 ALLOWED_HOSTS_HOST = "xyykmkefke.github.io"
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-LD_RE = re.compile(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', re.S)
+LD_RE = re.compile(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', re.S | re.I)
 CST = timezone(timedelta(hours=8))
 
 fails: list[str] = []
@@ -48,7 +48,7 @@ warns: list[str] = []
 
 def has_exec_script(h: str) -> bool:
     """除了 application/ld+json 数据块之外，还有没有真正的 <script>。"""
-    return "<script" in LD_RE.sub("", h)
+    return bool(re.search(r"<script\b", LD_RE.sub("", h), re.I))
 
 
 def max_age_days(env: dict | None = None) -> int:

@@ -74,11 +74,18 @@ def slim_repo(r: dict) -> dict:
 def main() -> None:
     token = os.environ.get("GITHUB_TOKEN")
     user = fetch(API, token)
-    repos = fetch(REPOS, token)
+    repos: list = []
+    page = 1
+    while True:  # per_page=100：翻页拉取，避免仓库数过百时静默截断
+        batch = fetch(f"{REPOS}&page={page}", token)
+        if not isinstance(batch, list):
+            sys.exit("unexpected repos payload")
+        repos.extend(batch)
+        if len(batch) < 100:
+            break
+        page += 1
     if not isinstance(user, dict) or "login" not in user:
         sys.exit("unexpected user payload")
-    if not isinstance(repos, list):
-        sys.exit("unexpected repos payload")
 
     slim = [slim_repo(r) for r in repos if not r.get("fork")]
     slim.sort(key=lambda x: (x["pushed_at"], x["name"]), reverse=True)

@@ -4,6 +4,7 @@
 - 日期：2026-12-24
 - 决策者：用户（xyykmkefke）
 - 关联：`docs/M0-checklist.md` §3–§5；调研见 `docs/research/决策调研-技术栈-骨架-部署来源-2026-12-24.md`
+- 口径：下表数量（22 仓 / 20 项 / 活跃 8）为 2026-12-24 拍板时快照；现况 24 仓 / 21 项 / 活跃 9 / 7 live demos，以 `src/data/snapshot.json` 与 `STATUS.md` 为准。
 
 ## 决定
 
