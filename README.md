@@ -19,7 +19,7 @@
 | 1 | ① Profile README | ✅ 已封版（15 门禁，2026-12-21 冻结点） |
 | 2 | ② 官方资料字段 | 🟡 头像 / Name / Bio / **Website（= 主站）** 已填；`cyber-egg-memo`、`cs2-schedule` homepage 已补；Pinned 6 个；社交链接 / Company / Location 仍空；Sponsor 未启用 |
 | 2 | ③ Organization profile | — 不适用 |
-| 3 | ④ 用户站 **（本仓）** | ✅ **已上线**（2026-12-24 23:02，<https://xyykmkefke.github.io/> 200）；v0.5：英中双语 49 页（首页 + 21 详情页 + 分类 / 关于，双语） |
+| 3 | ④ 用户站 **（本仓）** | ✅ **已上线**（2026-12-24 23:02，<https://xyykmkefke.github.io/> 200）；v0.5.1：英中双语 51 页（首页 + 22 详情页 + 分类 / 关于，双语） |
 | 3 | ⑤ 项目站 7 个 | ✅ 全部 200 在线，homepage 字段已补齐 |
 | 3 | ⑥ 第三方聚合页 | 未做，低优先 |
 
@@ -33,11 +33,11 @@
 
 英文默认（`/`）· 简体中文（`/zh/`）· 极简首屏 + 精选 5 张卡 + 全部项目列表：
 
-1. **Hero**：Deckard · 一句话定位（复用 Profile README 身份句）· 3 个数字（Public repos 24 · Live demos 7 · On GitHub since 2022）
+1. **Hero**：Deckard · 一句话定位（复用 Profile README 身份句）· 3 个数字（Public repos 25 · Live demos 8 · On GitHub since 2022）
 2. **01 Selected work**：5 张卡（bangumi-anime-library · galgame-library · light-novel-library · cs2-schedule · cyber-egg-memo）—— 名 / 一句 / 语言 / `Live demo →` / `Source →`
-3. **02 All projects**：21 个（排除 profile 仓、`.github`、本站自己）；活跃在前、归档在后（带 `archived` 标）；7 个有 Pages 的都带 `Demo →`；每行另有 `repo ↗`
+3. **02 All projects**：22 个（排除 profile 仓、`.github`、本站自己）；活跃在前、归档在后（带 `archived` 标）；8 个有 Pages 的都带 `Demo →`；每行另有 `repo ↗`
 4. **03 Elsewhere**：GitHub 链接
-5. **项目详情页 `/p/<name>/`（`/zh/p/<name>/`）**：21 × 2 页——一句话 / Live demo / Source / Status·Language·Last push / Topics / **Evidence**（README 原文核验过的 claim + `README ↗` 出处）/ 上一项·下一项
+5. **项目详情页 `/p/<name>/`（`/zh/p/<name>/`）**：22 × 2 页——一句话 / Live demo / Source / Status·Language·Last push / Topics / **Evidence**（README 原文核验过的 claim + `README ↗` 出处）/ 上一项·下一项
 6. **分类 `/browse/` 与 关于 `/about/`**：按状态 / 语言 / 主题分组索引 + 原则 / 关于本站 / 版本说明（双语）
 7. **Footer**：快照日期 + `src/data/snapshot.json` + Astro · MIT
 
@@ -78,10 +78,10 @@ xyykmkefke.github.io/
 │   ├── layouts/Base.astro    html 壳：meta（og/twitter/og:image）、hreflang、canonical、favicon、主题色、JSON-LD Person
 │   ├── components/ProjectCard.astro · SiteHeader.astro · SiteFooter.astro · BrowseBody.astro · AboutBody.astro
 │   ├── pages/index.astro     英文首页；pages/zh/index.astro 中文首页
-│   ├── pages/p/[name].astro · pages/zh/p/[name].astro  项目详情页（21 × 2 页，getStaticPaths 来自快照）
+│   ├── pages/p/[name].astro · pages/zh/p/[name].astro  项目详情页（22 × 2 页，getStaticPaths 来自快照）
 │   ├── pages/browse.astro · pages/about.astro · pages/zh/browse.astro · pages/zh/about.astro  分类 / 关于（双语）
 │   ├── pages/404.astro       404 页（noindex，链回首页 / 全部项目）
-│   ├── pages/sitemap.xml.ts  构建期生成的 sitemap（49 页去掉 404 = 48 loc）
+│   ├── pages/sitemap.xml.ts  构建期生成的 sitemap（51 页去掉 404 = 50 loc，每条带 lastmod + xhtml:link 语言对偶）
 │   └── styles/global.css     CSS 变量 + 明暗双主题 + @font-face（自托管字体）+ 装饰色 3:1 门禁
 ├── public/favicon.svg · robots.txt（Sitemap: /sitemap.xml）
 ├── public/og-card.svg · public/og-card.png  自制纯排版社交预览卡（1200×630）
@@ -89,15 +89,15 @@ xyykmkefke.github.io/
 ├── scripts/
 │   ├── sync.py               GitHub API → snapshot.json（唯一联网的一步）
 │   ├── evidence.py           claim 的 needle 对 README 原文核验 → evidence.json 的 ok + checked_at
-│   ├── linkcheck.py          链接巡检（主站 + 21 仓库 + 7 演示 = 29 条）→ docs/research/链接巡检-<date>.md
-│   ├── a11y.py               无障碍 / 对比度审计（WCAG 对比度含装饰色 3:1 + dist 49 页静态断言，513 条）→ --report 写 docs/research/无障碍审计-<date>.md
-│   └── check.py              门禁 G1–G14（…双语页集 + 证据时效 WARN + CSS 外链 + 404/robots/sitemap + JSON-LD/og:image）
+│   ├── linkcheck.py          链接巡检（主站 + 22 仓库 + 8 演示 = 31 条）→ docs/research/链接巡检-<date>.md
+│   ├── a11y.py               无障碍 / 对比度审计（WCAG 对比度含装饰色 3:1 + dist 51 页静态断言，533 条）→ --report 写 docs/research/无障碍审计-<date>.md
+│   └── check.py              门禁 G1–G16（…双语页集 + 证据时效 WARN + CSS 外链 + 404/robots/sitemap + JSON-LD/og:image + 逐页 hreflang 自引用 + 唯一 title / og:locale）
 ├── .github/workflows/deploy.yml   Actions：withastro/action → check.py → unittest → a11y.py → evidence.py → npm audit → deploy-pages
-└── tests/                    test_site.py（28 条）+ test_a11y.py（18 条）unittest 断言
+└── tests/                    test_site.py（31 条）+ test_a11y.py（18 条）unittest 断言
 ```
 
 ## 技术栈（ADR 0001，2026-12-24 已采纳）
 
 - **Astro 7.5.3**（`output: 'static'`，默认零 JS）→ `npm run build` → `dist/`
 - 部署：**GitHub Actions**（`.github/workflows/deploy.yml`）→ `withastro/action@v6` → `actions/deploy-pages@v5`；只发 `dist/`
-- 实测定性：188 包 / 169 MB 工具链，Node ≥ 22.23.4；49 页静态 HTML + 一份 CSS + 5 个自托管 woff2（约 69 KB）+ 自制 og 卡，0 JS
+- 实测定性：188 包 / 169 MB 工具链，Node ≥ 22.23.4；51 页静态 HTML + 一份 CSS + 5 个自托管 woff2（约 69 KB）+ 自制 og 卡，0 JS

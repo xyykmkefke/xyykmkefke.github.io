@@ -27,6 +27,7 @@
     "desktop-interaction-layer": "桌面交互层：Tauri 2 + Rust 透明点击穿透窗口。",
     "webgpu-live-stage": "WebGPU 实时舞台：VRM 虚拟形象 + 音频驱动动作 + Tauri 桌面伴侣。",
     "webgpu-render-kernel": "WebGPU 渲染微内核：渲染图、计算粒子、视锥剔除与后处理链。",
-    "evolve-compiler": "领域无关的流程演化编译器：关键帧序列 IR 到确定性帧，导出单文件 HTML/SVG。"
+    "evolve-compiler": "领域无关的流程演化编译器：关键帧序列 IR 到确定性帧，导出单文件 HTML/SVG。",
+    "level-forge": "谜题关卡工厂：唯一解 / 无猜 / 极小化证明 + 集级发行门禁，附三个离线单文件 PWA（数织、多解数织、推箱子）。"
   }
 }

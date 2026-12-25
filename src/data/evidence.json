@@ -214,6 +214,18 @@
         "needle": "Render Graph 与零 GC 资源池",
         "ok": true
       }
+    ],
+    "level-forge": [
+      {
+        "claim": "Three playable entries — all single-file, zero external links, playable offline",
+        "needle": "三个可玩入口，均为单文件、零外链、离线可玩",
+        "ok": true
+      },
+      {
+        "claim": "Release surface: 1,258 levels — 200 nonograms, 972 sokoban, 86 multi-solution",
+        "needle": "发布面 1 258 关（数织 200 + 推箱子 972 + 多解 86",
+        "ok": true
+      }
     ]
   }
 }

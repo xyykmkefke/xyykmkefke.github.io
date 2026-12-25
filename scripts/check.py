@@ -19,6 +19,8 @@
   G12 快照时效：collected_at 距今 <= SITE_MAX_AGE_DAYS（默认 30）天 —— 只 WARN 不 FAIL
   G13 404.html / robots.txt / sitemap.xml（= 全部非 404 页面）
   G14 JSON-LD（Person）/ twitter:card / og:* / og:image 在首页
+  G15 语言对偶：每页 hreflang 三条（en / zh-CN / x-default）含自引用、对偶页真实存在；404 不输出 hreflang
+  G16 每页 title 唯一；每页有 og:locale（en_US / zh_CN）
 """
 from __future__ import annotations
 
@@ -262,6 +264,46 @@ def main() -> int:
     check("G14 og:title / og:description / og:url present", all(k in html for k in ('property="og:title"', 'property="og:description"', 'property="og:url"')))
     check("G14 og:image / twitter:image present", 'property="og:image"' in html and 'name="twitter:image"' in html)
     check("G14 og:image asset exists", (dist / "og-card.png").exists())
+
+    # G15 语言对偶：每页自引用 hreflang（en + zh-CN + x-default），对偶页真实存在；404 不输出
+    def url_to_rel(u: str) -> str:
+        path = u.split(f"https://{ALLOWED_HOSTS_HOST}/", 1)[-1]
+        if not path.endswith("/"):
+            path += "/"
+        return "index.html" if path == "/" else path + "index.html"
+
+    alt_bad: list[str] = []
+    for p in pages:
+        rel = p.relative_to(dist).as_posix()
+        page_html = p.read_text(encoding="utf-8")
+        alts = dict(re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"', page_html))
+        if rel == "404.html":
+            if alts:
+                alt_bad.append(f"{rel} has hreflang")
+            continue
+        canon_m = re.search(r'<link rel="canonical" href="([^"]+)"', page_html)
+        canon = canon_m.group(1) if canon_m else ""
+        if set(alts) != {"en", "zh-CN", "x-default"}:
+            alt_bad.append(f"{rel} hreflang keys {sorted(alts)}")
+            continue
+        if canon not in alts.values():
+            alt_bad.append(f"{rel} canonical not self")
+        if alts["x-default"] != alts["en"]:
+            alt_bad.append(f"{rel} x-default != en")
+        if any(url_to_rel(u) not in rel_pages for u in alts.values()):
+            alt_bad.append(f"{rel} alternates point to missing page")
+    check("G15 per-page hreflang self + pair + x-default (404 excluded)", not alt_bad,
+          "; ".join(alt_bad[:3]))
+
+    # G16 唯一 title + og:locale（双语各自标注，避免英文/中文页 title 撞车）
+    titles = [re.search(r"<title>([^<]*)</title>", h) for h in all_html]
+    title_vals = [m.group(1) for m in titles if m]
+    dupes = sorted({t for t in title_vals if title_vals.count(t) > 1})
+    check("G16 every page title is unique", len(title_vals) == len(all_html) and not dupes,
+          f"{len(title_vals)}/{len(all_html)} titles, dupes={dupes[:3]}")
+    locale_bad = [p.relative_to(dist).as_posix() for p in pages
+                  if not re.search(r'property="og:locale" content="(en_US|zh_CN)"', p.read_text(encoding="utf-8"))]
+    check("G16 og:locale on every page", not locale_bad, ", ".join(locale_bad[:3]))
 
     print()
     if warns:

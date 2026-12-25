@@ -32,7 +32,7 @@ const prev = ordered[(i - 1 + ordered.length) % ordered.length];
 const next = ordered[(i + 1) % ordered.length];
 ---
 
-<Base title={`${name} · ${siteZh.name}`} description={summary} lang="zh-CN" skip={t.skip}>
+<Base title={`${name} · ${siteZh.name} · 中文`} description={summary} lang="zh-CN" skip={t.skip} ldDescription={summary}>
   <div class="wrap">
     <SiteHeader lang="zh" switchHref={`/p/${name}/`} />
 

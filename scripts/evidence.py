@@ -76,8 +76,20 @@ def main() -> int:
     token = os.environ.get("GITHUB_TOKEN")
 
     repos = list(ev.get("repos", {}).keys())
-    with ThreadPoolExecutor(max_workers=6) as pool:
-        texts = dict(zip(repos, pool.map(lambda r: fetch_readme(login, r, token), repos)))
+
+    def fetch_all(names: list[str]) -> dict[str, str | None]:
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            return dict(zip(names, pool.map(lambda r: fetch_readme(login, r, token), names)))
+
+    texts = fetch_all(repos)
+    # 单次抖动不该阻断发布：整轮重试最多 2 次（实测 2026-12-25 首轮 9/21 抓不到，第二轮全过）
+    for attempt in range(1, 3):
+        missing = [r for r in repos if texts.get(r) is None]
+        if not missing:
+            break
+        print(f"[retry {attempt}] {len(missing)} README(s) not fetched, retrying: {', '.join(missing)}")
+        time.sleep(3 * attempt)
+        texts.update(fetch_all(missing))
 
     total = ok_n = 0
     bad: list[str] = []

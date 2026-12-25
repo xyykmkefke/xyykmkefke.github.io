@@ -102,7 +102,7 @@
     "footer_built": "Astro 构建 · MIT",
     "skip": "跳到正文",
     "browse_title": "分类浏览",
-    "browse_lede": "按语言、状态与主题组织的全部项目。",
+    "browse_lede": "按语言、活跃状态与主题分组的全部项目索引——含归档项目，以及每个项目在 GitHub 上的真实状态。",
     "browse_by_language": "按语言",
     "browse_by_state": "按状态",
     "browse_by_topic": "按主题",

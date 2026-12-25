@@ -40,6 +40,7 @@
     "desktop-interaction-layer": "Desktop interaction layer: Tauri 2 + Rust transparent click-through window.",
     "webgpu-live-stage": "WebGPU live stage: VRM avatar + audio-reactive motion + Tauri desktop companion.",
     "webgpu-render-kernel": "WebGPU render micro-kernel: render graph, compute particles, frustum culling, post chain.",
-    "evolve-compiler": "Domain-agnostic process-evolution compiler: keyed frame-sequence IR to deterministic frames, exported as single-file HTML/SVG."
+    "evolve-compiler": "Domain-agnostic process-evolution compiler: keyed frame-sequence IR to deterministic frames, exported as single-file HTML/SVG.",
+    "level-forge": "Puzzle level factory: uniqueness proofs, no-guess solves, minimisation and set-level release gates — ships three offline single-file PWAs."
   }
 }

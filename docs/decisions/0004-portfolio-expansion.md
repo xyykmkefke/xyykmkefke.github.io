@@ -29,3 +29,8 @@ v0.4 视觉方向落定后，用户选择把之前列出的「毛坯 → 作品�
 - `npm run build` **49 页**（英中首页 + 42 详情页 + browse/about ×2 + 404）；`check.py` G1–G14 全过；`npm test` **46 条**；`npm run a11y` **513 条 0 failed 0 warnings**；`evidence.py` **34/34 ok**；`npm audit` 0。
 - 复核期间 `evidence.py` 又抓到 `evolve-compiler` 上游 README 升至 v1.4.0 / 71/71 测试 → 更新 claim 与 needle（现 71/71），证明 CI 证据门禁有效。
 - 截图复核：中文首页明/暗、中文详情、browse、about（暗）、英文首页、og 卡。
+
+## 后续（v0.5.1，2026-12-25）
+
+- 上文「21 个项目 / 49 页 / 46 tests / 513 a11y / 34 claims」为 v0.5 当时的实测值；v0.5.1 刷新快照后新增 `level-forge`（归档仓），现为 22 个项目 / 51 页 / 49 tests / 533 a11y / 36 claims。
+- 新增 `check.py` G15（逐页 hreflang 自引用 + 对偶页存在 + 404 不输出）与 G16（唯一 title + og:locale）；`sitemap.xml` 每条 url 加 `lastmod` 与 `xhtml:link` 语言对偶。

@@ -9,11 +9,22 @@ interface Props {
   noindex?: boolean;
   lang?: string;
   skip?: string;
+  /** JSON-LD Person 的 description：中文页传中文，缺省用英文站点简介 */
+  ldDescription?: string;
 }
 
-const { title, description, canonical: canonicalProp, noindex = false, lang = 'en', skip = 'Skip to content' } = Astro.props;
-const canonical = canonicalProp ?? new URL(Astro.url.pathname, Astro.site).toString();
+const { title, description, canonical: canonicalProp, noindex = false, lang = 'en', skip = 'Skip to content', ldDescription } = Astro.props;
+const path = Astro.url.pathname;
+const isZh = lang === 'zh-CN';
+const abs = (p: string) => new URL(p, Astro.site).toString();
+const canonical = canonicalProp ?? abs(path);
 const ogImage = 'https://xyykmkefke.github.io/og-card.png';
+
+// 语言对偶：/zh/x/ ↔ /x/，每页都输出「自身 + 对偶 + x-default」三条（SEO 要求自引用）
+const enPath = isZh ? path.replace(/^\/zh(\/|$)/, '/') || '/' : path;
+const zhPath = isZh ? path : path === '/' ? '/zh/' : `/zh${path}`;
+const ogLocale = isZh ? 'zh_CN' : 'en_US';
+const ogLocaleAlt = isZh ? 'en_US' : 'zh_CN';
 
 const personLd = JSON.stringify({
   '@context': 'https://schema.org',
@@ -22,7 +33,7 @@ const personLd = JSON.stringify({
   alternateName: site.handle,
   url: 'https://xyykmkefke.github.io/',
   sameAs: ['https://github.com/' + site.handle],
-  description: site.description,
+  description: ldDescription ?? site.description,
 }).replace(/</g, '\\u003c');
 ---
 
@@ -37,9 +48,13 @@ const personLd = JSON.stringify({
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap.xml" />
-    <link rel="alternate" hreflang="en" href="https://xyykmkefke.github.io/" />
-    <link rel="alternate" hreflang="zh-CN" href="https://xyykmkefke.github.io/zh/" />
-    <link rel="alternate" hreflang="x-default" href="https://xyykmkefke.github.io/" />
+    {!noindex && (
+      <>
+        <link rel="alternate" hreflang="en" href={abs(enPath)} />
+        <link rel="alternate" hreflang="zh-CN" href={abs(zhPath)} />
+        <link rel="alternate" hreflang="x-default" href={abs(enPath)} />
+      </>
+    )}
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#eef3fa" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#102948" media="(prefers-color-scheme: dark)" />
@@ -54,7 +69,9 @@ const personLd = JSON.stringify({
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Deckard · portfolio" />
+    <meta property="og:image:alt" content={isZh ? 'Deckard · 作品集' : 'Deckard · portfolio'} />
+    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:locale:alternate" content={ogLocaleAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />

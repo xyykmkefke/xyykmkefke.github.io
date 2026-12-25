@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "collected_at": "2026-12-24",
+  "collected_at": "2026-12-25",
   "collector": "scripts/sync.py",
   "source": "https://api.github.com/users/xyykmkefke",
   "user": {
@@ -8,7 +8,7 @@
     "name": "Deckard",
     "bio": "CS student ✦ Building a profile that rebuilds itself offline — SVG cards · gate-checked · zero third-party assets.",
     "created_at": "2022-07-29",
-    "public_repos": 24,
+    "public_repos": 25,
     "followers": 0
   },
   "repos": [
@@ -19,13 +19,53 @@
       "archived": false,
       "has_pages": true,
       "homepage": "https://xyykmkefke.github.io/",
-      "pushed_at": "2026-12-24",
+      "pushed_at": "2026-12-25",
       "stars": 0,
       "topics": [
         "astro",
         "github-pages",
         "personal-site",
         "portfolio"
+      ]
+    },
+    {
+      "name": "level-forge",
+      "description": "谜题关卡工厂：唯一解/无猜/极小化/难度 + 集级发行门禁（F0）",
+      "language": "HTML",
+      "archived": true,
+      "has_pages": true,
+      "homepage": "",
+      "pushed_at": "2026-12-25",
+      "stars": 0,
+      "topics": []
+    },
+    {
+      "name": "evolve-compiler",
+      "description": "通用的「过程演进动画」编译器：Keyed Frame Sequence IR → 确定性帧内核 → 零依赖单文件 HTML/SVG；带 Adapter SDK 与 SMIL 动画 SVG 后端",
+      "language": "Python",
+      "archived": false,
+      "has_pages": false,
+      "homepage": "",
+      "pushed_at": "2026-12-25",
+      "stars": 0,
+      "topics": []
+    },
+    {
+      "name": "cs2-schedule",
+      "description": "CS2 赛事赛程与比分 PWA（数据来自 Liquipedia）",
+      "language": "JavaScript",
+      "archived": false,
+      "has_pages": true,
+      "homepage": "https://xyykmkefke.github.io/cs2-schedule/",
+      "pushed_at": "2026-12-25",
+      "stars": 0,
+      "topics": [
+        "cs2",
+        "esports",
+        "javascript",
+        "liquipedia",
+        "pwa",
+        "schedule"
       ]
     },
     {
@@ -45,14 +85,20 @@
     },
     {
       "name": "ui-commercial-critic",
-      "description": "",
+      "description": "商业级前端 UI/UX 审计编译器：确定性无头浏览器测量 + 契约锁 + 硬性放行门禁（v5.3）",
       "language": "JavaScript",
       "archived": false,
       "has_pages": false,
       "homepage": "",
       "pushed_at": "2026-12-24",
       "stars": 0,
-      "topics": []
+      "topics": [
+        "accessibility",
+        "cli",
+        "playwright",
+        "release-gate",
+        "ui-audit"
+      ]
     },
     {
       "name": "table-diff",
@@ -79,14 +125,20 @@
     },
     {
       "name": "pwa-kit",
-      "description": "",
+      "description": "五仓共享 PWA 基建：CSP 内联脚本哈希门禁 + 配置驱动的版本单一源 bump（含 CI 与文档模板）",
       "language": "JavaScript",
       "archived": false,
       "has_pages": false,
       "homepage": "",
       "pushed_at": "2026-12-24",
       "stars": 0,
-      "topics": []
+      "topics": [
+        "cli",
+        "csp",
+        "nodejs",
+        "pwa",
+        "shared-infra"
+      ]
     },
     {
       "name": "light-novel-library",
@@ -123,26 +175,20 @@
       ]
     },
     {
-      "name": "evolve-compiler",
-      "description": "通用的「过程演进动画」编译器：Keyed Frame Sequence IR → 确定性帧内核 → 零依赖单文件 HTML/SVG；带 Adapter SDK 与 SMIL 动画 SVG 后端",
-      "language": "Python",
-      "archived": false,
-      "has_pages": false,
-      "homepage": "",
-      "pushed_at": "2026-12-24",
-      "stars": 0,
-      "topics": []
-    },
-    {
       "name": "data-kit",
-      "description": "",
+      "description": "五仓数据层共享纯函数单一真源：日期校验 / 原子写 / window 解析，含副本同步与 sha256 一致性门禁",
       "language": "JavaScript",
       "archived": false,
       "has_pages": false,
       "homepage": "",
       "pushed_at": "2026-12-24",
       "stars": 0,
-      "topics": []
+      "topics": [
+        "atomic-write",
+        "data-integrity",
+        "nodejs",
+        "shared-library"
+      ]
     },
     {
       "name": "cyber-egg-memo",
@@ -160,24 +206,6 @@
         "quota-tracker",
         "svelte",
         "typescript"
-      ]
-    },
-    {
-      "name": "cs2-schedule",
-      "description": "CS2 赛事赛程与比分 PWA（数据来自 Liquipedia）",
-      "language": "JavaScript",
-      "archived": false,
-      "has_pages": true,
-      "homepage": "https://xyykmkefke.github.io/cs2-schedule/",
-      "pushed_at": "2026-12-24",
-      "stars": 0,
-      "topics": [
-        "cs2",
-        "esports",
-        "javascript",
-        "liquipedia",
-        "pwa",
-        "schedule"
       ]
     },
     {

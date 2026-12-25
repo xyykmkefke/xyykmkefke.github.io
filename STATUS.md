@@ -1,8 +1,8 @@
 # STATUS
 
-- 状态：**已上线 · M0–M4 完成 · v0.5 作品集加厚**（2026-12-24 23:02 起 <https://xyykmkefke.github.io/> 200；49 页英中双语；robots / sitemap / JSON-LD / og:image；a11y 513 条全过；证据/依赖门禁进 CI，见 ADR 0004）
+- 状态：**已上线 · M0–M4 完成 · v0.5.1 接手复核与修复**（2026-12-24 23:02 起 <https://xyykmkefke.github.io/> 200；51 页英中双语；robots / sitemap（lastmod + 语言对偶）/ JSON-LD / og:image；a11y 533 条全过；49 单测；证据 36/36；门禁 G1–G16 进 CI）
 - 创建日期：2026-12-24
-- 最后更新：2026-12-25 14:40
+- 最后更新：2026-12-25 15:45
 - 一句话说明：账号第 3 层「用户站」主入口（https://xyykmkefke.github.io/），把第 1 层 profile 与 7 个已上线项目站串成一张作品集门面
 - 归档原因：无
 
@@ -20,12 +20,13 @@
 | v0.3 | 无障碍 / 对比度审计（用户「继续」）：`scripts/a11y.py` · 焦点环修复 · `tests/test_a11y.py` | **已完成**（2026-12-25 10:52）：对比度（light+dark，正文 4.5 / 焦点 3.0）+ dist 23 页静态断言 = 245 条全过；审计发现焦点环在浅色下仅 1.72:1 → 改 `var(--ink)`（13.15 / 15.52）；报告 `docs/research/无障碍审计-2026-12-25.md` |
 | v0.4 | 视觉改版（用户拍板）：瑞士网格骨架 + 藏青黄纸白 + 自托管字体（ADR 0003） | **已完成**（2026-12-25 13:46）：`global.css` 重写（Space Grotesk / IBM Plex Mono `@font-face` + 藏青 `#102948` / 黄 `#f1b014` / 纸白 `#eef3fa` / 蓝 `#6fa3e6`，暗底藏青）；`ProjectCard` 加编号徽标；`index.astro` 大首屏 + meta 试样条；favicon 藏青黄；`public/fonts/` 5 woff2 + OFL；a11y 249 条 / tests 41 条全过；截图 4 张复核（明/暗/窄屏/详情） |
 | v0.5 | 作品集加厚（用户「继续 都做」）：证据向 / 系统向 / 独立向 + 中文版 + og:image + 装饰色对比度（ADR 0004） | **已完成**（2026-12-25 14:38）：CI 加 `evidence.py` 与 `npm audit`；6 条单词级 needle 加固为原文长句、详情页补 `README ↗` 出处、G11 加证据时效 WARN；G4 精确页集、G5 扫 CSS 外链、G9 占位符扩展；新增 `/browse/` `/about/`；新增 `/zh/` 全站中文（首页 + 21 详情 + 分类 + 关于，纯链接切语言）；自制 `og-card.png`（1200×630）；装饰色下划线/列表符设门 3:1（1.72/2.34 → 3.93/3.66）；build 49 页 / check G1–G14 / tests 46 / a11y 513 / evidence 34/34 / audit 0 |
+| v0.5.1 | 接手复核与修复（2026-12-25 15:10–15:45）：hreflang 逐页自引用 · 404 元数据 · 唯一 title + og:locale · sitemap lastmod/语言对偶 · 证据重试 · 快照刷新（新增 level-forge） | **已完成**：`Base.astro` 按 `Astro.url.pathname` 推导 en/zh 对偶（原全站 49 页都写死指首页），404 不输出 hreflang 且 canonical 指向 `/404.html`；中文页 title 加「· 中文」、`og:locale`/`og:locale:alternate`、JSON-LD description 按语言；`sitemap.xml.ts` 每条 url 加 `lastmod`（= 快照采集日）+ 3 条 `xhtml:link`；`check.py` 扩 G15/G16 并做破坏实验确认能拦；`evidence.py` 加 2 轮整轮重试；`sync.py` 重拉快照 24→**25 仓 / 8→9 pages / 12→13 archived**，新增归档仓 `level-forge`（Pages 200）→ 补中英文一句话 + 2 条证据；build **51 页** / G1–G16 / **49 tests** / **533 a11y** / evidence **36/36** |
 
 ## 已知事实（2026-12-24 通过 GitHub API 核对）
 
 - `xyykmkefke/xyykmkefke`（第 1 层）在，`master` 分支，README 8278 字节、assets 29 个。
 - `xyykmkefke.github.io` 仓库 **2026-12-24 23:00 已建**（Public，默认分支 `main`）；23:02 起网址 200。
-- 22 个公开仓库，7 个开了 Pages 且全部 200：`bangumi-anime-library`、`galgame-library`、`light-novel-library`、`neon-four2`、`local-sync`、`cs2-schedule`、`cyber-egg-memo`。
+- 22 个公开仓库，7 个开了 Pages 且全部 200（2026-12-24 快照；2026-12-25 复核为 25 仓 / 9 pages / 13 archived，新增 level-forge）：`bangumi-anime-library`、`galgame-library`、`light-novel-library`、`neon-four2`、`local-sync`、`cs2-schedule`、`cyber-egg-memo`。
 - `cyber-egg-memo`、`cs2-schedule` 的 homepage 字段为空；其余已填。
 - 资料字段：Bio ✅、头像 ✅（定制 460×460）、Name=Deckard ✅；blog(Website) / company / location / social_accounts / twitter ❌；无 `FUNDING.yml`。
 - 12 个仓库处于 Archived：`table-diff`、`indextts-ryo-recipe`、`eval-loop`、`gameshot-vault`、`neon-four2`、`genart-runtime`、`text2skeleton`、`agent-guard`、`local-sync`、`desktop-interaction-layer`、`webgpu-live-stage`、`webgpu-render-kernel`。
@@ -40,6 +41,15 @@
 5. **数据时效**：第 1 层 profile 主页由**活跃**的 `profile-readme-pipeline` 生成（最近一次 `refresh-profile`：2026-12-24 17:08Z success，主页提交 `7a453332`；该仓未归档）；主站快照采集于 2026-12-24（`src/data/snapshot.json` 的 `collected_at`），若自动拉数据需自己调 API，不复用旧快照。~~第 1 层已于 2026-12-21 冻结（上游 pipeline 归档）~~（2026-12-25 更正：与事实不符）
 
 ## 更新记录
+
+- 2026-12-25 15:10–15:45：**v0.5.1 接手复核与修复**（用户「接手 xyykmk task with subagents」）——三路只读审计（证据真实性 / 产物结构 / 脚本与 CI）因模型侧限流只回来 B 路，A/C 由主线自做。实测到并修掉：
+  1. **hreflang 全站写死**（B 路 P1）：`Base.astro` 三条 alternate 硬编码指 `/` 与 `/zh/`，48 个可索引页没有一页自引用 → 改为按 `Astro.url.pathname` 推导（中文页剥 `/zh` 得英文对偶）；404 不输出；新增 G15 守门（破坏实验：把某页 en 改指首页 → G15 FAIL）。
+  2. **title 22 对重复 / 中文页英文 meta**：中文页 title 加「· 中文」，加 `og:locale` + `og:locale:alternate` + 本地化 `og:image:alt` + JSON-LD description 按语言；新增 G16（唯一 title + og:locale）。
+  3. **sitemap 缺 lastmod 与语言对偶**：每条 url 补 `lastmod`（= snapshot.collected_at）与 3 条 `xhtml:link`；404 仍不进 sitemap。
+  4. **快照漂移（主线实测）**：GitHub 实时 25 仓 / 9 pages / 13 archived，快照仍是 24 / 8 / 12——新增了 `level-forge`（归档、Pages 200）。重跑 `sync.py` → 补中英文摘要 + 2 条证据（36/36 ok）→ 51 页、首页数字 25 / 8 / 2022。
+  5. **`evidence.py` 抗抖动**：首轮 9/21 个 README 抓不到直接 `return 1`（CI 里会阻断部署）→ 加 2 轮整轮重试；修复后实测又遇到 1 个（data-kit）自动重试后 36/36。
+  6. 中文 `/zh/browse/` description 过短（17 字）已加长；本机首次 `npm run build` 因安全删除 shim 偶发失败、导致后三项检查跑在旧 dist 上（假绿），已改「build exit 0 才继续」。
+  7. **链接巡检未定论**：`linkcheck.py` 并发 6 时抓到 5 条 github.com 仓库链接 SSL 握手超时（复测单条 200），已加「首轮失败再串行重试一轮」+ 修正失败时耗时误报 0 ms；但收尾时本机代理抖动加剧（20 条首轮失败、重试仍 11 条，每条 62–80 s），当天**不提交**巡检报告，保留 12-24 的 29/29 基线；网络恢复后单跑 `python scripts/linkcheck.py` 重出即可。
 
 - 2026-12-25 13:50：**更正一处过期表述**（巡检/接手复核发现）——「风险 / 待确认」第 5 条原写「第 1 层已于 2026-12-21 冻结（上游 pipeline 归档）」，实际 `profile-readme-pipeline` 未归档、12-24 还在刷新（run `51631293075` success，主页 `7a453332`）；已改为事实口径并保留划线原文。仅改 STATUS.md，未动站点产物与代码。
 

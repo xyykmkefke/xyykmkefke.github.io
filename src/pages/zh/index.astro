@@ -28,7 +28,7 @@ const summaryOf = (r: Repo) => siteZh.summaries[r.name] ?? r.description ?? '';
 const lede = t.lede_all.replace('{active}', String(active.length)).replace('{archived}', String(archived.length));
 ---
 
-<Base title={siteZh.title} description={siteZh.description} lang="zh-CN" skip={t.skip}>
+<Base title={`${siteZh.title} · 中文`} description={siteZh.description} lang="zh-CN" skip={t.skip} ldDescription={siteZh.description}>
   <div class="wrap">
     <SiteHeader lang="zh" switchHref="/" />
 

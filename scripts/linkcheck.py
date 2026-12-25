@@ -38,6 +38,7 @@ def probe(url: str) -> tuple[int, str, int]:
         urllib.request.build_opener(urllib.request.ProxyHandler({})),  # 直连备用
     ]
     last = "no attempt"
+    t_all = time.perf_counter()
     for method in ("HEAD", "GET"):
         for op in openers:
             req = urllib.request.Request(url, method=method)
@@ -55,7 +56,7 @@ def probe(url: str) -> tuple[int, str, int]:
                 break  # HEAD 不给 → 换 GET
             except Exception as e:  # noqa: BLE001 — 巡检要记下一切失败
                 last = f"{type(e).__name__}: {e}"
-    return 0, url, 0
+    return 0, url, int((time.perf_counter() - t_all) * 1000)  # 真实耗时，不是 0
 
 
 def main() -> int:
@@ -83,6 +84,16 @@ def main() -> int:
 
     with ThreadPoolExecutor(max_workers=6) as pool:
         rows = list(pool.map(run, targets))
+
+    # 抖动重试：首轮非 2xx/3xx 的链接串行再打一轮（实测 2026-12-25：并发 6 时 5 条 SSL 握手超时，单独复测 200）
+    bad_idx = [i for i, r in enumerate(rows) if not (200 <= r["status"] < 400)]
+    if bad_idx:
+        print(f"[retry] {len(bad_idx)} link(s) failed, retrying once: {', '.join(rows[i]['label'] for i in bad_idx)}", flush=True)
+        time.sleep(3)
+        with ThreadPoolExecutor(max_workers=3) as pool:
+            again = list(pool.map(run, [targets[i] for i in bad_idx]))
+        for i, r in zip(bad_idx, again):
+            rows[i] = r
 
     bad = [x for x in rows if not (200 <= x["status"] < 400)]
     now = datetime.now(CST)

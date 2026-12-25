@@ -214,6 +214,39 @@ class TestGatesOnBuiltSite(unittest.TestCase):
         r = subprocess.run([sys.executable, str(ROOT / "scripts" / "check.py")], capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stdout[-800:])
 
+    @unittest.skipUnless((ROOT / "dist" / "index.html").exists(), "dist/ not built — run `npm run build` first")
+    def test_hreflang_is_per_page_and_self_referencing(self):
+        """hreflang 必须是「本页 + 对偶页 + x-default」，不能全站都指首页（v0.5 的真实缺陷）。"""
+        pages = [p for p in (ROOT / "dist").rglob("*.html") if p.name != "404.html"]
+        self.assertGreater(len(pages), 10)
+        for p in pages:
+            h = p.read_text(encoding="utf-8")
+            alts = dict(re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"', h))
+            self.assertEqual(set(alts), {"en", "zh-CN", "x-default"}, p)
+            canon = re.search(r'<link rel="canonical" href="([^"]+)"', h)
+            self.assertIsNotNone(canon, p)
+            self.assertIn(canon.group(1), alts.values(), f"canonical 未自引用：{p}")
+            self.assertEqual(alts["x-default"], alts["en"], p)
+            self.assertNotEqual(alts["en"], alts["zh-CN"], f"英中对偶指向同一页：{p}")
+
+    @unittest.skipUnless((ROOT / "dist" / "index.html").exists(), "dist/ not built — run `npm run build` first")
+    def test_404_is_noindex_without_hreflang(self):
+        h = (ROOT / "dist" / "404.html").read_text(encoding="utf-8")
+        self.assertNotIn("hreflang", h)
+        self.assertIn("noindex", h)
+        self.assertIn('rel="canonical" href="https://xyykmkefke.github.io/404.html"', h)
+
+    @unittest.skipUnless((ROOT / "dist" / "index.html").exists(), "dist/ not built — run `npm run build` first")
+    def test_sitemap_carries_lastmod_and_language_pairs(self):
+        xml = (ROOT / "dist" / "sitemap.xml").read_text(encoding="utf-8")
+        locs = xml.count("<loc>")
+        self.assertGreater(locs, 10)
+        self.assertEqual(xml.count("<lastmod>"), locs)
+        self.assertEqual(xml.count('hreflang="zh-CN"'), locs)
+        self.assertEqual(xml.count('hreflang="x-default"'), locs)
+        self.assertNotIn("404", xml)
+        self.assertIn(f"<lastmod>{SNAP['collected_at']}</lastmod>", xml)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
