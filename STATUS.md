@@ -1,8 +1,8 @@
 # STATUS
 
-- 状态：**已上线 · M0–M4 完成 · v0.5.10 艺术性提升**（2026-12-24 23:02 起 <https://xyykmkefke.github.io/> 200；51 页英中双语；robots / sitemap（lastmod + 语言对偶）/ JSON-LD（含 BreadcrumbList）/ og:image；a11y 533 条全过；51 单测；证据 36/36 且零版本数字绑定；门禁 G1–G18 进 CI）
+- 状态：**已上线 · M0–M4 完成 · v0.5.10 艺术性提升**（2026-12-24 23:02 起 <https://xyykmkefke.github.io/> 200；51 页英中双语；robots / sitemap（lastmod + 语言对偶）/ JSON-LD（含 BreadcrumbList）/ og:image；a11y 533 条全过；54 单测；证据 36/36 且零版本数字绑定；门禁 G1–G18 进 CI）
 - 创建日期：2026-12-24
-- 最后更新：2026-12-26 16:02
+- 最后更新：2026-12-26 17:50
 - 一句话说明：账号第 3 层「用户站」主入口（https://xyykmkefke.github.io/），把第 1 层 profile 与 8 个已上线项目站串成一张作品集门面
 - 归档原因：无
 
@@ -46,6 +46,8 @@
 5. **数据时效**：第 1 层 profile 主页由**活跃**的 `profile-readme-pipeline` 生成（最近一次 `refresh-profile`：2026-12-24 17:08Z success，主页提交 `7a453332`；该仓未归档）；主站快照采集于 2026-12-25（`src/data/snapshot.json` 的 `collected_at`），每周一 02:23 UTC 定时刷新（门禁全过才提交并部署）。~~第 1 层已于 2026-12-21 冻结（上游 pipeline 归档）~~（2026-12-25 更正：与事实不符）
 
 ## 更新记录
+
+- 2026-12-26 17:43–17:50：**门禁测试补全（只动本仓测试与文档）**——补齐 v0.5.1–v0.5.9 新门禁的测试缺口：① G16 唯一 title + `og:locale`（含中文页 `zh_CN` 断言）；② G17 体积预算独立上限断言（HTML ≤ 24 KB / CSS ≤ 20 KB / 字体 ≤ 120 KB / dist ≤ 600 KB，防门禁被调松）；③ 编译产物 `dist` CSS 的动效断言：`animation-timeline:view()` 必须存在且不得出现在 `animation` 简写里（防 CSS 压缩器再次合并导致滚动驱动失效，已做负向验证：模拟坏 CSS 会被抓住）。`test_site.py` 32→35 条、总计 **54 条全过**；README / 维护与扩展 / STATUS 数字同步。未动站点产物与视觉。
 
 - 2026-12-26 15:52–16:02：**v0.5.10 艺术性提升（用户「你来挑选 艺术性优先」+「与当前配色适配度」，只动本仓）**——逐站抓取参考站主色与首页技术线索后对比：与藏青黄纸白最适配的是 Pentagram（深色+单强调同构）、Klim（深色+黄同构）、Studio Feixen（中性基底+色块）、Commercial Type / Swiss Typefaces（中性/黄系），不适配 &Walsh（高饱和多彩）与 Stripe（紫+渐变）；从中挑两条能在 0 JS 与现有配色内落地的做法：① **Studio Feixen 式双轴盖章动效**——新增 `@keyframes stamp`（黄块索引 `.idx`、藏青黄编号 `.card-num` 从左侧 12px 盖章滑入）与 `stamp-right`（首屏右端黄标签入场），与 v0.5.9 的纵向 `rise` 形成双轴层次；卡片 hover 时编号徽标反色为黄底藏青字（7.65:1）；② **Grilli Type 式排版戏剧性**——拉大字号落差并收紧字距（章节标题 1.3–1.65rem→1.45–2rem / -0.04em、卡片标题 1.28→1.42rem、定位句至 1.95rem、数字条至 4rem、详情页 h1 至 5.4rem）。配色、骨架、门禁类名与文案全不变；CDP 实测正常模式 **20 个动画**（rise / stamp / stamp-right，idx 与 card-num 的 `animation-timeline` 均为 `view()`）、reduced 模式 **0 动画**；`overflow-check.mjs` **204 组合 0 溢出**；build 51 页 / G1–G18 / 51 tests / a11y 533 / CSS 14.8 KB；截图复核明/暗/详情/分类均协调。
 

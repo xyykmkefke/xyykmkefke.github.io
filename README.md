@@ -94,7 +94,7 @@ xyykmkefke.github.io/
 │   ├── overflow-check.mjs    可选：响应式横向溢出实测（CDP 真改视口，量 scrollWidth vs clientWidth；本地工具，不进 CI）
 │   └── check.py              门禁 G1–G18（…双语页集 + 证据时效 WARN + CSS 外链 + 404/robots/sitemap + JSON-LD/og:image + 逐页 hreflang 自引用 + 唯一 title / og:locale + 体积预算 + 详情页 BreadcrumbList）
 ├── .github/workflows/deploy.yml   Actions：withastro/action → check.py → unittest → a11y.py → evidence.py → npm audit → deploy-pages；`schedule` 每周一北京时间 10:23 先 sync 快照（门禁全过才提交回 main）并跑链接巡检（非阻断）
-└── tests/                    test_site.py（32 条）+ test_a11y.py（19 条）unittest 断言
+└── tests/                    test_site.py（35 条）+ test_a11y.py（19 条）unittest 断言
 ```
 
 ## 技术栈（ADR 0001，2026-12-24 已采纳）

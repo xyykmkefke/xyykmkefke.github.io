@@ -264,6 +264,41 @@ class TestGatesOnBuiltSite(unittest.TestCase):
         self.assertNotIn("404", xml)
         self.assertIn(f"<lastmod>{SNAP['collected_at']}</lastmod>", xml)
 
+    @unittest.skipUnless((ROOT / "dist" / "index.html").exists(), "dist/ not built — run `npm run build` first")
+    def test_unique_titles_and_og_locale(self):
+        """G16：所有页面 title 唯一，og:locale 只能是 en_US 或 zh_CN，且中文页标 zh_CN。"""
+        titles = []
+        locales = []
+        for p in sorted((ROOT / "dist").rglob("*.html")):
+            h = p.read_text(encoding="utf-8")
+            m = re.search(r"<title>([^<]+)</title>", h)
+            self.assertIsNotNone(m, p)
+            titles.append(m.group(1))
+            loc = re.search(r'property="og:locale" content="([^"]+)"', h)
+            self.assertIsNotNone(loc, p)
+            locales.append(loc.group(1))
+        self.assertEqual(len(titles), len(set(titles)), "存在重复 title")
+        self.assertEqual(set(locales), {"en_US", "zh_CN"})
+        zh_index = (ROOT / "dist" / "zh" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('property="og:locale" content="zh_CN"', zh_index)
+
+    @unittest.skipUnless((ROOT / "dist" / "index.html").exists(), "dist/ not built — run `npm run build` first")
+    def test_size_budget_guard(self):
+        """G17：体积预算有硬上限（测试端独立复核，防门禁被调松）。"""
+        dist = ROOT / "dist"
+        pages = list(dist.rglob("*.html"))
+        self.assertLessEqual(max(p.stat().st_size for p in pages), 24 * 1024)
+        self.assertLessEqual(max(p.stat().st_size for p in dist.rglob("*.css")), 20 * 1024)
+        self.assertLessEqual(sum(p.stat().st_size for p in (dist / "fonts").glob("*.woff2")), 120 * 1024)
+        self.assertLessEqual(sum(p.stat().st_size for p in dist.rglob("*") if p.is_file()), 600 * 1024)
+
+    @unittest.skipUnless((ROOT / "dist" / "index.html").exists(), "dist/ not built — run `npm run build` first")
+    def test_built_css_keeps_animation_timeline_separate(self):
+        """防回归：压缩器曾把 animation-timeline: view() 并进 animation 简写（非法 CSS）导致滚动驱动失效。"""
+        css = "".join(p.read_text(encoding="utf-8") for p in (ROOT / "dist").rglob("*.css"))
+        self.assertIn("animation-timeline:view()", css)
+        self.assertNotRegex(css, r"animation:[^;}]*view\(")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
