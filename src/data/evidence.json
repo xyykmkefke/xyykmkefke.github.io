@@ -10,8 +10,8 @@
         "ok": true
       },
       {
-        "claim": "Release v1.6.79",
-        "needle": "v1.6.79",
+        "claim": "Service Worker cache-first — near-instant on repeat visits",
+        "needle": "Service Worker 缓存优先，二次打开近乎瞬时",
         "ok": true
       }
     ],
@@ -22,8 +22,8 @@
         "ok": true
       },
       {
-        "claim": "Release v2.56.0",
-        "needle": "v2.56.0",
+        "claim": "PWA install guidance for Chrome, Edge and iOS home screen",
+        "needle": "安装引导（Chrome / Edge 原生提示，iOS 给出添加到主屏幕步骤）",
         "ok": true
       }
     ],
@@ -39,8 +39,8 @@
         "ok": true
       },
       {
-        "claim": "Release v1.28.6",
-        "needle": "v1.28.6",
+        "claim": "Two-way GitHub Gist sync with deletion tombstones and local-only token",
+        "needle": "GitHub Gist 双向合并，删除墓碑，失败退避重试（Token 仅存本机）",
         "ok": true
       }
     ],
@@ -58,8 +58,8 @@
     ],
     "cyber-egg-memo": [
       {
-        "claim": "Release v1.9.5",
-        "needle": "v1.9.5",
+        "claim": "Up to 7 local snapshots with SHA-256 verification before restore",
+        "needle": "本地最多 7 份，SHA-256 校验；恢复前强制校验，损坏拒绝",
         "ok": true
       },
       {
@@ -70,8 +70,8 @@
     ],
     "evolve-compiler": [
       {
-        "claim": "112/112 tests pass (v1.4.4)",
-        "needle": "112/112 测试",
+        "claim": "Deterministic frame kernel renderFrame(ir, t) → FrameDesc",
+        "needle": "renderFrame(ir, t) → FrameDesc",
         "ok": true
       },
       {
@@ -87,8 +87,8 @@
     ],
     "ui-commercial-critic": [
       {
-        "claim": "v5.3",
-        "needle": "v5.3",
+        "claim": "Turns visual quality into measurable geometry, color and runtime metrics",
+        "needle": "把「高级感」拆解为可计算的几何、色彩与运行时指标",
         "ok": true
       },
       {

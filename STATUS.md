@@ -1,8 +1,8 @@
 # STATUS
 
-- 状态：**已上线 · M0–M4 完成 · v0.5.6 证据同步**（2026-12-24 23:02 起 <https://xyykmkefke.github.io/> 200；51 页英中双语；robots / sitemap（lastmod + 语言对偶）/ JSON-LD（含 BreadcrumbList）/ og:image；a11y 533 条全过；50 单测；证据 36/36；门禁 G1–G18 进 CI）
+- 状态：**已上线 · M0–M4 完成 · v0.5.7 证据抗漂移**（2026-12-24 23:02 起 <https://xyykmkefke.github.io/> 200；51 页英中双语；robots / sitemap（lastmod + 语言对偶）/ JSON-LD（含 BreadcrumbList）/ og:image；a11y 533 条全过；50 单测；证据 36/36 且零版本数字绑定；门禁 G1–G18 进 CI）
 - 创建日期：2026-12-24
-- 最后更新：2026-12-26 10:36
+- 最后更新：2026-12-26 11:56
 - 一句话说明：账号第 3 层「用户站」主入口（https://xyykmkefke.github.io/），把第 1 层 profile 与 7 个已上线项目站串成一张作品集门面
 - 归档原因：无
 
@@ -23,6 +23,7 @@
 | v0.5.1 | 接手复核与修复（2026-12-25 15:10–15:45）：hreflang 逐页自引用 · 404 元数据 · 唯一 title + og:locale · sitemap lastmod/语言对偶 · 证据重试 · 快照刷新（新增 level-forge） | **已完成**：`Base.astro` 按 `Astro.url.pathname` 推导 en/zh 对偶（原全站 49 页都写死指首页），404 不输出 hreflang 且 canonical 指向 `/404.html`；中文页 title 加「· 中文」、`og:locale`/`og:locale:alternate`、JSON-LD description 按语言；`sitemap.xml.ts` 每条 url 加 `lastmod`（= 快照采集日）+ 3 条 `xhtml:link`；`check.py` 扩 G15/G16 并做破坏实验确认能拦；`evidence.py` 加 2 轮整轮重试；`sync.py` 重拉快照 24→**25 仓 / 8→9 pages / 12→13 archived**，新增归档仓 `level-forge`（Pages 200）→ 补中英文一句话 + 2 条证据；build **51 页** / G1–G16 / **49 tests** / **533 a11y** / evidence **36/36** |
 | v0.5.2–v0.5.5 | 小步收尾（2026-12-25 16:15–16:48）：404 双语 · 每周定时刷新快照 · G17 体积预算 / G18 面包屑 · BreadcrumbList JSON-LD · 404 中文段间距 · `overflow-check.mjs` 响应式实测 | **已完成**（详见「更新记录」）：51 页 × 360/390/768/1280 = 204 组合 0 溢出；G1–G18 / 50 tests / 533 a11y / evidence 36/36 |
 | v0.5.6 | 证据同步（2026-12-26 10:36）：`evolve-compiler` claim 随上游 README 更新为 112/112 tests (v1.4.4) | **已完成**：本仓 `src/data/evidence.json` 更新 claim 与 needle，evidence 36/36 ok；同步 STATUS / README 口径；未改动任何上游仓库 |
+| v0.5.7 | 证据抗漂移（2026-12-26 11:56）：6 条绑定版本/测试数的 claim 换成稳定架构原文 | **已完成**：`evidence.json` 的 6 条易变 claim（5 条纯版本号 + 112/112 测试数）换为 README 稳定特性原文，上游发版不再触发 CI 变红；evidence 36/36、链接巡检 31/31、a11y 533 条、50 tests 全绿；新增 12-26 两份审计报告 |
 
 ## 已知事实（2026-12-24 通过 GitHub API 核对）
 
@@ -43,6 +44,8 @@
 5. **数据时效**：第 1 层 profile 主页由**活跃**的 `profile-readme-pipeline` 生成（最近一次 `refresh-profile`：2026-12-24 17:08Z success，主页提交 `7a453332`；该仓未归档）；主站快照采集于 2026-12-25（`src/data/snapshot.json` 的 `collected_at`），每周一 02:23 UTC 定时刷新（门禁全过才提交并部署）。~~第 1 层已于 2026-12-21 冻结（上游 pipeline 归档）~~（2026-12-25 更正：与事实不符）
 
 ## 更新记录
+
+- 2026-12-26 11:48–11:56：**v0.5.7 证据抗漂移（只负责本仓）**——复核确认 v0.5.6 已全绿且无新漂移后，处理反复漂移的根因：本仓 `evidence.json` 里 6 条 claim 直接绑定上游版本号/测试数（`v1.6.79` / `v2.56.0` / `v1.28.6` / `v1.9.5` / `112/112 测试` / `v5.3`），每次发版都会让 CI 的 `evidence.py` 变红阻断部署（仅 `evolve-compiler` 一天内就漂移 4 次）。逐条从对应 README 选稳定、有信息量的原文连续片段替换（Service Worker 缓存优先 / PWA 安装引导 / Gist 双向合并与删除墓碑 / 7 份 SHA-256 快照 / `renderFrame(ir, t) → FrameDesc` / 可计算的几何色彩与运行时指标），claim 英文同步改写；仅改本仓 `evidence.json`，未动上游。复核：evidence **36/36 ok** · build 51 页 · G1–G18 · 50 tests · a11y **533 条** · `linkcheck.py` **31/31 全 200**；生成 `docs/research/无障碍审计-2026-12-26.md` 与 `链接巡检-2026-12-26.md`；STATUS 同步状态行与阶段表。
 
 - 2026-12-26 10:34–10:38：**v0.5.6 证据同步（只负责本仓）**——用户明确「你只负责这个」：范围限定在 `xyykmkefke.github.io` 本仓，不动上游任何仓库的 README / topics / 设置，也不碰工作区其他项目。复核发现本仓 `evidence.json` 的 `evolve-compiler` claim 仍为 `78/78 tests pass (v1.4.1)`，而上游 README 已到 112/112（只读核验 36 ok + 1 FAIL），会在下一次 push / 周一定时任务中阻断部署 → 仅更新本仓 claim/needle 为 `112/112 tests pass (v1.4.4)` / `112/112 测试`，evidence.py 复核 36/36 ok；同步 STATUS（状态行 / 阶段表 / 已知事实 / 风险 / 最后更新）与 README（v0.5.6 · 项目站 8 个）口径；全量门禁复跑后提交推送。
 
