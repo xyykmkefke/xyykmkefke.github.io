@@ -2,7 +2,7 @@
 
 > 状态：**已拍板（2026-12-24，「全按建议来」）**。勾一项清一项，未拍板的不进入 M1。
 > 技术栈 / 骨架 / 部署三项已于 2026-12-24 调研，结论与证据见 `docs/research/决策调研-技术栈-骨架-部署来源-2026-12-24.md`（下文带「→ 调研」）。
-> **口径说明**：文中 22 仓 / 20 项 / 活跃 8 是 2026-12-24 拍板时数字；2026-12-25 现况为 24 仓 / 21 项 / 活跃 9 / 7 live demos，权威数据以 `src/data/snapshot.json` 与 `STATUS.md` 为准。
+> **口径说明**：文中 22 仓 / 20 项 / 活跃 8 是 2026-12-24 拍板时数字；2026-12-26 现况为 **25 仓 / 22 项 / 活跃 9 / 13 archived / 8 live demos**，权威数据以 `src/data/snapshot.json`、`STATUS.md` 与 `README.md` 为准。
 
 ## 1. 仓与地址
 
@@ -39,7 +39,8 @@
 ## 4. 数据与更新
 
 - [x] 数据来源：GitHub REST API（`users/xyykmkefke` + `repos?per_page=100`）→ `scripts/sync.py` 写快照；文案/精选顺序在 `src/data/site.json` 手工覆盖（`summaries`）
-- [x] 更新方式：**手动跑 sync → commit** （2026-12-24 定，与 profile 线一致；定时 Actions 可选、不急）——详见 `docs/维护与扩展.md`
+- [x] 更新方式：**手动跑 sync → commit**（2026-12-24 定，与 profile 线一致；定时 Actions 可选、不急）——详见 `docs/维护与扩展.md`
+  - 2026-12-25 v0.5.3 起 `deploy.yml` 增加**每周一 02:23 UTC（北京 10:23）定时刷新快照**：先 `sync.py` → 同一套门禁全过才提交 `snapshot.json` 并部署，门禁不过则不提交。手动 `sync.py` 与 `workflow_dispatch` 仍随时可用。
 - [x] 快照落地位置：`src/data/snapshot.json`（提交入库，带 `collected_at`）
 - [x] 页脚标注快照时间：**标**（"Snapshot collected 2026-12-24 · rebuilt offline from src/data/snapshot.json."）
 
