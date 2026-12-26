@@ -2,7 +2,7 @@
 
 - 状态：**已上线 · M0–M4 完成 · v0.5.7 证据抗漂移**（2026-12-24 23:02 起 <https://xyykmkefke.github.io/> 200；51 页英中双语；robots / sitemap（lastmod + 语言对偶）/ JSON-LD（含 BreadcrumbList）/ og:image；a11y 533 条全过；50 单测；证据 36/36 且零版本数字绑定；门禁 G1–G18 进 CI）
 - 创建日期：2026-12-24
-- 最后更新：2026-12-26 12:10
+- 最后更新：2026-12-26 12:16
 - 一句话说明：账号第 3 层「用户站」主入口（https://xyykmkefke.github.io/），把第 1 层 profile 与 8 个已上线项目站串成一张作品集门面
 - 归档原因：无
 
@@ -44,6 +44,8 @@
 5. **数据时效**：第 1 层 profile 主页由**活跃**的 `profile-readme-pipeline` 生成（最近一次 `refresh-profile`：2026-12-24 17:08Z success，主页提交 `7a453332`；该仓未归档）；主站快照采集于 2026-12-25（`src/data/snapshot.json` 的 `collected_at`），每周一 02:23 UTC 定时刷新（门禁全过才提交并部署）。~~第 1 层已于 2026-12-21 冻结（上游 pipeline 归档）~~（2026-12-25 更正：与事实不符）
 
 ## 更新记录
+
+- 2026-12-26 12:14–12:16：**CI 证据核验补 token**——`.github/workflows/deploy.yml` 的 `Verify README evidence against source` 步骤补 `GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}`（与 `sync.py` 一致），避免 `evidence.py` 的 API 备用通道受匿名 60/h 限流导致误报 `[MISS]` 阻断部署；ADR 0004 后续注记的 tests 数 49→50。站点产物与视觉不变。
 
 - 2026-12-26 12:07–12:10：**文档口径收尾（纯文档，无代码/视觉改动）**——复核确认 v0.5.7 全绿无新变化后，扫出并修正 4 处现况陈述滞后：`STATUS.md` 一句话说明「7 个已上线项目站」→ 8 个；`docs/M0-checklist.md` 与 `docs/decisions/0002-homepage-shape.md` 的现况口径「24 仓 / 21 项 / 活跃 9 / 7 live demos」→「25 仓 / 22 项 / 活跃 9 / 13 archived / 8 live demos」；M0 §4 补注 v0.5.3 起每周一定时刷新快照（门禁全过才提交并部署）与手动/手动触发并存。历史拍板数字均保留并标注为「2026-12-24 拍板时」。
 

@@ -38,6 +38,8 @@ jobs:
       - name: Accessibility + contrast audit
         run: python3 scripts/a11y.py
       - name: Verify README evidence against source
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/evidence.py
       - name: Dependency audit
         run: npm audit --audit-level=high

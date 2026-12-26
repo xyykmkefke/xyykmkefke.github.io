@@ -32,5 +32,5 @@ v0.4 视觉方向落定后，用户选择把之前列出的「毛坯 → 作品�
 
 ## 后续（v0.5.1，2026-12-25）
 
-- 上文「21 个项目 / 49 页 / 46 tests / 513 a11y / 34 claims」为 v0.5 当时的实测值；v0.5.1 刷新快照后新增 `level-forge`（归档仓），现为 22 个项目 / 51 页 / 49 tests / 533 a11y / 36 claims。
+- 上文「21 个项目 / 49 页 / 46 tests / 513 a11y / 34 claims」为 v0.5 当时的实测值；v0.5.1 刷新快照后新增 `level-forge`（归档仓），v0.5.4 增加 1 条单测；现为 22 个项目 / 51 页 / 50 tests / 533 a11y / 36 claims（v0.5.7 起 6 条证据改为不绑定版本号的稳定原文）。
 - 新增 `check.py` G15（逐页 hreflang 自引用 + 对偶页存在 + 404 不输出）与 G16（唯一 title + og:locale）；`sitemap.xml` 每条 url 加 `lastmod` 与 `xhtml:link` 语言对偶。
