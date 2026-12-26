@@ -55,7 +55,7 @@
   --navy: #102948;
   --paper: #eef3fa;
   --max: 1040px;
-  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", monospace;
   --sans: "Space Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
@@ -171,6 +171,7 @@ code {
 .site-nav {
   display: flex;
   flex-wrap: wrap;
+  margin-left: auto;
   gap: 1.4rem;
   font-family: var(--mono);
   font-size: 0.82rem;
@@ -515,6 +516,10 @@ a.demo:focus-visible {
   gap: 0.2rem 0.9rem;
 }
 
+.repo-actions {
+  display: contents;
+}
+
 .repo-name {
   font-family: var(--sans);
   font-size: 1.06rem;
@@ -810,8 +815,8 @@ h1 {
 }
 
 .facts {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0;
   margin: 2.25rem 0 0;
   padding: 0;
@@ -820,7 +825,6 @@ h1 {
 }
 .facts div {
   padding: 1rem 2rem 1.1rem 0;
-  margin-right: 2rem;
 }
 .facts div + div {
   padding-left: 1.5rem;
@@ -1023,4 +1027,127 @@ h1 {
   padding-top: 1.1rem;
   border-top: 1px dashed var(--line);
   font-size: clamp(1.05rem, 2vw, 1.35rem);
+}
+
+/* ---------- craft polish (v0.5.11): type scale, CJK fallback, mobile touch & grid order ---------- */
+
+/* 辅助字号收敛到 12px / 13px 两档，减少 0.3–0.6px 微差字阶 */
+.card-lang,
+.browse-count,
+.browse-meta,
+.repo-repo,
+.repo-lang,
+.stats dt,
+.facts dt,
+.eyebrow {
+  font-size: 0.75rem;
+}
+.tag-archived,
+.pill {
+  font-size: 0.75rem;
+}
+
+@media (min-width: 641px) {
+  /* 桌面：语言切换紧跟品牌（DOM 顺序 = 视觉顺序 = Tab 顺序） */
+  .site-header .lang-switch {
+    margin-left: -1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  /* 移动端：DOM 顺序 brand → lang → nav 与视觉一致（首行品牌+语言切换、次行导航） */
+  .site-header {
+    column-gap: 0.75rem;
+    row-gap: 0.65rem;
+  }
+  .site-header .brand {
+    min-height: 44px;
+  }
+  .site-header .lang-switch {
+    margin-left: auto;
+  }
+  .site-nav {
+    width: 100%;
+    margin-left: 0;
+    justify-content: space-between;
+    column-gap: 0.2rem;
+    row-gap: 0.5rem;
+  }
+
+  /* 触控热区 ≥44px 且相邻间距 ≥8px（保持 0 JS，不改 DOM 结构） */
+  .skip,
+  .site-nav a,
+  .lang-switch,
+  .skip,
+  .crumb a,
+  .card h3 a,
+  .card-links a,
+  a.demo,
+  .repo-name,
+  .repo-demo,
+  .repo-repo,
+  .elsewhere a,
+  .detail-links a,
+  .evidence-src,
+  .pn a,
+  .browse-list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .lang-switch,
+  .site-nav a,
+  .repo-demo,
+  .repo-repo,
+  .detail-links a,
+  .elsewhere a,
+  .pn a {
+    justify-content: center;
+    min-width: 44px;
+  }
+  .repo-demo,
+  .repo-repo {
+    padding: 0.4rem 0.75rem;
+  }
+  .repo-head {
+    align-items: flex-start;
+    column-gap: 0.9rem;
+    row-gap: 0.55rem;
+  }
+  .repo-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem 0.85rem;
+    flex-basis: 100%;
+  }
+  .card h3 {
+    line-height: 1.2;
+  }
+  .card-links {
+    gap: 0.5rem 1.25rem;
+  }
+  .crumb {
+    padding-top: 12px;
+  }
+  .pn {
+    flex-wrap: wrap;
+    row-gap: 0.5rem;
+  }
+
+  /* facts 两列网格：第二行行首清除左缩进与竖分隔线，末格跨满整行避免半截竖线 */
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .facts div:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  /* 移动端分类卡恢复单列（覆盖前文 639 行被后续 .browse-grid 覆盖的问题），消除 Tab 跨列跳跃 */
+  .browse-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

@@ -14,12 +14,12 @@ const switchTo = switchHref ?? (lang === 'zh' ? '/' : '/zh/');
 
 <header class="site-header">
   <a class="brand" href={prefix ? `${prefix}/` : '/'}>{site.name}</a>
+  <a class="lang-switch" href={switchTo} aria-label={t.lang_switch_aria}>{t.lang_switch}</a>
   <nav class="site-nav" aria-label="Primary">
     <a href={`${prefix}/#selected`}>{t.nav_selected}</a>
     <a href={`${prefix}/#all`}>{t.nav_all}</a>
     <a href={`${prefix}/browse/`}>{t.nav_browse}</a>
     <a href={`${prefix}/about/`}>{t.nav_about}</a>
     <a href={site.github}>{t.nav_github}</a>
-    <a class="lang-switch" href={switchTo} aria-label={t.lang_switch_aria}>{t.lang_switch}</a>
   </nav>
 </header>

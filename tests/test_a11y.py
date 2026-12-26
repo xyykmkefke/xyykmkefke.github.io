@@ -104,6 +104,20 @@ class TestTokens(unittest.TestCase):
         self.assertIn("transition: none", block)
         self.assertIn("::view-transition", block)
 
+    def test_mobile_touch_targets_and_browse_single_column_polish(self):
+        # v0.5.11 审美审查精修防回归：中文等宽栈必须显式声明无衬线中文回退（防 NSimSun）
+        mono_decl = next(line for line in CSS_TEXT.splitlines() if line.strip().startswith("--mono:"))
+        self.assertIn("Microsoft YaHei", mono_decl)
+        self.assertLess(mono_decl.index("Microsoft YaHei"), mono_decl.rindex("monospace"))
+        # 移动端触控热区 ≥44px、列表操作组独立成行、分类网格恢复单列
+        tail_start = CSS_TEXT.rindex("/* ---------- craft polish")
+        m = re.search(r"@media\s*\(max-width:\s*640px\)\s*\{", CSS_TEXT[tail_start:])
+        self.assertIsNotNone(m, "missing craft polish max-width:640px block")
+        block = a11y._brace_block(CSS_TEXT, tail_start + m.end() - 1)
+        self.assertIn("min-height: 44px", block)
+        self.assertIn("flex-basis: 100%", block)
+        self.assertIn("grid-template-columns: minmax(0, 1fr)", block)
+
 
 class TestHtmlHelpers(unittest.TestCase):
     def test_heading_levels(self):

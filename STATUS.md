@@ -1,8 +1,8 @@
 # STATUS
 
-- 状态：**已上线 · M0–M4 完成 · v0.5.10 艺术性提升**（2026-12-24 23:02 起 <https://xyykmkefke.github.io/> 200；51 页英中双语；robots / sitemap（lastmod + 语言对偶）/ JSON-LD（含 BreadcrumbList）/ og:image；a11y 533 条全过；54 单测；证据 36/36 且零版本数字绑定；门禁 G1–G18 进 CI）
+- 状态：**已上线 · M0–M4 完成 · v0.5.11 审美审查精修**（2026-12-24 23:02 起 <https://xyykmkefke.github.io/> 200；51 页英中双语；robots / sitemap（lastmod + 语言对偶）/ JSON-LD（含 BreadcrumbList）/ og:image；a11y 533 条全过；55 单测；证据 36/36 且零版本数字绑定；门禁 G1–G18 进 CI）
 - 创建日期：2026-12-24
-- 最后更新：2026-12-26 17:50
+- 最后更新：2026-12-26 21:25
 - 一句话说明：账号第 3 层「用户站」主入口（https://xyykmkefke.github.io/），把第 1 层 profile 与 8 个已上线项目站串成一张作品集门面
 - 归档原因：无
 
@@ -26,6 +26,7 @@
 | v0.5.7 | 证据抗漂移（2026-12-26 11:56）：6 条绑定版本/测试数的 claim 换成稳定架构原文 | **已完成**：`evidence.json` 的 6 条易变 claim（5 条纯版本号 + 112/112 测试数）换为 README 稳定特性原文，上游发版不再触发 CI 变红；evidence 36/36、链接巡检 31/31、a11y 533 条、50 tests 全绿；新增 12-26 两份审计报告 |
 | v0.5.9 | 纯 CSS 动效（2026-12-26 12:42–12:52，用户「动效设计」） | **已完成**：View Transitions（`@view-transition` + header/footer/h1 命名）、首屏入场 `rise`（eyebrow/hero-copy/stats 错峰）、滚动驱动 `.section h2`/`.card`（`animation-timeline: view()`，`@supports` 保护）、列表行/分类行 hover tint、链接/按钮/切换过渡；`prefers-reduced-motion: reduce` 下全局关闭动画/过渡/跨页过渡；实测正常模式 11 个动画、reduced 0 动画；CSS 14.3 KB（预算 20 KB）；51 tests / 533 a11y / G1–G18 / 204 组合 0 溢出 |
 | v0.5.10 | 艺术性提升（2026-12-26 15:52–16:02，用户「艺术性优先」+ 配色适配度结论） | **已完成**：不动藏青黄纸白配色、0 JS，落地 Studio Feixen 式双轴盖章动效（`@keyframes stamp` / `stamp-right`，黄块索引 `.idx` 与藏青黄编号 `.card-num` 横向滑入，卡片 hover 编号反色黄底）+ Grilli Type 式排版戏剧性（`.section h2` 至 2rem / `.card h3` 1.42rem / `.tagline` 1.95rem / `.stats dd` 4rem / 详情页 `h1` 5.4rem，字距收紧）；CDP 实测 20 个动画（rise/stamp/stamp-right），reduced 0 动画；CSS 14.8 KB；51 tests / 533 a11y / G1–G18 / 204 组合 0 溢出；截图复核明/暗/详情/分类 |
+| v0.5.11 | `ui-commercial-critic` 审美审查与局部精修（2026-12-26 晚） | **已完成**：探针 + CDP 实证定位 6 项问题并修复——① 中文 `--mono` 回退 NSimSun 改为显式无衬线栈（实测 YaHei）；② 移动端顶栏语言按钮掉第三行改为两行（DOM 顺序 = 视觉顺序 = Tab 顺序）；③ 详情页 `.facts` 改 Grid 消除折行缩进与半截竖线；④ 修掉 `.browse-grid` 移动端单列被两列规则覆盖的层叠 bug（顺带消除 Tab 跨列跳跃）；⑤ 移动端热区全部 ≥44px 且间距 ≥8px，列表 `Demo/repo` 独立成 `.repo-actions` 操作组（桌面 `display: contents` 不变）；⑥ 辅助字号收敛 12px。官方 `gatekeeper` `PASSED`（`smallTouchTargets` 76→0、`inlineLinkSmall` 5→0）；55 tests / 533 a11y / G1–G18 / 204 组合 0 溢出 |
 
 ## 已知事实（2026-12-24 通过 GitHub API 核对）
 
@@ -46,6 +47,8 @@
 5. **数据时效**：第 1 层 profile 主页由**活跃**的 `profile-readme-pipeline` 生成（最近一次 `refresh-profile`：2026-12-24 17:08Z success，主页提交 `7a453332`；该仓未归档）；主站快照采集于 2026-12-25（`src/data/snapshot.json` 的 `collected_at`），每周一 02:23 UTC 定时刷新（门禁全过才提交并部署）。~~第 1 层已于 2026-12-21 冻结（上游 pipeline 归档）~~（2026-12-25 更正：与事实不符）
 
 ## 更新记录
+
+- 2026-12-26 晚：**v0.5.11 审美审查精修（用 `ui-commercial-critic` v5.3）**——用该工具无头探针（Edge）对英文首页 / 中文首页 / 详情页 / `/zh/browse/` 浅色+暗色取证，首跑 Gatekeeper `FAILED`（`H01` 76 热区 <44px、`H06` 21 对拥挤）。经 CDP 字体检索与几何复测确认中文导航回退 `NSimSun`、详情页 `facts` 行首缩进 x=45、移动端分类网格单列规则被覆盖等真实问题后做局部精修（保留 0 JS、配色与桌面骨架），并排除探针动画定格造成的长截图空白假象。复验：`GATEKEEPER: PASSED`、55 tests（新增 1 条精修防回归）、a11y 533、G1–G18、204 组合 0 溢出。审查报告见 `docs/research/审美审查-ui-commercial-critic-2026-12-26.md`。
 
 - 2026-12-26 17:43–17:50：**门禁测试补全（只动本仓测试与文档）**——补齐 v0.5.1–v0.5.9 新门禁的测试缺口：① G16 唯一 title + `og:locale`（含中文页 `zh_CN` 断言）；② G17 体积预算独立上限断言（HTML ≤ 24 KB / CSS ≤ 20 KB / 字体 ≤ 120 KB / dist ≤ 600 KB，防门禁被调松）；③ 编译产物 `dist` CSS 的动效断言：`animation-timeline:view()` 必须存在且不得出现在 `animation` 简写里（防 CSS 压缩器再次合并导致滚动驱动失效，已做负向验证：模拟坏 CSS 会被抓住）。`test_site.py` 32→35 条、总计 **54 条全过**；README / 维护与扩展 / STATUS 数字同步。未动站点产物与视觉。
 

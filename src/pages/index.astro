@@ -91,14 +91,16 @@ const lede = t.lede_all.replace('{active}', String(active.length)).replace('{arc
                     <a class="repo-name" href={detailUrl(r.name)}>{r.name}</a>
                     {r.language && <span class="repo-lang">{r.language}</span>}
                     {r.archived && <span class="tag-archived">{t.archived}</span>}
-                    {r.has_pages && (
-                      <a class="repo-demo" href={demoUrl(r.name)}>
-                        {t.demo}
+                    <span class="repo-actions">
+                      {r.has_pages && (
+                        <a class="repo-demo" href={demoUrl(r.name)}>
+                          {t.demo}
+                        </a>
+                      )}
+                      <a class="repo-repo" href={repoUrl(r.name)}>
+                        {t.repo}
                       </a>
-                    )}
-                    <a class="repo-repo" href={repoUrl(r.name)}>
-                      {t.repo}
-                    </a>
+                    </span>
                   </div>
                   <p class="repo-sum">{summaryOf(r)}</p>
                 </div>
