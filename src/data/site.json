@@ -23,7 +23,7 @@
     "bangumi-anime-library": "Bangumi anime library — browse, search, keep a watchlist; installs as an offline PWA.",
     "galgame-library": "Galgame browser and play-log PWA with built-in Bangumi entries.",
     "light-novel-library": "Light novel browser and read-log PWA with built-in Bangumi entries.",
-    "cs2-schedule": "CS2 match schedule and live scores PWA — data from Liquipedia.",
+    "cs2-schedule": "CS2 match schedule and scores PWA — data from Liquipedia, fetched at build time.",
     "cyber-egg-memo": "Local-first ledger for your free AI quotas (PWA).",
     "ui-commercial-critic": "UI/UX audit compiler: headless-browser evidence plus a release gate.",
     "pwa-kit": "Shared PWA infrastructure — CSP hash gate, version bump, CI template.",
@@ -41,6 +41,6 @@
     "webgpu-live-stage": "WebGPU live stage: VRM avatar + audio-reactive motion + Tauri desktop companion.",
     "webgpu-render-kernel": "WebGPU render micro-kernel: render graph, compute particles, frustum culling, post chain.",
     "evolve-compiler": "Domain-agnostic process-evolution compiler: keyed frame-sequence IR to deterministic frames, exported as single-file HTML/SVG.",
-    "level-forge": "Puzzle level factory: uniqueness proofs, no-guess solves, minimisation and set-level release gates — ships three offline single-file PWAs."
+    "level-forge": "Puzzle level factory: per-type solvers and set-level release gates — ships three offline single-file PWAs (nonogram, multi-solution nonogram, sokoban)."
   }
 }

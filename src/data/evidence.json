@@ -6,7 +6,7 @@
     "bangumi-anime-library": [
       {
         "claim": "Built-in Bangumi seasonal anime data, 1990–2026 — no account, no backend",
-        "needle": "1990–2026",
+        "needle": "内置 Bangumi 1990–2026 年季度番剧数据，无需账号、无需后端，开箱即用。",
         "ok": true
       },
       {
@@ -17,8 +17,8 @@
     ],
     "galgame-library": [
       {
-        "claim": "9,077 Japanese titles in the library (Bangumi core + VNDB expansion)",
-        "needle": "9077 部日系作品",
+        "claim": "9,077 Japanese titles from Bangumi, VNDB and 2025+ releases",
+        "needle": "9077 部日系作品（1968 部 Bangumi 主库 + 20 部 Bangumi 关联 + 5737 部 VNDB 日系扩展 + 1352 部 2025 年起新作；不含乙女向）",
         "ok": true
       },
       {
@@ -29,8 +29,8 @@
     ],
     "light-novel-library": [
       {
-        "claim": "15,047 entries (6,142 core + 8,905 volumes)",
-        "needle": "合计 15047 条",
+        "claim": "15,047 entries (6,142 core + 8,905 lazy-loaded volumes)",
+        "needle": "6142 条核心数据，另从系列关联补入 8905 卷懒加载卷包，合计 15047 条",
         "ok": true
       },
       {
@@ -111,8 +111,8 @@
     ],
     "data-kit": [
       {
-        "claim": "Single source synced into three repos; CI checks a sha256",
-        "needle": "data-kit.sha256",
+        "claim": "Synced into three repos' local copies, each carrying a data-kit.sha256 hash",
+        "needle": "把真源同步到使用它的三仓 `scripts/lib/data-kit.mjs`，并写 `data-kit.sha256`",
         "ok": true
       },
       {
@@ -136,12 +136,12 @@
     "indextts-ryo-recipe": [
       {
         "claim": "v1 (36 hand-trimmed full sentences) is the only working base",
-        "needle": "36 条精裁完整句",
+        "needle": "v1（36 条精裁完整句）是唯一可用基座",
         "ok": true
       },
       {
         "claim": "IndexTTS 2.5 + LoRA",
-        "needle": "IndexTTS 2.5",
+        "needle": "IndexTTS 2.5 + LoRA",
         "ok": true
       }
     ],
@@ -189,8 +189,8 @@
     ],
     "local-sync": [
       {
-        "claim": "Syncs CRDT snapshots to your own repo or Gist",
-        "needle": "CRDT 快照本身包含全部本地状态",
+        "claim": "Syncs Yjs/Loro docs to your own GitHub Gist, Git repo, or local file",
+        "needle": "把 Yjs / Loro 文档同步到**用户自己的** GitHub Gist、Git 仓库或本地文件",
         "ok": true
       }
     ],
@@ -203,8 +203,8 @@
     ],
     "webgpu-live-stage": [
       {
-        "claim": "VRM 1.0 character with audio-reactive motion",
-        "needle": "VRM 1.0",
+        "claim": "VRM 1.0 character with music-driven lip, light and particle sync",
+        "needle": "VRM 1.0 卡通角色随音乐口型/灯光/粒子联动",
         "ok": true
       }
     ],
