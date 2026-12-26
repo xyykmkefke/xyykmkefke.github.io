@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import importlib.util
+import re
 import subprocess
 import sys
 import unittest
@@ -91,6 +92,17 @@ class TestTokens(unittest.TestCase):
         for theme in ("light", "dark"):
             self.assertGreaterEqual(a11y.contrast_ratio(t[theme]["decor"], t[theme]["bg"]), 3.0)
             self.assertGreaterEqual(a11y.contrast_ratio(t[theme]["blue"], t[theme]["bg"]), 3.0)
+
+    def test_motion_is_pure_css_and_fully_disabled_for_reduced_motion(self):
+        # 纯 CSS 动效：跨页过渡 + 滚动驱动 timeline
+        self.assertIn("@view-transition", CSS_TEXT)
+        self.assertIn("animation-timeline", CSS_TEXT)
+        m = re.search(r"@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{", CSS_TEXT)
+        self.assertIsNotNone(m, "missing prefers-reduced-motion: reduce block")
+        block = a11y._brace_block(CSS_TEXT, CSS_TEXT.index("{", m.start()))
+        self.assertIn("animation: none", block)
+        self.assertIn("transition: none", block)
+        self.assertIn("::view-transition", block)
 
 
 class TestHtmlHelpers(unittest.TestCase):

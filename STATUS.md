@@ -1,8 +1,8 @@
 # STATUS
 
-- 状态：**已上线 · M0–M4 完成 · v0.5.7 证据抗漂移**（2026-12-24 23:02 起 <https://xyykmkefke.github.io/> 200；51 页英中双语；robots / sitemap（lastmod + 语言对偶）/ JSON-LD（含 BreadcrumbList）/ og:image；a11y 533 条全过；50 单测；证据 36/36 且零版本数字绑定；门禁 G1–G18 进 CI）
+- 状态：**已上线 · M0–M4 完成 · v0.5.9 纯 CSS 动效**（2026-12-24 23:02 起 <https://xyykmkefke.github.io/> 200；51 页英中双语；robots / sitemap（lastmod + 语言对偶）/ JSON-LD（含 BreadcrumbList）/ og:image；a11y 533 条全过；51 单测；证据 36/36 且零版本数字绑定；门禁 G1–G18 进 CI）
 - 创建日期：2026-12-24
-- 最后更新：2026-12-26 12:28
+- 最后更新：2026-12-26 12:52
 - 一句话说明：账号第 3 层「用户站」主入口（https://xyykmkefke.github.io/），把第 1 层 profile 与 8 个已上线项目站串成一张作品集门面
 - 归档原因：无
 
@@ -24,6 +24,7 @@
 | v0.5.2–v0.5.5 | 小步收尾（2026-12-25 16:15–16:48）：404 双语 · 每周定时刷新快照 · G17 体积预算 / G18 面包屑 · BreadcrumbList JSON-LD · 404 中文段间距 · `overflow-check.mjs` 响应式实测 | **已完成**（详见「更新记录」）：51 页 × 360/390/768/1280 = 204 组合 0 溢出；G1–G18 / 50 tests / 533 a11y / evidence 36/36 |
 | v0.5.6 | 证据同步（2026-12-26 10:36）：`evolve-compiler` claim 随上游 README 更新为 112/112 tests (v1.4.4) | **已完成**：本仓 `src/data/evidence.json` 更新 claim 与 needle，evidence 36/36 ok；同步 STATUS / README 口径；未改动任何上游仓库 |
 | v0.5.7 | 证据抗漂移（2026-12-26 11:56）：6 条绑定版本/测试数的 claim 换成稳定架构原文 | **已完成**：`evidence.json` 的 6 条易变 claim（5 条纯版本号 + 112/112 测试数）换为 README 稳定特性原文，上游发版不再触发 CI 变红；evidence 36/36、链接巡检 31/31、a11y 533 条、50 tests 全绿；新增 12-26 两份审计报告 |
+| v0.5.9 | 纯 CSS 动效（2026-12-26 12:42–12:52，用户「动效设计」） | **已完成**：View Transitions（`@view-transition` + header/footer/h1 命名）、首屏入场 `rise`（eyebrow/hero-copy/stats 错峰）、滚动驱动 `.section h2`/`.card`（`animation-timeline: view()`，`@supports` 保护）、列表行/分类行 hover tint、链接/按钮/切换过渡；`prefers-reduced-motion: reduce` 下全局关闭动画/过渡/跨页过渡；实测正常模式 11 个动画、reduced 0 动画；CSS 14.3 KB（预算 20 KB）；51 tests / 533 a11y / G1–G18 / 204 组合 0 溢出 |
 
 ## 已知事实（2026-12-24 通过 GitHub API 核对）
 
@@ -44,6 +45,8 @@
 5. **数据时效**：第 1 层 profile 主页由**活跃**的 `profile-readme-pipeline` 生成（最近一次 `refresh-profile`：2026-12-24 17:08Z success，主页提交 `7a453332`；该仓未归档）；主站快照采集于 2026-12-25（`src/data/snapshot.json` 的 `collected_at`），每周一 02:23 UTC 定时刷新（门禁全过才提交并部署）。~~第 1 层已于 2026-12-21 冻结（上游 pipeline 归档）~~（2026-12-25 更正：与事实不符）
 
 ## 更新记录
+
+- 2026-12-26 12:42–12:52：**v0.5.9 纯 CSS 动效（用户「动效设计」，只动本仓）**——坚持 0 JS，只做 CSS：① **跨页 View Transitions**（`@view-transition { navigation: auto }`，`.site-header`/`.footer`/`h1` 命名 `view-transition-name`，标题 0.25s 平滑变形，页眉页脚保持不动）；② **首屏入场** `@keyframes rise`（8–10px 上移淡入，eyebrow → hero-copy → stats 错峰 0/80/160ms）；③ **滚动驱动** `.section h2` 与 `.card`（`animation-timeline: view()` + `animation-range: entry 0% entry 60%`，`@supports` 保护；不支持则退回普通入场）；④ **交互反馈**：链接/按钮/语言切换颜色过渡、列表行与分类行 hover 用 `--tint` 整行底色；⑤ `prefers-reduced-motion: reduce` 下全局 `animation: none` / `transition: none` 并关闭 view-transition。**坑**：Astro 的 CSS 压缩把 `animation-timeline: view()` 误并进 `animation` 简写（生成非法 `animation: linear both rise view()` 被浏览器丢弃）→ 把 `animation-timeline` 拆到独立规则后正常。CDP 实测：正常模式 11 个动画（3 入场 + 8 滚动）、卡片滚动前 opacity 0.80 → 滚到 800px 后 1；reduced 模式 0 动画、全部直接可见；`overflow-check.mjs` 204 组合 0 溢出；build 51 页 / G1–G18 / **51 tests**（新增 1 条动效约束断言）/ a11y 533；CSS 14.3 KB（预算 20 KB）；截图复核明/暗/详情/390 动画终态与之前一致。
 
 - 2026-12-26 12:20–12:28：**v0.5.8 页面设计微调（用户「你边看边修」，只动本仓）**——逐页实拍复核 8 张（首页明/暗/390、中文首页、详情、分类、关于、404）后修 3 处视觉问题：① 首屏 `.hero-copy` 两栏由 `1fr:1.5fr` 改 `1.85fr:1fr`，右栏短句单设 `.tagline-sub`（1.12rem）与左栏主定位分层，英中长句由 5 行/4 行收成 2 行、重心回正；② `.browse-grid` 加 `align-items: start`，消除「HTML 1」等单元素语言卡被迫与「JavaScript 16」等高的大片空白；③ 404 顶部试样条补右端黄标签 `Deckard · portfolio`。配色、骨架、门禁相关类名与文案均不变；复核 build 51 页 / G1–G18 / 50 tests / a11y 533 / `overflow-check.mjs` 51 页 × 4 宽度 = **204 组合 0 溢出**，截图复核明/暗/中文/分类/404 均改善。
 
