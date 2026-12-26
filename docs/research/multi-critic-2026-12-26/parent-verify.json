@@ -1,0 +1,395 @@
+{
+  "desktopFrozen3s": {
+    "opacity": "0.327626",
+    "cardTop": 862.43,
+    "visiblePx": 37.57,
+    "titleTop": 922.07,
+    "titleVisibleInViewport": false,
+    "summaryColor": "rgb(70, 86, 110)",
+    "fontSize": "15.04px"
+  },
+  "atScrollY700": [
+    {
+      "top": 156,
+      "op": "1.000"
+    },
+    {
+      "top": 156,
+      "op": "1.000"
+    },
+    {
+      "top": 397,
+      "op": "1.000"
+    },
+    {
+      "top": 397,
+      "op": "1.000"
+    },
+    {
+      "top": 397,
+      "op": "1.000"
+    }
+  ],
+  "headerSweep": {
+    "320x568-en": {
+      "headerH": 192.39,
+      "pct": 33.87,
+      "navRows": 2,
+      "allTextSingleLine": true,
+      "minSameRowGap": 10.4,
+      "links": [
+        "Selected@20,74.4",
+        "All projects@93.4,74.4",
+        "Browse@198.3,74.4",
+        "About@256,74.4",
+        "GitHub ↗@20,126.4"
+      ],
+      "selectedH2ViewportY": 1054.3,
+      "firstCardViewportY": 1127,
+      "scrollWidth": 320
+    },
+    "320x568-zh": {
+      "headerH": 140.39,
+      "pct": 24.72,
+      "navRows": 1,
+      "allTextSingleLine": true,
+      "minSameRowGap": 6.8,
+      "links": [
+        "精选@20,74.4",
+        "全部项目@70.8,74.4",
+        "分类@130.1,74.4",
+        "关于@181,74.4",
+        "GitHub ↗@231.8,74.4"
+      ],
+      "selectedH2ViewportY": 950.3,
+      "firstCardViewportY": 1023,
+      "scrollWidth": 320
+    },
+    "360x640-en": {
+      "headerH": 192.39,
+      "pct": 30.06,
+      "navRows": 2,
+      "allTextSingleLine": true,
+      "minSameRowGap": 23.7,
+      "links": [
+        "Selected@20,74.4",
+        "All projects@106.8,74.4",
+        "Browse@225,74.4",
+        "About@296,74.4",
+        "GitHub ↗@20,126.4"
+      ],
+      "selectedH2ViewportY": 1002.3,
+      "firstCardViewportY": 1075,
+      "scrollWidth": 360
+    },
+    "360x640-zh": {
+      "headerH": 140.39,
+      "pct": 21.94,
+      "navRows": 1,
+      "allTextSingleLine": true,
+      "minSameRowGap": 16.8,
+      "links": [
+        "精选@20,74.4",
+        "全部项目@80.8,74.4",
+        "分类@150.1,74.4",
+        "关于@211,74.4",
+        "GitHub ↗@271.8,74.4"
+      ],
+      "selectedH2ViewportY": 950.3,
+      "firstCardViewportY": 1023,
+      "scrollWidth": 360
+    },
+    "375x667-en": {
+      "headerH": 140.39,
+      "pct": 21.05,
+      "navRows": 1,
+      "allTextSingleLine": true,
+      "minSameRowGap": 4.5,
+      "links": [
+        "Selected@20,74.4",
+        "All projects@87.5,74.4",
+        "Browse@186.5,74.4",
+        "About@238.3,74.4",
+        "GitHub ↗@286.8,74.4"
+      ],
+      "selectedH2ViewportY": 950.3,
+      "firstCardViewportY": 1023,
+      "scrollWidth": 375
+    },
+    "375x667-zh": {
+      "headerH": 140.39,
+      "pct": 21.05,
+      "navRows": 1,
+      "allTextSingleLine": true,
+      "minSameRowGap": 20.5,
+      "links": [
+        "精选@20,74.4",
+        "全部项目@84.6,74.4",
+        "分类@157.6,74.4",
+        "关于@222.2,74.4",
+        "GitHub ↗@286.8,74.4"
+      ],
+      "selectedH2ViewportY": 924.3,
+      "firstCardViewportY": 997,
+      "scrollWidth": 375
+    },
+    "390x844-en": {
+      "headerH": 140.39,
+      "pct": 16.63,
+      "navRows": 1,
+      "allTextSingleLine": true,
+      "minSameRowGap": 8.2,
+      "links": [
+        "Selected@20,74.4",
+        "All projects@91.3,74.4",
+        "Browse@194,74.4",
+        "About@249.5,74.4",
+        "GitHub ↗@301.8,74.4"
+      ],
+      "selectedH2ViewportY": 950.3,
+      "firstCardViewportY": 1023,
+      "scrollWidth": 390
+    },
+    "390x844-zh": {
+      "headerH": 140.39,
+      "pct": 16.63,
+      "navRows": 1,
+      "allTextSingleLine": true,
+      "minSameRowGap": 24.3,
+      "links": [
+        "精选@20,74.4",
+        "全部项目@88.3,74.4",
+        "分类@165.1,74.4",
+        "关于@233.5,74.4",
+        "GitHub ↗@301.8,74.4"
+      ],
+      "selectedH2ViewportY": 924.3,
+      "firstCardViewportY": 997,
+      "scrollWidth": 390
+    },
+    "414x896-en": {
+      "headerH": 140.39,
+      "pct": 15.67,
+      "navRows": 1,
+      "allTextSingleLine": true,
+      "minSameRowGap": 14.2,
+      "links": [
+        "Selected@20,74.4",
+        "All projects@97.3,74.4",
+        "Browse@206,74.4",
+        "About@267.5,74.4",
+        "GitHub ↗@325.8,74.4"
+      ],
+      "selectedH2ViewportY": 950.3,
+      "firstCardViewportY": 1023,
+      "scrollWidth": 414
+    },
+    "414x896-zh": {
+      "headerH": 140.39,
+      "pct": 15.67,
+      "navRows": 1,
+      "allTextSingleLine": true,
+      "minSameRowGap": 30.3,
+      "links": [
+        "精选@20,74.4",
+        "全部项目@94.3,74.4",
+        "分类@177.1,74.4",
+        "关于@251.5,74.4",
+        "GitHub ↗@325.8,74.4"
+      ],
+      "selectedH2ViewportY": 924.3,
+      "firstCardViewportY": 997,
+      "scrollWidth": 414
+    },
+    "430x932-en": {
+      "headerH": 140.39,
+      "pct": 15.06,
+      "navRows": 1,
+      "allTextSingleLine": true,
+      "minSameRowGap": 18.2,
+      "links": [
+        "Selected@20,74.4",
+        "All projects@101.3,74.4",
+        "Browse@214,74.4",
+        "About@279.5,74.4",
+        "GitHub ↗@341.8,74.4"
+      ],
+      "selectedH2ViewportY": 950.3,
+      "firstCardViewportY": 1023,
+      "scrollWidth": 430
+    },
+    "430x932-zh": {
+      "headerH": 140.39,
+      "pct": 15.06,
+      "navRows": 1,
+      "allTextSingleLine": true,
+      "minSameRowGap": 34.3,
+      "links": [
+        "精选@20,74.4",
+        "全部项目@98.3,74.4",
+        "分类@185.1,74.4",
+        "关于@263.5,74.4",
+        "GitHub ↗@341.8,74.4"
+      ],
+      "selectedH2ViewportY": 918.7,
+      "firstCardViewportY": 997,
+      "scrollWidth": 430
+    }
+  },
+  "zhDesktop": {
+    "tagline": {
+      "fs": "31.2px",
+      "ls": "-0.936px",
+      "w": 607.6,
+      "lines": [
+        "面向动漫、Galgame、轻小说、游戏截图与表",
+        "格对比的本地优先工具。"
+      ]
+    },
+    "h2": {
+      "fs": "32px",
+      "ls": "-1.28px",
+      "w": 976,
+      "lines": [
+        "01",
+        "精选作品"
+      ]
+    }
+  },
+  "zhBrowseH1": {
+    "fs": "152px",
+    "ls": "-7.6px",
+    "w": 976,
+    "lines": [
+      "分类浏览"
+    ]
+  },
+  "zhAbout": {
+    "h1": {
+      "fs": "152px",
+      "ls": "-7.6px",
+      "w": 976,
+      "lines": [
+        "关于"
+      ]
+    },
+    "aboutBodyMatches": 0,
+    "bodyPWidths": [
+      {
+        "cls": "",
+        "w": 976,
+        "emWidth": 61
+      },
+      {
+        "cls": "",
+        "w": 976,
+        "emWidth": 61
+      }
+    ],
+    "principles": {
+      "dtFs": "14.4px",
+      "ddFs": "15.04px"
+    },
+    "ledeFs": "13.44px"
+  },
+  "enAboutBodyWidth": [
+    {
+      "cls": "",
+      "w": 976
+    },
+    {
+      "cls": "",
+      "w": 976
+    }
+  ],
+  "axesDesktop": {
+    "stats": [
+      {
+        "boxX": 232,
+        "textX": 232
+      },
+      {
+        "boxX": 557.33,
+        "textX": 577.33
+      },
+      {
+        "boxX": 882.66,
+        "textX": 902.66
+      }
+    ],
+    "cards": [
+      {
+        "boxX": 232,
+        "w": 479.98
+      },
+      {
+        "boxX": 727.98,
+        "w": 480
+      },
+      {
+        "boxX": 232,
+        "w": 314.66
+      },
+      {
+        "boxX": 562.66,
+        "w": 314.67
+      },
+      {
+        "boxX": 893.33,
+        "w": 314.66
+      }
+    ],
+    "heroRightX": 879.58,
+    "repoTextX": 299.19,
+    "cardTextX": 255
+  },
+  "statsValues": [
+    "Public repos25",
+    "Live demos8",
+    "On GitHub since2022"
+  ],
+  "allLede": "9 active · 13 archived · newest first",
+  "allCount": 22,
+  "cardH3Hover": {
+    "color": "rgb(16, 41, 72)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "textDecorColor": "rgb(241, 176, 20)",
+    "textDecorLine": "underline"
+  },
+  "repoNameHover": {
+    "color": "rgb(16, 41, 72)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "textDecorColor": "rgb(241, 176, 20)",
+    "textDecorLine": "none"
+  },
+  "mobile390": {
+    "itemH": 223.55,
+    "orderYs": {
+      "name": 2554.84,
+      "lang": 2554.84,
+      "actions": 2607.64,
+      "sum": 2654.83
+    },
+    "langVsNameGlyphTopDiff": -8.44,
+    "numVsNameGlyphTopDiff": -6.2,
+    "archivedAloneLineCount": 3,
+    "allSectionHeight": 4407.8,
+    "totalScrollHeight": 7181,
+    "mainMediaCount": 0,
+    "linkCount": 76,
+    "mainLinkCount": 68,
+    "statsHeight": 307.3
+  },
+  "font150_320": {
+    "scrollWidth": 386,
+    "innerWidth": 386
+  },
+  "dark": {
+    "bodyBg": "rgb(16, 41, 72)",
+    "cardBg": "rgb(18, 38, 60)",
+    "cardBorderTop": "3px rgb(238, 243, 250)",
+    "cardBorderSide": "1px rgb(40, 72, 107)",
+    "demoBg": "rgb(241, 176, 20)",
+    "demoColor": "rgb(16, 41, 72)"
+  }
+}
