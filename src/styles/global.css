@@ -236,8 +236,8 @@ h1 {
 
 .hero-copy {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
-  gap: 24px 48px;
+  grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+  gap: 24px 40px;
   align-items: start;
   margin-top: 2.25rem;
   padding-top: 1.5rem;
@@ -251,6 +251,14 @@ h1 {
   line-height: 1.25;
   letter-spacing: -0.02em;
   max-width: 26em;
+}
+
+.tagline-sub {
+  margin: 0;
+  font-weight: 500;
+  font-size: 1.12rem;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
 }
 
 .tagline2 {
@@ -774,6 +782,7 @@ a.demo:focus-visible {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
+  align-items: start;
 }
 .browse-block {
   background: var(--card);

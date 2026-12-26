@@ -2,7 +2,7 @@
 
 - 状态：**已上线 · M0–M4 完成 · v0.5.7 证据抗漂移**（2026-12-24 23:02 起 <https://xyykmkefke.github.io/> 200；51 页英中双语；robots / sitemap（lastmod + 语言对偶）/ JSON-LD（含 BreadcrumbList）/ og:image；a11y 533 条全过；50 单测；证据 36/36 且零版本数字绑定；门禁 G1–G18 进 CI）
 - 创建日期：2026-12-24
-- 最后更新：2026-12-26 12:16
+- 最后更新：2026-12-26 12:28
 - 一句话说明：账号第 3 层「用户站」主入口（https://xyykmkefke.github.io/），把第 1 层 profile 与 8 个已上线项目站串成一张作品集门面
 - 归档原因：无
 
@@ -44,6 +44,8 @@
 5. **数据时效**：第 1 层 profile 主页由**活跃**的 `profile-readme-pipeline` 生成（最近一次 `refresh-profile`：2026-12-24 17:08Z success，主页提交 `7a453332`；该仓未归档）；主站快照采集于 2026-12-25（`src/data/snapshot.json` 的 `collected_at`），每周一 02:23 UTC 定时刷新（门禁全过才提交并部署）。~~第 1 层已于 2026-12-21 冻结（上游 pipeline 归档）~~（2026-12-25 更正：与事实不符）
 
 ## 更新记录
+
+- 2026-12-26 12:20–12:28：**v0.5.8 页面设计微调（用户「你边看边修」，只动本仓）**——逐页实拍复核 8 张（首页明/暗/390、中文首页、详情、分类、关于、404）后修 3 处视觉问题：① 首屏 `.hero-copy` 两栏由 `1fr:1.5fr` 改 `1.85fr:1fr`，右栏短句单设 `.tagline-sub`（1.12rem）与左栏主定位分层，英中长句由 5 行/4 行收成 2 行、重心回正；② `.browse-grid` 加 `align-items: start`，消除「HTML 1」等单元素语言卡被迫与「JavaScript 16」等高的大片空白；③ 404 顶部试样条补右端黄标签 `Deckard · portfolio`。配色、骨架、门禁相关类名与文案均不变；复核 build 51 页 / G1–G18 / 50 tests / a11y 533 / `overflow-check.mjs` 51 页 × 4 宽度 = **204 组合 0 溢出**，截图复核明/暗/中文/分类/404 均改善。
 
 - 2026-12-26 12:14–12:16：**CI 证据核验补 token**——`.github/workflows/deploy.yml` 的 `Verify README evidence against source` 步骤补 `GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}`（与 `sync.py` 一致），避免 `evidence.py` 的 API 备用通道受匿名 60/h 限流导致误报 `[MISS]` 阻断部署；ADR 0004 后续注记的 tests 数 49→50。站点产物与视觉不变。
 
