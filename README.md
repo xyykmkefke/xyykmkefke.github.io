@@ -19,8 +19,8 @@
 | 1 | ① Profile README | ✅ 已封版（15 门禁，2026-12-21 冻结点） |
 | 2 | ② 官方资料字段 | 🟡 头像 / Name / Bio / **Website（= 主站）** 已填；`cyber-egg-memo`、`cs2-schedule` homepage 已补；Pinned 6 个；社交链接 / Company / Location 仍空；Sponsor 未启用 |
 | 2 | ③ Organization profile | — 不适用 |
-| 3 | ④ 用户站 **（本仓）** | ✅ **已上线**（2026-12-24 23:02，<https://xyykmkefke.github.io/> 200）；v0.5.1：英中双语 51 页（首页 + 22 详情页 + 分类 / 关于，双语） |
-| 3 | ⑤ 项目站 7 个 | ✅ 全部 200 在线，homepage 字段已补齐 |
+| 3 | ④ 用户站 **（本仓）** | ✅ **已上线**（2026-12-24 23:02，<https://xyykmkefke.github.io/> 200）；v0.5.6：英中双语 51 页（首页 + 22 详情页 + 分类 / 关于，双语） |
+| 3 | ⑤ 项目站 8 个 | ✅ 全部 200 在线，homepage 字段已补齐 |
 | 3 | ⑥ 第三方聚合页 | 未做，低优先 |
 
 ## 定位

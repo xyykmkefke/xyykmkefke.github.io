@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-25",
+  "checked_at": "2026-12-26",
   "note": "Claims are hand-written in English; each carries a verbatim needle from the repo README. scripts/evidence.py re-checks every needle; only ok=true claims are shown on the site.",
   "repos": {
     "bangumi-anime-library": [
@@ -70,8 +70,8 @@
     ],
     "evolve-compiler": [
       {
-        "claim": "78/78 tests pass (v1.4.1)",
-        "needle": "78/78 测试",
+        "claim": "112/112 tests pass (v1.4.4)",
+        "needle": "112/112 测试",
         "ok": true
       },
       {
